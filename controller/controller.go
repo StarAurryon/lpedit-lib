@@ -42,6 +42,7 @@ type Controller interface {
 
 	GetCurrentDevice() string
 	ListDevices() [][]string
+	InitPOD()
 
 	GetAmpType() []string
 	GetPedalType() map[string][]string
