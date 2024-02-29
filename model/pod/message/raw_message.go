@@ -51,14 +51,14 @@ func NewRawMessage(data []byte) *RawMessage {
 	return &m
 }
 
-func NewRawMessages(m IMessage, ukno0 uint8, ukno1 uint8) []*RawMessage {
+func NewRawMessages(m IMessage, ukno0 uint8, ukno1 uint8) []RawMessage {
 	var buf []byte
 	data := m.GetData()
 	size := len(data) / maxDataSize
 	if len(data)%maxDataSize != 0 {
 		size++
 	}
-	ret := make([]*RawMessage, size)
+	ret := make([]RawMessage, size)
 	mtype := RawMessageBegin
 	for i := range ret {
 		offset := i * maxDataSize
@@ -67,7 +67,7 @@ func NewRawMessages(m IMessage, ukno0 uint8, ukno1 uint8) []*RawMessage {
 		} else {
 			buf = data[offset:]
 		}
-		ret[i] = &RawMessage{size: uint8(len(buf)), mtype: mtype, data: buf,
+		ret[i] = RawMessage{size: uint8(len(buf)), mtype: mtype, data: buf,
 			ukno0: ukno0, ukno1: ukno1}
 		mtype = RawMessageExt
 	}

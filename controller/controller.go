@@ -47,8 +47,7 @@ type Controller struct {
 
 	notificationQueue chan notification
 	readQueue         chan *message.RawMessage
-	writeQueue        chan *message.RawMessage
-	writeMux          sync.Mutex
+	writeQueue        chan []message.RawMessage
 	//Query sync
 	syncModeChan chan int
 	syncMode     bool
@@ -236,16 +235,29 @@ func (c *Controller) readRawMessageLoop() {
 
 func (c *Controller) writeMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
 	rms := message.NewRawMessages(m, ukno0, ukno1)
-	c.writeMux.Lock()
-	for _, rm := range rms {
-		c.writeQueue <- rm
+	select {
+	case <-c.ctx.Done():
+	case c.writeQueue <- rms:
 	}
-	c.writeMux.Unlock()
 }
 
 func (c *Controller) writeRawMessageLoop() {
-	c.writeQueue = make(chan *message.RawMessage, defaultQueueSize)
+	c.writeQueue = make(chan []message.RawMessage, defaultQueueSize)
 	c.wg.Add(1)
+
+	writeRawMessage := func(rm message.RawMessage) (done bool) {
+		for {
+			select {
+			case <-c.ctx.Done():
+				return true
+			default:
+				log.Println("Writing raw message")
+				rm.LogInfo()
+				c.hwdep.Write(rm.Export())
+				return false
+			}
+		}
+	}
 
 	go func() {
 		defer close(c.writeQueue)
@@ -255,10 +267,12 @@ func (c *Controller) writeRawMessageLoop() {
 			select {
 			case <-c.ctx.Done():
 				return
-			case m := <-c.writeQueue:
-				log.Println("Writing raw message")
-				m.LogInfo()
-				c.hwdep.Write(m.Export())
+			case rms := <-c.writeQueue:
+				for _, rm := range rms {
+					if done := writeRawMessage(rm); done {
+						break
+					}
+				}
 			}
 		}
 	}()
