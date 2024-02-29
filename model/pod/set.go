@@ -19,58 +19,58 @@
 package pod
 
 type Set struct {
-    id      uint8
-    name    string
-    pod     *Pod
-    presets [PresetPerSet]*Preset
+	id      uint8
+	name    string
+	pod     *Pod
+	presets [PresetPerSet]*Preset
 }
 
 func newSet(id uint8, name string, p *Pod) *Set {
-    s := Set{id: id, name: name, pod: p}
-    for i := range s.presets {
-        s.presets[i] = newPreset(uint8(i), &s)
-        s.presets[i].SetName2("New Tone")
-    }
-    return &s
+	s := Set{id: id, name: name, pod: p}
+	for i := range s.presets {
+		s.presets[i] = newPreset(uint8(i), &s)
+		s.presets[i].SetName2("New Tone")
+	}
+	return &s
 }
 
 func (s *Set) GetID() uint8 {
-    return s.id
+	return s.id
 }
 
 func (s *Set) GetName() string {
-    return s.name
+	return s.name
 }
 
 func (s *Set) GetPod() *Pod {
-    return s.pod
+	return s.pod
 }
 
 func (s *Set) GetPreset(id uint8) *Preset {
-    for _, preset := range s.presets {
-        if preset.GetID() == id {
-            return preset
-        }
-    }
-    return nil
+	for _, preset := range s.presets {
+		if preset.GetID() == id {
+			return preset
+		}
+	}
+	return nil
 }
 
 func (s *Set) GetPresetList() [][]string {
-    ret := make([][]string, PresetPerSet)
-    for i, preset := range s.presets {
-        ret[i] = preset.GetName3()
-    }
-    return ret
+	ret := make([][]string, PresetPerSet)
+	for i, preset := range s.presets {
+		ret[i] = preset.GetName3()
+	}
+	return ret
 }
 
 func (s *Set) LockData() {
-    s.pod.LockData()
+	s.pod.LockData()
 }
 
 func (s *Set) SetName(name string) {
-    s.name = name
+	s.name = name
 }
 
 func (s *Set) UnlockData() {
-    s.pod.UnlockData()
+	s.pod.UnlockData()
 }

@@ -18,19 +18,19 @@
 
 package message
 
-type ChangeType struct {}
+type ChangeType struct{}
 
-func (ChangeType) StatusActiveChange() int { return 0 }
-func (ChangeType) StatusNone() int { return 1 }
-func (ChangeType) StatusParameterChange() int { return 2 }
+func (ChangeType) StatusActiveChange() int       { return 0 }
+func (ChangeType) StatusNone() int               { return 1 }
+func (ChangeType) StatusParameterChange() int    { return 2 }
 func (ChangeType) StatusParameterChangeMin() int { return 3 }
 func (ChangeType) StatusParameterChangeMax() int { return 4 }
-func (ChangeType) StatusPresetChange() int { return 4 }
-func (ChangeType) StatusPresetLoad() int { return 5 }
-func (ChangeType) StatusSetChange() int { return 6 }
-func (ChangeType) StatusSetLoad() int { return 7 }
-func (ChangeType) StatusTempoChange() int { return 8 }
-func (ChangeType) StatusTypeChange() int { return 9 }
-func (ChangeType) StatusWarning() int { return 10 }
+func (ChangeType) StatusPresetChange() int       { return 4 }
+func (ChangeType) StatusPresetLoad() int         { return 5 }
+func (ChangeType) StatusSetChange() int          { return 6 }
+func (ChangeType) StatusSetLoad() int            { return 7 }
+func (ChangeType) StatusTempoChange() int        { return 8 }
+func (ChangeType) StatusTypeChange() int         { return 9 }
+func (ChangeType) StatusWarning() int            { return 10 }
 
 var ct ChangeType

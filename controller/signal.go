@@ -21,14 +21,14 @@ package controller
 import "github.com/StarAurryon/lpedit-lib/model/pod/message"
 
 type Signal struct {
-    message.ChangeType
+	message.ChangeType
 }
 
-func (Signal) StatusError() int { return 0 + (1 << 8) }
-func (Signal) StatusErrorStop() int { return 1 + (1 << 8) }
-func (Signal) StatusInitDone() int { return 2 + (1 << 8) }
-func (Signal) StatusNormalStop() int { return 3 + (1 << 8) }
+func (Signal) StatusError() int       { return 0 + (1 << 8) }
+func (Signal) StatusErrorStop() int   { return 1 + (1 << 8) }
+func (Signal) StatusInitDone() int    { return 2 + (1 << 8) }
+func (Signal) StatusNormalStop() int  { return 3 + (1 << 8) }
 func (Signal) StatusNormalStart() int { return 4 + (1 << 8) }
-func (Signal) StatusProgress() int { return 5 + (1 << 8) }
+func (Signal) StatusProgress() int    { return 5 + (1 << 8) }
 
 var sg Signal
