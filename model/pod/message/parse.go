@@ -326,7 +326,7 @@ func (m SetChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 
 func (m SetLoad) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.GetCurrentSet().SetName(string(m.data[12:]))
-	return status.SetLoad, nil, nil
+	return status.SetLoad, p.GetCurrentSet(), nil
 }
 
 func (m SetupChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
