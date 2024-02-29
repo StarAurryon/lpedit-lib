@@ -137,7 +137,7 @@ func (p *FreqParam) GetValueRange() (int, int) { return int(p.min), int(p.max) }
 func (p *FreqParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	if v > 1 || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and 1")
+		return fmt.Errorf("the binary value must be comprised between 0 and 1")
 	}
 	*dst = v
 	return nil
@@ -159,7 +159,7 @@ func (p *FreqParam) setValue(dst *float32, s string) error {
 	}
 	v := float32(vi)
 	if v > p.max || p.min > v {
-		return fmt.Errorf("The value must be comprised between %.1f and %.1f", p.min, p.max)
+		return fmt.Errorf("the value must be comprised between %.1f and %.1f", p.min, p.max)
 	}
 	*dst = (v - p.min) / (p.max - p.min)
 	return nil
@@ -208,7 +208,7 @@ func (p *FreqKParam) GetValueRange() (int, int) { return int(p.min), int(p.max) 
 func (p *FreqKParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	if v > 1 || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and 1")
+		return fmt.Errorf("the binary value must be comprised between 0 and 1")
 	}
 	*dst = v
 	return nil
@@ -230,7 +230,7 @@ func (p *FreqKParam) setValue(dst *float32, s string) error {
 	}
 	v := float32(vi)
 	if v > p.max || p.min > v {
-		return fmt.Errorf("The value must be comprised between %.1f and %.1f", p.min, p.max)
+		return fmt.Errorf("the value must be comprised between %.1f and %.1f", p.min, p.max)
 	}
 	*dst = (v - p.min) / (p.max - p.min)
 	return nil
@@ -301,16 +301,16 @@ func (p *ListParam) setBinValue(dst *interface{}, value [4]byte) error {
 		v := from4BytesToInt32(value)
 		max := (len(p.list) + p.maxIDShift) - 1
 		if v > int32(max) || v < int32(p.maxIDShift) {
-			return fmt.Errorf("The binary value must be comprised between %d and %d", p.maxIDShift, max)
+			return fmt.Errorf("the binary value must be comprised between %d and %d", p.maxIDShift, max)
 		}
 		if p.list[v-int32(p.maxIDShift)] == "" {
-			return fmt.Errorf("The binary value is not valid %d", v)
+			return fmt.Errorf("the binary value is not valid %d", v)
 		}
 		*dst = v
 	case float32Type:
 		v := from4BytesToFloat32(value)
 		if v > 1 || v < 0 {
-			return fmt.Errorf("The binary value must be comprised between 0 and 1")
+			return fmt.Errorf("the binary value must be comprised between 0 and 1")
 		}
 		*dst = v
 	}
@@ -325,7 +325,7 @@ func (p *ListParam) SetBinValueMax(value [4]byte) error { return p.setBinValue(&
 
 func (p *ListParam) setValue(dst *interface{}, s string) error {
 	if s == "" {
-		return fmt.Errorf("The value must not be empty")
+		return fmt.Errorf("the value must not be empty")
 	}
 
 	found := false
@@ -338,7 +338,7 @@ func (p *ListParam) setValue(dst *interface{}, s string) error {
 		}
 	}
 	if !found {
-		return fmt.Errorf("The value must be in the list")
+		return fmt.Errorf("the value must be in the list")
 	}
 	switch p.binValueType {
 	case Int32Type:
@@ -389,7 +389,7 @@ func (p *PerCentParam) GetValueMax() string       { return p.getValue(p.valueMax
 func (p *PerCentParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	if v > 1 || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and 1")
+		return fmt.Errorf("the binary value must be comprised between 0 and 1")
 	}
 	*dst = v
 	return nil
@@ -409,7 +409,7 @@ func (p *PerCentParam) setValue(dst *float32, s string) error {
 		return err
 	}
 	if vi > 100 || vi < 0 {
-		return fmt.Errorf("The value must be comprised between 0 and 100")
+		return fmt.Errorf("the value must be comprised between 0 and 100")
 	}
 	*dst = float32(vi) / 100
 	return nil
@@ -458,7 +458,7 @@ func (p *RangeParam) GetValueMax() string       { return p.getValue(p.valueMax) 
 func (p *RangeParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	if v > 1 || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and 1")
+		return fmt.Errorf("the binary value must be comprised between 0 and 1")
 	}
 	*dst = v
 	return nil
@@ -479,7 +479,7 @@ func (p *RangeParam) setValue(dst *float32, s string) error {
 	}
 	v := float32(vi)
 	if v > p.max || p.min > v {
-		return fmt.Errorf("The value must be comprised between %.1f and %.1f", p.min, p.max)
+		return fmt.Errorf("the value must be comprised between %.1f and %.1f", p.min, p.max)
 	}
 	*dst = (v - p.min) / (p.max - p.min)
 	return nil
@@ -540,7 +540,7 @@ func (p *TempoParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	maxV := float32(len(p.GetAllowedValues()))
 	if v > maxV || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and %.1f", maxV)
+		return fmt.Errorf("the binary value must be comprised between 0 and %.1f", maxV)
 	}
 	*dst = v
 	return nil
@@ -571,7 +571,7 @@ func (p *TempoParam) setValue(dst *float32, s string) error {
 	}
 	v := float32(vi)
 	if v > p.max || p.min > v {
-		return fmt.Errorf("The value must be comprised between 0.10 and 15 or be in the list")
+		return fmt.Errorf("the value must be comprised between 0.10 and 15 or be in the list")
 	}
 	*dst = (v - p.min) / (p.max - p.min)
 	return nil
@@ -619,7 +619,7 @@ func (p *TimeParam) GetValueRange() (int, int) { return 0, p.maxMs }
 func (p *TimeParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	if v > 1 || v < 0 {
-		return fmt.Errorf("The binary value must be comprised between 0 and 1")
+		return fmt.Errorf("the binary value must be comprised between 0 and 1")
 	}
 	*dst = v
 	return nil
@@ -639,7 +639,7 @@ func (p *TimeParam) setValue(dst *float32, s string) error {
 		return err
 	}
 	if vi > p.maxMs || vi < 0 {
-		return fmt.Errorf("The value must be comprised between 0 and %d", p.maxMs)
+		return fmt.Errorf("the value must be comprised between 0 and %d", p.maxMs)
 	}
 	*dst = float32(vi) / float32(p.maxMs)
 	return nil

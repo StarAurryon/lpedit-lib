@@ -91,7 +91,7 @@ func (c *Controller) Start(dev string) {
 	c.writeQueue = make(chan *message.RawMessage, 100)
 
 	if err := c.hwdep.Open(dev); err != nil {
-		c.notify(fmt.Errorf("Could not open device %s: %s\n", dev, err),
+		c.notify(fmt.Errorf("could not open device %s: %s", dev, err),
 			sg.StatusErrorStop(), nil)
 		c.signalStop()
 		return
@@ -116,7 +116,7 @@ func (c *Controller) Stop() {
 	c.started = false
 	if c.hwdep.IsOpen() {
 		if err := c.hwdep.Close(); err != nil {
-			c.notify(fmt.Errorf("Could not close device %s: %s\n", c.dev, err),
+			c.notify(fmt.Errorf("could not close device %s: %s", c.dev, err),
 				sg.StatusErrorStop(), nil)
 		} else {
 			c.notify(nil, sg.StatusNormalStop(), nil)
@@ -145,7 +145,7 @@ func (c *Controller) monitor() {
 }
 
 func (c *Controller) parseMessage(rm *message.RawMessage) {
-	err, m := message.NewMessage(*rm)
+	m, err := message.NewMessage(*rm)
 	if err != nil {
 		log.Println(err)
 		return
@@ -156,7 +156,7 @@ func (c *Controller) parseMessage(rm *message.RawMessage) {
 	}
 	m.LogInfo()
 	c.pod.LockData()
-	err, ct, obj := m.Parse(c.pod)
+	ct, obj, err := m.Parse(c.pod)
 	c.pod.UnlockData()
 	c.notify(err, ct, obj)
 	if c.syncMode {

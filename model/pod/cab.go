@@ -43,7 +43,7 @@ type Cab struct {
 }
 
 var cabs = []Cab{
-	Cab{ctype: noCab, active: true, name: "No Cab", hideParams: true, params: []Parameter{
+	{ctype: noCab, active: true, name: "No Cab", hideParams: true, params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -53,7 +53,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235968, active: true, name: "212 PhD Ported", params: []Parameter{
+	{ctype: 17235968, active: true, name: "212 PhD Ported", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -63,7 +63,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235969, active: true, name: "6x9 Super O", params: []Parameter{
+	{ctype: 17235969, active: true, name: "6x9 Super O", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -73,7 +73,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235970, active: true, name: "112 Celest 12-H", params: []Parameter{
+	{ctype: 17235970, active: true, name: "112 Celest 12-H", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -83,7 +83,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235971, active: true, name: "112 BF 'Lux", params: []Parameter{
+	{ctype: 17235971, active: true, name: "112 BF 'Lux", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -93,7 +93,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235972, active: true, name: "112 Field Coil", params: []Parameter{
+	{ctype: 17235972, active: true, name: "112 Field Coil", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -103,7 +103,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235973, active: true, name: "112 Blue Bell", params: []Parameter{
+	{ctype: 17235973, active: true, name: "112 Blue Bell", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -113,7 +113,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235974, active: true, name: "212 Blackface Double", params: []Parameter{
+	{ctype: 17235974, active: true, name: "212 Blackface Double", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -123,7 +123,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235976, active: true, name: "212 Silver Bell", params: []Parameter{
+	{ctype: 17235976, active: true, name: "212 Silver Bell", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -133,7 +133,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235977, active: true, name: "410 Tweed", params: []Parameter{
+	{ctype: 17235977, active: true, name: "410 Tweed", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -143,7 +143,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235978, active: true, name: "412 Uber", params: []Parameter{
+	{ctype: 17235978, active: true, name: "412 Uber", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -153,7 +153,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235979, active: true, name: "412 XXL V-30", params: []Parameter{
+	{ctype: 17235979, active: true, name: "412 XXL V-30", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -163,7 +163,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235980, active: true, name: "412 Hiway", params: []Parameter{
+	{ctype: 17235980, active: true, name: "412 Hiway", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -173,7 +173,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235982, active: true, name: "412 Greenback 25", params: []Parameter{
+	{ctype: 17235982, active: true, name: "412 Greenback 25", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -183,7 +183,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235983, active: true, name: "412 Brit T-75", params: []Parameter{
+	{ctype: 17235983, active: true, name: "412 Brit T-75", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -193,7 +193,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235984, active: true, name: "412 Tread V-30", params: []Parameter{
+	{ctype: 17235984, active: true, name: "412 Tread V-30", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -203,7 +203,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235985, active: true, name: "412 Greenback 30", params: []Parameter{
+	{ctype: 17235985, active: true, name: "412 Greenback 30", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},
@@ -213,7 +213,7 @@ var cabs = []Cab{
 			list: []string{"57 On XS", "57 Off XS", "409 Dyn", "421 Dyn", "4038 Rbn",
 				"121 Rbn", "67 Cond", "87 Cond"}},
 	}},
-	Cab{ctype: 17235986, active: true, name: "115 Flip Top", params: []Parameter{
+	{ctype: 17235986, active: true, name: "115 Flip Top", params: []Parameter{
 		&PerCentParam{GenericParameter: GenericParameter{id: CabERID, name: "E.R."}},
 		&FreqParam{GenericParameter: GenericParameter{id: CabLowCutID, name: "Low Cut"}, min: 20, max: 500},
 		&PerCentParam{GenericParameter: GenericParameter{id: CabResLevelID, name: "Res Level"}},

@@ -46,7 +46,7 @@ func NewRawMessage(data []byte) *RawMessage {
 	m.mtype = data[2]
 	m.ukno1 = data[3]
 	if len(data) > 4 {
-		m.data = data[4:len(data)]
+		m.data = data[4:]
 	}
 	return &m
 }
@@ -86,7 +86,7 @@ func (m *RawMessage) Export() []byte {
 
 func (m *RawMessage) Extend(rm *RawMessage) error {
 	if rm.mtype != RawMessageExt {
-		return fmt.Errorf("You can't extend a rawMessage with non Ext type")
+		return fmt.Errorf("you can't extend a rawMessage with non Ext type")
 	}
 	if len(rm.data) > 0 {
 		m.data = append(m.data, rm.data...)

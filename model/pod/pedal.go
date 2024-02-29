@@ -37,46 +37,46 @@ type Pedal struct {
 }
 
 var pedals = []Pedal{
-	Pedal{ptype: nonePedal, active: true, stype: "None", name: "None"},
+	{ptype: nonePedal, active: true, stype: "None", name: "None"},
 	/*
 	 * Dynamics section
 	 */
-	Pedal{ptype: 33554443, active: true, stype: "Dynamics", name: "Red Comp",
+	{ptype: 33554443, active: true, stype: "Dynamics", name: "Red Comp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Sustain"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Level"}},
 		}},
-	Pedal{ptype: 33554444, active: true, stype: "Dynamics", name: "Blue Comp",
+	{ptype: 33554444, active: true, stype: "Dynamics", name: "Blue Comp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Sustain"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Level"}},
 		}},
-	Pedal{ptype: 33554445, active: true, stype: "Dynamics", name: "Blue Comp Treble",
+	{ptype: 33554445, active: true, stype: "Dynamics", name: "Blue Comp Treble",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Level"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Sustain"}},
 		}},
-	Pedal{ptype: 33554446, active: true, stype: "Dynamics", name: "Tube Comp",
+	{ptype: 33554446, active: true, stype: "Dynamics", name: "Tube Comp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Threshold"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Level"}},
 		}},
-	Pedal{ptype: 33554447, active: true, stype: "Dynamics", name: "Vetta Comp",
+	{ptype: 33554447, active: true, stype: "Dynamics", name: "Vetta Comp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Sensitivity"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Level"}},
 		}},
-	Pedal{ptype: 33554448, active: true, stype: "Dynamics", name: "Vetta Juice",
+	{ptype: 33554448, active: true, stype: "Dynamics", name: "Vetta Juice",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Amount"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Level"}},
 		}},
-	Pedal{ptype: 33554449, active: true, stype: "Dynamics", name: "Noise Gate",
+	{ptype: 33554449, active: true, stype: "Dynamics", name: "Noise Gate",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Threshold"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Decay"}},
 		}},
-	Pedal{ptype: 33554450, active: true, stype: "Dynamics", name: "Boost Comp",
+	{ptype: 33554450, active: true, stype: "Dynamics", name: "Boost Comp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -84,7 +84,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33554451, active: true, stype: "Dynamics", name: "Hard Gate",
+	{ptype: 33554451, active: true, stype: "Dynamics", name: "Hard Gate",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Open Threshold"}, max: 0, min: -96},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Close Threshold"}, max: 0, min: -96},
@@ -94,7 +94,7 @@ var pedals = []Pedal{
 	/*
 	 * Delay section
 	 */
-	Pedal{ptype: 33685521, active: true, stype: "Delay", name: "Digital Delay",
+	{ptype: 33685521, active: true, stype: "Delay", name: "Digital Delay",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -102,7 +102,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685522, active: true, stype: "Delay", name: "Digital Delay W/Mod",
+	{ptype: 33685522, active: true, stype: "Delay", name: "Digital Delay W/Mod",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -110,7 +110,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Depth"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685523, active: true, stype: "Delay", name: "Stereo Delay",
+	{ptype: 33685523, active: true, stype: "Delay", name: "Stereo Delay",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "L Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "L-FDBK"}},
@@ -118,7 +118,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "R-FDBK"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685524, active: true, stype: "Delay", name: "Analog Echo",
+	{ptype: 33685524, active: true, stype: "Delay", name: "Analog Echo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -126,7 +126,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685525, active: true, stype: "Delay", name: "Analog W/Mod",
+	{ptype: 33685525, active: true, stype: "Delay", name: "Analog W/Mod",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -134,7 +134,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Depth"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685530, active: true, stype: "Delay", name: "Multi-Head",
+	{ptype: 33685530, active: true, stype: "Delay", name: "Multi-Head",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -142,7 +142,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Heads 3-4"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685533, active: true, stype: "Delay", name: "Low Res Delay",
+	{ptype: 33685533, active: true, stype: "Delay", name: "Low Res Delay",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -150,7 +150,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Res"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685536, active: true, stype: "Delay", name: "Ping Pong",
+	{ptype: 33685536, active: true, stype: "Delay", name: "Ping Pong",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -158,7 +158,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Spread"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685537, active: true, stype: "Delay", name: "Reverse",
+	{ptype: 33685537, active: true, stype: "Delay", name: "Reverse",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -166,7 +166,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Depth"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685538, active: true, stype: "Delay", name: "Dynamic Delay",
+	{ptype: 33685538, active: true, stype: "Delay", name: "Dynamic Delay",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -174,7 +174,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Ducking"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685539, active: true, stype: "Delay", name: "Auto-Volume Echo",
+	{ptype: 33685539, active: true, stype: "Delay", name: "Auto-Volume Echo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -182,7 +182,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685546, active: true, stype: "Delay", name: "Tube Echo",
+	{ptype: 33685546, active: true, stype: "Delay", name: "Tube Echo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -190,7 +190,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685547, active: true, stype: "Delay", name: "Tube Echo Dry",
+	{ptype: 33685547, active: true, stype: "Delay", name: "Tube Echo Dry",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -198,7 +198,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685548, active: true, stype: "Delay", name: "Tape Echo",
+	{ptype: 33685548, active: true, stype: "Delay", name: "Tape Echo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -206,7 +206,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685549, active: true, stype: "Delay", name: "Tape Echo Dry",
+	{ptype: 33685549, active: true, stype: "Delay", name: "Tape Echo Dry",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -214,7 +214,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685550, active: true, stype: "Delay", name: "Sweep Echo",
+	{ptype: 33685550, active: true, stype: "Delay", name: "Sweep Echo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -222,7 +222,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Swp Dep"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685551, active: true, stype: "Delay", name: "Sweep Echo Dry",
+	{ptype: 33685551, active: true, stype: "Delay", name: "Sweep Echo Dry",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -230,7 +230,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Swp Dep"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685552, active: true, stype: "Delay", name: "Echo Platter",
+	{ptype: 33685552, active: true, stype: "Delay", name: "Echo Platter",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -238,7 +238,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Mix"}},
 		}},
-	Pedal{ptype: 33685553, active: true, stype: "Delay", name: "Echo Platter Dry",
+	{ptype: 33685553, active: true, stype: "Delay", name: "Echo Platter Dry",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Time"}, min: 20, max: 2000},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "FDBK"}},
@@ -249,7 +249,7 @@ var pedals = []Pedal{
 	/*
 	 * Modulation section
 	 */
-	Pedal{ptype: 33751072, active: true, stype: "Modulation", name: "Opto Tremolo",
+	{ptype: 33751072, active: true, stype: "Modulation", name: "Opto Tremolo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -257,7 +257,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751073, active: true, stype: "Modulation", name: "Bias Tremolo",
+	{ptype: 33751073, active: true, stype: "Modulation", name: "Bias Tremolo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -265,7 +265,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751074, active: true, stype: "Modulation", name: "Phaser",
+	{ptype: 33751074, active: true, stype: "Modulation", name: "Phaser",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -275,7 +275,7 @@ var pedals = []Pedal{
 			},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751075, active: true, stype: "Modulation", name: "Dual Phaser",
+	{ptype: 33751075, active: true, stype: "Modulation", name: "Dual Phaser",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -284,7 +284,7 @@ var pedals = []Pedal{
 				list: []string{"Sine", "Square"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751076, active: true, stype: "Modulation", name: "Panned Phaser",
+	{ptype: 33751076, active: true, stype: "Modulation", name: "Panned Phaser",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -293,7 +293,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "PanSpd"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751077, active: true, stype: "Modulation", name: "U-Vibe",
+	{ptype: 33751077, active: true, stype: "Modulation", name: "U-Vibe",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -301,7 +301,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751078, active: true, stype: "Modulation", name: "Rotary Drum",
+	{ptype: 33751078, active: true, stype: "Modulation", name: "Rotary Drum",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, binValueType: float32Type,
 				list: []string{"Slow", "Fast"}},
@@ -310,7 +310,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751079, active: true, stype: "Modulation", name: "Rotary Drum/Hrn",
+	{ptype: 33751079, active: true, stype: "Modulation", name: "Rotary Drum/Hrn",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, binValueType: float32Type,
 				list: []string{"Slow", "Fast"}},
@@ -319,7 +319,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751080, active: true, stype: "Modulation", name: "Analog Flanger",
+	{ptype: 33751080, active: true, stype: "Modulation", name: "Analog Flanger",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -327,7 +327,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Manual"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751081, active: true, stype: "Modulation", name: "Jet Flanger",
+	{ptype: 33751081, active: true, stype: "Modulation", name: "Jet Flanger",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -335,7 +335,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Manual"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751082, active: true, stype: "Modulation", name: "Analog Chorus",
+	{ptype: 33751082, active: true, stype: "Modulation", name: "Analog Chorus",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -344,7 +344,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751083, active: true, stype: "Modulation", name: "Dimension",
+	{ptype: 33751083, active: true, stype: "Modulation", name: "Dimension",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Sw1"}, binValueType: float32Type,
 				list: []string{"SW1 OFF", "SW1 ON"}},
@@ -356,7 +356,7 @@ var pedals = []Pedal{
 				list: []string{"SW4 OFF", "SW4 ON"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751084, active: true, stype: "Modulation", name: "Tri Chorus",
+	{ptype: 33751084, active: true, stype: "Modulation", name: "Tri Chorus",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -364,7 +364,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Depth3"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751085, active: true, stype: "Modulation", name: "Pitch Vibrato",
+	{ptype: 33751085, active: true, stype: "Modulation", name: "Pitch Vibrato",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -372,7 +372,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751086, active: true, stype: "Modulation", name: "Ring Modulator",
+	{ptype: 33751086, active: true, stype: "Modulation", name: "Ring Modulator",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Shape"}},
@@ -380,7 +380,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Speed"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751087, active: true, stype: "Modulation", name: "Panner",
+	{ptype: 33751087, active: true, stype: "Modulation", name: "Panner",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Depth"}},
@@ -390,7 +390,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751104, active: true, stype: "Modulation", name: "Barberpole Phaser",
+	{ptype: 33751104, active: true, stype: "Modulation", name: "Barberpole Phaser",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Fdbk"}},
@@ -398,14 +398,14 @@ var pedals = []Pedal{
 				list: []string{"Up", "Down", "Stereo"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751106, active: true, stype: "Modulation", name: "Frequency Shifter",
+	{ptype: 33751106, active: true, stype: "Modulation", name: "Frequency Shifter",
 		params: []Parameter{
 			&FreqParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}, min: 0, max: 3520},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Mode"}, binValueType: float32Type,
 				list: []string{"Up", "Down", "Stereo"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33751107, active: true, stype: "Modulation", name: "Pattern Tremolo",
+	{ptype: 33751107, active: true, stype: "Modulation", name: "Pattern Tremolo",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Step1"}, binValueType: float32Type,
@@ -429,18 +429,18 @@ var pedals = []Pedal{
 					"Full", "Skip"},
 			},
 		}},
-	Pedal{ptype: 33751109, active: true, stype: "Modulation", name: "Script Phase",
+	{ptype: 33751109, active: true, stype: "Modulation", name: "Script Phase",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 		}},
-	Pedal{ptype: 33751111, active: true, stype: "Modulation", name: "AC Flanger",
+	{ptype: 33751111, active: true, stype: "Modulation", name: "AC Flanger",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Width"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Regen"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Manual"}},
 		}},
-	Pedal{ptype: 33751113, active: true, stype: "Modulation", name: "80A Flanger",
+	{ptype: 33751113, active: true, stype: "Modulation", name: "80A Flanger",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Range"}},
@@ -452,84 +452,84 @@ var pedals = []Pedal{
 	/*
 	 * Reverb section
 	 */
-	Pedal{ptype: 33816604, active: true, stype: "Reverb", name: "'63 Spring",
+	{ptype: 33816604, active: true, stype: "Reverb", name: "'63 Spring",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816605, active: true, stype: "Reverb", name: "Spring",
+	{ptype: 33816605, active: true, stype: "Reverb", name: "Spring",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816606, active: true, stype: "Reverb", name: "Plate",
+	{ptype: 33816606, active: true, stype: "Reverb", name: "Plate",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816607, active: true, stype: "Reverb", name: "Room",
+	{ptype: 33816607, active: true, stype: "Reverb", name: "Room",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816608, active: true, stype: "Reverb", name: "Chamber",
+	{ptype: 33816608, active: true, stype: "Reverb", name: "Chamber",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816609, active: true, stype: "Reverb", name: "Hall",
+	{ptype: 33816609, active: true, stype: "Reverb", name: "Hall",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816610, active: true, stype: "Reverb", name: "Ducking",
+	{ptype: 33816610, active: true, stype: "Reverb", name: "Ducking",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816611, active: true, stype: "Reverb", name: "Octo",
+	{ptype: 33816611, active: true, stype: "Reverb", name: "Octo",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816612, active: true, stype: "Reverb", name: "Cave",
+	{ptype: 33816612, active: true, stype: "Reverb", name: "Cave",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816613, active: true, stype: "Reverb", name: "Tile",
+	{ptype: 33816613, active: true, stype: "Reverb", name: "Tile",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816614, active: true, stype: "Reverb", name: "Echo",
+	{ptype: 33816614, active: true, stype: "Reverb", name: "Echo",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Decay"}},
 			&TimeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Predelay"}, maxMs: 200},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33816615, active: true, stype: "Reverb", name: "Particle Verb",
+	{ptype: 33816615, active: true, stype: "Reverb", name: "Particle Verb",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Dwell"}},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Condition"}, binValueType: float32Type,
@@ -540,7 +540,7 @@ var pedals = []Pedal{
 	/*
 	 * Distortion section
 	 */
-	Pedal{ptype: 33882122, active: true, stype: "Distortion", name: "Jet Fuzz",
+	{ptype: 33882122, active: true, stype: "Distortion", name: "Jet Fuzz",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Fdbk"}},
@@ -548,7 +548,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Speed"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882123, active: true, stype: "Distortion", name: "Classic Dist",
+	{ptype: 33882123, active: true, stype: "Distortion", name: "Classic Dist",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -556,7 +556,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882124, active: true, stype: "Distortion", name: "Octave Fuzz",
+	{ptype: 33882124, active: true, stype: "Distortion", name: "Octave Fuzz",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -564,7 +564,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882125, active: true, stype: "Distortion", name: "Tube Drive",
+	{ptype: 33882125, active: true, stype: "Distortion", name: "Tube Drive",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -572,7 +572,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882126, active: true, stype: "Distortion", name: "Screamer",
+	{ptype: 33882126, active: true, stype: "Distortion", name: "Screamer",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -580,7 +580,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882127, active: true, stype: "Distortion", name: "Fuzz Pi",
+	{ptype: 33882127, active: true, stype: "Distortion", name: "Fuzz Pi",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -588,7 +588,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882128, active: true, stype: "Distortion", name: "Overdrive",
+	{ptype: 33882128, active: true, stype: "Distortion", name: "Overdrive",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -596,7 +596,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882129, active: true, stype: "Distortion", name: "Facial Fuzz",
+	{ptype: 33882129, active: true, stype: "Distortion", name: "Facial Fuzz",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -604,7 +604,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882130, active: true, stype: "Distortion", name: "Line 6 Distortion",
+	{ptype: 33882130, active: true, stype: "Distortion", name: "Line 6 Distortion",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -612,7 +612,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882131, active: true, stype: "Distortion", name: "Line 6 Drive",
+	{ptype: 33882131, active: true, stype: "Distortion", name: "Line 6 Drive",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -620,7 +620,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882132, active: true, stype: "Distortion", name: "Sub Octave Fuzz",
+	{ptype: 33882132, active: true, stype: "Distortion", name: "Sub Octave Fuzz",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -628,7 +628,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882133, active: true, stype: "Distortion", name: "Buzz Saw",
+	{ptype: 33882133, active: true, stype: "Distortion", name: "Buzz Saw",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -636,7 +636,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882134, active: true, stype: "Distortion", name: "Heavy Dist",
+	{ptype: 33882134, active: true, stype: "Distortion", name: "Heavy Dist",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -644,7 +644,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882135, active: true, stype: "Distortion", name: "Jumbo Fuzz",
+	{ptype: 33882135, active: true, stype: "Distortion", name: "Jumbo Fuzz",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -652,7 +652,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Treble"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Output"}},
 		}},
-	Pedal{ptype: 33882136, active: true, stype: "Distortion", name: "Color Drive",
+	{ptype: 33882136, active: true, stype: "Distortion", name: "Color Drive",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Bass"}},
@@ -663,42 +663,42 @@ var pedals = []Pedal{
 	/*
 	 * Wah section
 	 */
-	Pedal{ptype: 33947659, active: true, stype: "Wah", name: "Vetta Wah",
+	{ptype: 33947659, active: true, stype: "Wah", name: "Vetta Wah",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947660, active: true, stype: "Wah", name: "Fassel",
+	{ptype: 33947660, active: true, stype: "Wah", name: "Fassel",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947661, active: true, stype: "Wah", name: "Weeper",
+	{ptype: 33947661, active: true, stype: "Wah", name: "Weeper",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947662, active: true, stype: "Wah", name: "Chrome",
+	{ptype: 33947662, active: true, stype: "Wah", name: "Chrome",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947663, active: true, stype: "Wah", name: "Chrome Custom",
+	{ptype: 33947663, active: true, stype: "Wah", name: "Chrome Custom",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947664, active: true, stype: "Wah", name: "Throaty",
+	{ptype: 33947664, active: true, stype: "Wah", name: "Throaty",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947665, active: true, stype: "Wah", name: "Conductor",
+	{ptype: 33947665, active: true, stype: "Wah", name: "Conductor",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 33947666, active: true, stype: "Wah", name: "Colorful",
+	{ptype: 33947666, active: true, stype: "Wah", name: "Colorful",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Position"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
@@ -706,18 +706,18 @@ var pedals = []Pedal{
 	/*
 	 * Volume/Pan section
 	 */
-	Pedal{ptype: 34013188, active: true, stype: "Volume/Pan", name: "Volume",
+	{ptype: 34013188, active: true, stype: "Volume/Pan", name: "Volume",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Volume Level"}},
 		}},
-	Pedal{ptype: 34013189, active: true, stype: "Volume/Pan", name: "Pan",
+	{ptype: 34013189, active: true, stype: "Volume/Pan", name: "Pan",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Pan L-R Balance"}, min: -100, max: 100},
 		}},
 	/*
 	 * FX Loop
 	 */
-	Pedal{ptype: 34078720, active: true, stype: "FX Loop", name: "FX Loop",
+	{ptype: 34078720, active: true, stype: "FX Loop", name: "FX Loop",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Send"}, min: -80, max: 0},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Return"}, min: 0, max: 24},
@@ -726,12 +726,12 @@ var pedals = []Pedal{
 	/*
 	 * Pitch section
 	 */
-	Pedal{ptype: 34144258, active: true, stype: "Pitch", name: "Pitch Glide",
+	{ptype: 34144258, active: true, stype: "Pitch", name: "Pitch Glide",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Pitch"}, min: -24, max: 24},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F010001, name: "Mix"}},
 		}},
-	Pedal{ptype: 34144259, active: true, stype: "Pitch", name: "Smart Harmony",
+	{ptype: 34144259, active: true, stype: "Pitch", name: "Smart Harmony",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F001801, name: "Key"}, binValueType: Int32Type,
 				list: []string{"A", "A#", "B", "C", "C#", "D", "D#", "E", "F",
@@ -748,7 +748,7 @@ var pedals = []Pedal{
 			},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F010001, name: "Mix"}},
 		}},
-	Pedal{ptype: 34144260, active: true, stype: "Pitch", name: "Bass Octaver",
+	{ptype: 34144260, active: true, stype: "Pitch", name: "Bass Octaver",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Tone"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Normal"}},
@@ -757,7 +757,7 @@ var pedals = []Pedal{
 	/*
 	 * Preamp+EQ section
 	 */
-	Pedal{ptype: 34209807, active: true, stype: "Filter", name: "Tron Up",
+	{ptype: 34209807, active: true, stype: "Filter", name: "Tron Up",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Q"}},
@@ -767,7 +767,7 @@ var pedals = []Pedal{
 				list: []string{"LP", "BP", "HP"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209808, active: true, stype: "Filter", name: "Tron Down",
+	{ptype: 34209808, active: true, stype: "Filter", name: "Tron Down",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Q"}},
@@ -777,7 +777,7 @@ var pedals = []Pedal{
 				list: []string{"LP", "BP", "HP"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209809, active: true, stype: "Filter", name: "Seeker",
+	{ptype: 34209809, active: true, stype: "Filter", name: "Seeker",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -788,7 +788,7 @@ var pedals = []Pedal{
 			},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209810, active: true, stype: "Filter", name: "Obi Wah",
+	{ptype: 34209810, active: true, stype: "Filter", name: "Obi Wah",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -797,7 +797,7 @@ var pedals = []Pedal{
 				list: []string{"LP", "BP", "HP"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209811, active: true, stype: "Filter", name: "Slow Filter",
+	{ptype: 34209811, active: true, stype: "Filter", name: "Slow Filter",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Q"}},
@@ -806,7 +806,7 @@ var pedals = []Pedal{
 				list: []string{"Up", "Down"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209812, active: true, stype: "Filter", name: "Q Filter",
+	{ptype: 34209812, active: true, stype: "Filter", name: "Q Filter",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Q"}},
@@ -815,7 +815,7 @@ var pedals = []Pedal{
 				list: []string{"LP", "BP", "HP"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209813, active: true, stype: "Filter", name: "Throbber",
+	{ptype: 34209813, active: true, stype: "Filter", name: "Throbber",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -825,7 +825,7 @@ var pedals = []Pedal{
 			},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209814, active: true, stype: "Filter", name: "Spin Cycle",
+	{ptype: 34209814, active: true, stype: "Filter", name: "Spin Cycle",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -833,7 +833,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "VolSens"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209815, active: true, stype: "Filter", name: "Comet Trails",
+	{ptype: 34209815, active: true, stype: "Filter", name: "Comet Trails",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -841,7 +841,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Gain"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209816, active: true, stype: "Filter", name: "Octisynth",
+	{ptype: 34209816, active: true, stype: "Filter", name: "Octisynth",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -849,7 +849,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Depth"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209817, active: true, stype: "Filter", name: "Growler",
+	{ptype: 34209817, active: true, stype: "Filter", name: "Growler",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -857,7 +857,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Pitch"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209818, active: true, stype: "Filter", name: "Synth O Matic",
+	{ptype: 34209818, active: true, stype: "Filter", name: "Synth O Matic",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Q"}},
@@ -868,7 +868,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Pitch"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209819, active: true, stype: "Filter", name: "Attack Synth",
+	{ptype: 34209819, active: true, stype: "Filter", name: "Attack Synth",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Wave"}, binValueType: float32Type,
@@ -877,7 +877,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Pitch"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209820, active: true, stype: "Filter", name: "Synth String",
+	{ptype: 34209820, active: true, stype: "Filter", name: "Synth String",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Freq"}},
@@ -885,7 +885,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Pitch"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209821, active: true, stype: "Filter", name: "Voice Box",
+	{ptype: 34209821, active: true, stype: "Filter", name: "Voice Box",
 		params: []Parameter{
 			&TempoParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Speed"}, min: 0.10, max: 15},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Start"}, binValueType: float32Type,
@@ -896,7 +896,7 @@ var pedals = []Pedal{
 				list: []string{"Auto 1", "Auto 2", "Auto 3", "Auto 4"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209822, active: true, stype: "Filter", name: "V-Tron",
+	{ptype: 34209822, active: true, stype: "Filter", name: "V-Tron",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Speed"}},
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Start"}, binValueType: float32Type,
@@ -907,7 +907,7 @@ var pedals = []Pedal{
 				list: []string{"Up", "Up/Down"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Mix"}},
 		}},
-	Pedal{ptype: 34209830, active: true, stype: "Filter", name: "Vocoder",
+	{ptype: 34209830, active: true, stype: "Filter", name: "Vocoder",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Input"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Mic"}},
@@ -917,7 +917,7 @@ var pedals = []Pedal{
 	/*
 	 * Preamp+EQ section
 	 */
-	Pedal{ptype: 34340873, active: true, stype: "Preamp+EQ", name: "Graphic EQ",
+	{ptype: 34340873, active: true, stype: "Preamp+EQ", name: "Graphic EQ",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "80Hz"}, min: -12, max: 12},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "220Hz"}, min: -12, max: 12},
@@ -925,7 +925,7 @@ var pedals = []Pedal{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "1.1kHz"}, min: -12, max: 12},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "2.2kHz"}, min: -12, max: 12},
 		}},
-	Pedal{ptype: 34340874, active: true, stype: "Preamp+EQ", name: "Studio EQ",
+	{ptype: 34340874, active: true, stype: "Preamp+EQ", name: "Studio EQ",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Low Freq"}, binValueType: float32Type,
 				maxIDShift: 1, list: []string{"75Hz", "150Hz",
@@ -937,7 +937,7 @@ var pedals = []Pedal{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Hi Gain"}, min: -11, max: 11},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Gain"}, min: -18, max: 18},
 		}},
-	Pedal{ptype: 34340875, active: true, stype: "Preamp+EQ", name: "Parametric EQ",
+	{ptype: 34340875, active: true, stype: "Preamp+EQ", name: "Parametric EQ",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Lows"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Highs"}},
@@ -945,7 +945,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Q"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Gain"}},
 		}},
-	Pedal{ptype: 34340876, active: true, stype: "Preamp+EQ", name: "4 Band Shift EQ",
+	{ptype: 34340876, active: true, stype: "Preamp+EQ", name: "4 Band Shift EQ",
 		params: []Parameter{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Low"}, min: -12, max: 12},
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Low Mid"}, min: -12, max: 12},
@@ -953,7 +953,7 @@ var pedals = []Pedal{
 			&RangeParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Hi"}, min: -12, max: 12},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Shift"}},
 		}},
-	Pedal{ptype: 34340877, active: true, stype: "Preamp+EQ", name: "Mid Focus EQ",
+	{ptype: 34340877, active: true, stype: "Preamp+EQ", name: "Mid Focus EQ",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Hi Pass Freq"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Hi Pass Q"}},
@@ -961,7 +961,7 @@ var pedals = []Pedal{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Low Pass Q"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Gain"}},
 		}},
-	Pedal{ptype: 34340878, active: true, stype: "Preamp+EQ", name: "Vintage Pre",
+	{ptype: 34340878, active: true, stype: "Preamp+EQ", name: "Vintage Pre",
 		params: []Parameter{
 			&ListParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Phase"}, binValueType: float32Type,
 				list: []string{"0", "180"},
@@ -1072,7 +1072,6 @@ func (p *Pedal) SetPos(pos uint16, posType uint8) {
 		p2 := p.preset.GetPedal(uint16(i))
 		p2Pos, p2PosType := p2.GetPos()
 		p2.SetPosWithoutCheck(uint16(int(p2Pos)-incr), p2PosType)
-		p2Pos, _ = p2.GetPos()
 	}
 	p.pos = pos
 	p.posType = posType

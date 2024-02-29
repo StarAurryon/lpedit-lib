@@ -37,8 +37,8 @@ type Amp struct {
 }
 
 var amps = []Amp{
-	Amp{atype: ampDisabled, hasDt: false, active: true, name: "Amp Disabled"},
-	Amp{atype: 458752, hasDt: true, active: true, name: "phD Motorway",
+	{atype: ampDisabled, hasDt: false, active: true, name: "Amp Disabled"},
+	{atype: 458752, hasDt: true, active: true, name: "phD Motorway",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -52,7 +52,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458753, hasDt: true, active: true, name: "Tweed B-Man Normal",
+	{atype: 458753, hasDt: true, active: true, name: "Tweed B-Man Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -66,7 +66,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458754, hasDt: true, active: true, name: "Tweed B-Man Bright",
+	{atype: 458754, hasDt: true, active: true, name: "Tweed B-Man Bright",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -80,7 +80,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458755, hasDt: true, active: true, name: "Blackface ‘Lux Normal",
+	{atype: 458755, hasDt: true, active: true, name: "Blackface ‘Lux Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -94,7 +94,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458756, hasDt: true, active: true, name: "Blackface ‘Lux Vibrato",
+	{atype: 458756, hasDt: true, active: true, name: "Blackface ‘Lux Vibrato",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -108,7 +108,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458757, hasDt: true, active: true, name: "Blackface Double Normal",
+	{atype: 458757, hasDt: true, active: true, name: "Blackface Double Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -122,7 +122,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458758, hasDt: true, active: true, name: "Blackface Double Vibrato",
+	{atype: 458758, hasDt: true, active: true, name: "Blackface Double Vibrato",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -136,7 +136,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458760, hasDt: true, active: true, name: "Hiway 100",
+	{atype: 458760, hasDt: true, active: true, name: "Hiway 100",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -150,7 +150,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458761, hasDt: true, active: true, name: "Brit J-45 Normal",
+	{atype: 458761, hasDt: true, active: true, name: "Brit J-45 Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -164,7 +164,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458762, hasDt: true, active: true, name: "Brit J-45 Bright",
+	{atype: 458762, hasDt: true, active: true, name: "Brit J-45 Bright",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -178,7 +178,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458763, hasDt: true, active: true, name: "Treadplate",
+	{atype: 458763, hasDt: true, active: true, name: "Treadplate",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -192,7 +192,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458764, hasDt: true, active: true, name: "Brit P-75 Normal",
+	{atype: 458764, hasDt: true, active: true, name: "Brit P-75 Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -206,7 +206,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458765, hasDt: true, active: true, name: "Brit P-75 Bright",
+	{atype: 458765, hasDt: true, active: true, name: "Brit P-75 Bright",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -220,7 +220,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458766, hasDt: true, active: true, name: "Super O",
+	{atype: 458766, hasDt: true, active: true, name: "Super O",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -234,7 +234,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458768, hasDt: true, active: true, name: "Class A-15",
+	{atype: 458768, hasDt: true, active: true, name: "Class A-15",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -248,7 +248,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458769, hasDt: true, active: true, name: "Class A-30 TB",
+	{atype: 458769, hasDt: true, active: true, name: "Class A-30 TB",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -262,7 +262,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458770, hasDt: true, active: true, name: "Divide 9/15",
+	{atype: 458770, hasDt: true, active: true, name: "Divide 9/15",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -276,7 +276,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458772, hasDt: true, active: true, name: "Gibtone 185",
+	{atype: 458772, hasDt: true, active: true, name: "Gibtone 185",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -290,7 +290,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458773, hasDt: true, active: true, name: "Brit J-800",
+	{atype: 458773, hasDt: true, active: true, name: "Brit J-800",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -304,7 +304,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458775, hasDt: true, active: true, name: "Bomber Uber",
+	{atype: 458775, hasDt: true, active: true, name: "Bomber Uber",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -318,7 +318,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458777, hasDt: true, active: true, name: "Angel F-Ball",
+	{atype: 458777, hasDt: true, active: true, name: "Angel F-Ball",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -332,7 +332,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458779, hasDt: true, active: true, name: "phD Motorway Preamp",
+	{atype: 458779, hasDt: true, active: true, name: "phD Motorway Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -341,7 +341,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458780, hasDt: true, active: true, name: "Tweed B-Man Normal Preamp",
+	{atype: 458780, hasDt: true, active: true, name: "Tweed B-Man Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -350,7 +350,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458781, hasDt: true, active: true, name: "Tweed B-Man Bright Preamp",
+	{atype: 458781, hasDt: true, active: true, name: "Tweed B-Man Bright Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -359,7 +359,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458782, hasDt: true, active: true, name: "Blackface ‘Lux Normal Preamp",
+	{atype: 458782, hasDt: true, active: true, name: "Blackface ‘Lux Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -368,7 +368,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458783, hasDt: true, active: true, name: "Blackface ‘Lux Vibrato Preamp",
+	{atype: 458783, hasDt: true, active: true, name: "Blackface ‘Lux Vibrato Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -377,7 +377,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458784, hasDt: true, active: true, name: "Blackface Double Normal Preamp",
+	{atype: 458784, hasDt: true, active: true, name: "Blackface Double Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -386,7 +386,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458785, hasDt: true, active: true, name: "Blackface Double Vibrato Preamp",
+	{atype: 458785, hasDt: true, active: true, name: "Blackface Double Vibrato Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -395,7 +395,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458787, hasDt: true, active: true, name: "Hiway 100 Preamp",
+	{atype: 458787, hasDt: true, active: true, name: "Hiway 100 Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -404,7 +404,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458788, hasDt: true, active: true, name: "Brit J-45 Normal Preamp",
+	{atype: 458788, hasDt: true, active: true, name: "Brit J-45 Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -413,7 +413,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458789, hasDt: true, active: true, name: "Brit J-45 Bright Preamp",
+	{atype: 458789, hasDt: true, active: true, name: "Brit J-45 Bright Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -422,7 +422,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458790, hasDt: true, active: true, name: "Treadplate Preamp",
+	{atype: 458790, hasDt: true, active: true, name: "Treadplate Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -431,7 +431,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458791, hasDt: true, active: true, name: "Brit P-75 Normal Preamp",
+	{atype: 458791, hasDt: true, active: true, name: "Brit P-75 Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -440,7 +440,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458792, hasDt: true, active: true, name: "Brit P-75 Bright Preamp",
+	{atype: 458792, hasDt: true, active: true, name: "Brit P-75 Bright Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -449,7 +449,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458793, hasDt: true, active: true, name: "Super O Preamp",
+	{atype: 458793, hasDt: true, active: true, name: "Super O Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -458,7 +458,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458795, hasDt: true, active: true, name: "Class A-15 Preamp",
+	{atype: 458795, hasDt: true, active: true, name: "Class A-15 Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -467,7 +467,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458796, hasDt: true, active: true, name: "Class A-30 TB Preamp",
+	{atype: 458796, hasDt: true, active: true, name: "Class A-30 TB Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -476,7 +476,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458797, hasDt: true, active: true, name: "Divide 9/15 Preamp",
+	{atype: 458797, hasDt: true, active: true, name: "Divide 9/15 Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -485,7 +485,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458799, hasDt: true, active: true, name: "Gibtone 185 Preamp",
+	{atype: 458799, hasDt: true, active: true, name: "Gibtone 185 Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -494,7 +494,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458800, hasDt: true, active: true, name: "Brit J-800 Preamp",
+	{atype: 458800, hasDt: true, active: true, name: "Brit J-800 Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -503,7 +503,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458802, hasDt: true, active: true, name: "Bomber Uber Preamp",
+	{atype: 458802, hasDt: true, active: true, name: "Bomber Uber Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -512,7 +512,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458804, hasDt: true, active: true, name: "Angel F-Ball Preamp",
+	{atype: 458804, hasDt: true, active: true, name: "Angel F-Ball Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -521,30 +521,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458834, hasDt: true, active: true, name: "Line 6 Elektrik",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
-		}},
-	Amp{atype: 458835, hasDt: true, active: true, name: "Line 6 Elektrik Preamp",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-		}},
-	Amp{atype: 458837, hasDt: true, active: true, name: "Plexi Lead 100 Normal",
+	{atype: 458834, hasDt: true, active: true, name: "Line 6 Elektrik",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -558,7 +535,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458838, hasDt: true, active: true, name: "Plexi Lead 100 Normal Preamp",
+	{atype: 458835, hasDt: true, active: true, name: "Line 6 Elektrik Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -567,30 +544,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458840, hasDt: true, active: true, name: "Plexi Lead 100 Bright",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
-		}},
-	Amp{atype: 458841, hasDt: true, active: true, name: "Plexi Lead 100 Bright Preamp",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-		}},
-	Amp{atype: 458843, hasDt: true, active: true, name: "Flip Top",
+	{atype: 458837, hasDt: true, active: true, name: "Plexi Lead 100 Normal",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -604,7 +558,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458844, hasDt: true, active: true, name: "Flip Top Preamp",
+	{atype: 458838, hasDt: true, active: true, name: "Plexi Lead 100 Normal Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -613,30 +567,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458846, hasDt: true, active: true, name: "Solo 100 Clean",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
-		}},
-	Amp{atype: 458847, hasDt: true, active: true, name: "Solo 100 Clean Preamp",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-		}},
-	Amp{atype: 458849, hasDt: true, active: true, name: "Solo 100 Crunch",
+	{atype: 458840, hasDt: true, active: true, name: "Plexi Lead 100 Bright",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -650,7 +581,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458850, hasDt: true, active: true, name: "Solo 100 Crunch Preamp",
+	{atype: 458841, hasDt: true, active: true, name: "Plexi Lead 100 Bright Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -659,30 +590,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458852, hasDt: true, active: true, name: "Solo 100 OD",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
-		}},
-	Amp{atype: 458853, hasDt: true, active: true, name: "Solo 100 OD Preamp",
-		params: []Parameter{
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
-			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
-		}},
-	Amp{atype: 458855, hasDt: true, active: true, name: "Line 6 Doom",
+	{atype: 458843, hasDt: true, active: true, name: "Flip Top",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -696,7 +604,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458856, hasDt: true, active: true, name: "Line 6 Doom Preamp",
+	{atype: 458844, hasDt: true, active: true, name: "Flip Top Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -705,7 +613,7 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
 		}},
-	Amp{atype: 458858, hasDt: true, active: true, name: "Line 6 Epic",
+	{atype: 458846, hasDt: true, active: true, name: "Solo 100 Clean",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -719,7 +627,99 @@ var amps = []Amp{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
 		}},
-	Amp{atype: 458859, hasDt: true, active: true, name: "Line 6 Epic Preamp",
+	{atype: 458847, hasDt: true, active: true, name: "Solo 100 Clean Preamp",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+		}},
+	{atype: 458849, hasDt: true, active: true, name: "Solo 100 Crunch",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
+		}},
+	{atype: 458850, hasDt: true, active: true, name: "Solo 100 Crunch Preamp",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+		}},
+	{atype: 458852, hasDt: true, active: true, name: "Solo 100 OD",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
+		}},
+	{atype: 458853, hasDt: true, active: true, name: "Solo 100 OD Preamp",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+		}},
+	{atype: 458855, hasDt: true, active: true, name: "Line 6 Doom",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
+		}},
+	{atype: 458856, hasDt: true, active: true, name: "Line 6 Doom Preamp",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+		}},
+	{atype: 458858, hasDt: true, active: true, name: "Line 6 Epic",
+		params: []Parameter{
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100001, name: "Mid"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100002, name: "Treble"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100004, name: "Presence"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100005, name: "Volume"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000B, name: "Master"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100008, name: "SAG"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100007, name: "HUM"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100009, name: "Bias"}},
+			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F10000A, name: "Bias X"}},
+		}},
+	{atype: 458859, hasDt: true, active: true, name: "Line 6 Epic Preamp",
 		params: []Parameter{
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100003, name: "Drive"}},
 			&PerCentParam{GenericParameter: GenericParameter{id: 0x3F100000, name: "Bass"}},
@@ -823,12 +823,12 @@ func (a *Amp) SetActive(active bool) {
 	a.active = active
 }
 
+// ToDo review
 func (a *Amp) SetPos(pos uint16, posType uint8) {
 	if a.id != 0 {
 		return
 	}
 	cabA := a.preset.GetCab(0)
-	pos = 0
 	switch posType {
 	case PedalPosStart:
 		a.pos = 5

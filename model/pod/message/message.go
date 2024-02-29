@@ -62,7 +62,7 @@ type IMessage interface {
 	GetSubType() uint16
 	IsOk() bool
 	LogInfo()
-	Parse(*pod.Pod) (error, int, interface{})
+	Parse(*pod.Pod) (int, interface{}, error)
 	SetData([]byte)
 }
 
@@ -89,10 +89,10 @@ func (m *Message) GetSubType() uint16  { return m.smtype }
 func (m *Message) IsOk() bool          { return m.msize <= len(m.data) }
 func (m *Message) SetData(data []byte) { m.data = data }
 
-func (m *Message) Parse(*pod.Pod) (error, int, interface{}) {
+func (m *Message) Parse(*pod.Pod) (int, interface{}, error) {
 	info := fmt.Sprintf("No defined pase fuction for %s message, mtype: 0x%x, smtype 0x%x",
 		m.mname, m.mtype, m.smtype)
-	return fmt.Errorf(info), ct.StatusWarning(), nil
+	return ct.StatusWarning(), nil, fmt.Errorf(info)
 }
 
 type ActiveChange struct {
@@ -314,27 +314,27 @@ func newMessage2(mtype reflect.Type) IMessage {
 	return nil
 }
 
-func NewMessage(rm RawMessage) (error, IMessage) {
+func NewMessage(rm RawMessage) (IMessage, error) {
 	if rm.mtype != RawMessageBegin {
-		return fmt.Errorf("You can't init a message with a non Begin Type"), nil
+		return nil, fmt.Errorf("tou can't init a message with a non Begin Type")
 	}
 	if len(rm.data) < 8 {
-		return fmt.Errorf("The size of the RawMessage is too small to get the messageType"), nil
+		return nil, fmt.Errorf("the size of the RawMessage is too small to get the messageType")
 	}
 
 	mtype := binary.LittleEndian.Uint16(rm.data[0:2])
 	smtype := binary.LittleEndian.Uint16(rm.data[6:8])
 	m := newMessage(mtype, smtype)
 	if m == nil {
-		return nil, &Message{mname: "Unknown", data: rm.data,
-			mtype: mtype, smtype: smtype}
+		return &Message{mname: "Unknown", data: rm.data,
+			mtype: mtype, smtype: smtype}, nil
 	}
 
 	m.SetData(rm.data)
 	if !m.IsOk() {
-		return fmt.Errorf("The size of the RawMessage is too small\n"), nil
+		return nil, fmt.Errorf("the size of the RawMessage is too small")
 	}
-	return nil, m
+	return m, nil
 }
 
 func (m Message) LogInfo() {

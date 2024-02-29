@@ -94,7 +94,7 @@ func (dt *DT) SetBinClass(data byte) error {
 	case 0x7f:
 		dt.class = true
 	default:
-		return fmt.Errorf("Wrong bin value for class, received: 0x%x", data)
+		return fmt.Errorf("wrong bin value for class, received: 0x%x", data)
 	}
 	return nil
 }
@@ -106,14 +106,14 @@ func (dt *DT) SetBinMode(data byte) error {
 	case 0x7f:
 		dt.mode = true
 	default:
-		return fmt.Errorf("Wrong bin value for mode, received: 0x%x", data)
+		return fmt.Errorf("wrong bin value for mode, received: 0x%x", data)
 	}
 	return nil
 }
 
 func (dt *DT) SetBinTopology(data byte) error {
 	if data > 3 {
-		return fmt.Errorf("Wrong bin value for topology, received: 0x%x", data)
+		return fmt.Errorf("wrong bin value for topology, received: 0x%x", data)
 	}
 	dt.topology = data
 	return nil
@@ -126,7 +126,7 @@ func (dt *DT) SetClass(s string) error {
 	case "A/B":
 		dt.class = true
 	default:
-		return fmt.Errorf("Value must be \"A\" or \"A\\B\", received \"%s\"", s)
+		return fmt.Errorf("value must be \"A\" or \"A\\B\", received \"%s\"", s)
 	}
 	return nil
 }
@@ -138,7 +138,7 @@ func (dt *DT) SetMode(s string) error {
 	case "Pent":
 		dt.mode = true
 	default:
-		return fmt.Errorf("Value must be \"A\" or \"A\\B\", received \"%s\"", s)
+		return fmt.Errorf("value must be \"A\" or \"A\\B\", received \"%s\"", s)
 	}
 	return nil
 }
@@ -150,7 +150,7 @@ func (dt *DT) SetTopology(s string) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("Value incorrect, received \"%s\"", s)
+	return fmt.Errorf("value incorrect, received \"%s\"", s)
 }
 
 func (dt *DT) LockData()   { dt.preset.LockData() }

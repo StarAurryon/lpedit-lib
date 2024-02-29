@@ -42,12 +42,12 @@ const (
 	PresetTempo
 )
 
-type PedalBoardSplitChannel struct {
-	aVol float32
-	bVol float32
-	aPan float32
-	bPan float32
-}
+// type PedalBoardSplitChannel struct {
+// 	aVol float32
+// 	bVol float32
+// 	aPan float32
+// 	bPan float32
+// }
 
 type Preset struct {
 	id         uint8
@@ -56,7 +56,7 @@ type Preset struct {
 	name       [16]byte
 	parameters [4]Parameter
 	set        *Set
-	split      PedalBoardSplitChannel
+	//split      PedalBoardSplitChannel
 }
 
 func newPreset(id uint8, s *Set) *Preset {
