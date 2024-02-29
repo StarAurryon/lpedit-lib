@@ -28,11 +28,60 @@ import (
 	"github.com/StarAurryon/lpedit-lib/hw"
 	"github.com/StarAurryon/lpedit-lib/model/pod"
 	"github.com/StarAurryon/lpedit-lib/model/pod/message"
+	"github.com/StarAurryon/lpedit-lib/status"
 )
 
 const defaultQueueSize = 100
 
-type Controller struct {
+type Controller interface {
+	IsStarted() bool
+	Start(deviceName string)
+	Stop()
+
+	SetNotify(n func(status.St, interface{}, error))
+
+	GetCurrentDevice() string
+	ListDevices() [][]string
+
+	GetAmpType() []string
+	GetPedalType() map[string][]string
+	GetPod() *pod.Pod
+
+	SetAmpActive(id uint32, active bool)
+	SetAmpParameterValue(id uint32, pid uint32, value string) error
+	SetAmpType(id uint32, name string)
+	SetCurrentPresetName(name string)
+	SetCabParameterValue(id uint32, pid uint32, value string) error
+	SetCabType(id uint32, name string)
+	SetDTClass(dtID int, value string) error
+	SetDTClass2(ampID uint32, value string) error
+	SetDTMode(dtID int, value string) error
+	SetDTMode2(ampID uint32, value string) error
+	SetDTTopology(dtID int, value string) error
+	SetDTTopology2(ampID uint32, value string) error
+	SetPedalActive(id uint32, active bool)
+	SetPedalBoardItemActive(id uint32, active bool)
+	SetPedalBoardItemParameterValue(id uint32, pid uint32, value string) error
+	SetPedalBoardItemParameterValueMin(id uint32, pid uint32, value string) error
+	SetPedalBoardItemParameterValueMax(id uint32, pid uint32, value string) error
+	SetPedalBoardItemPosition(id uint32, pos uint16, posType uint8)
+	SetPedalBoardItemType(id uint32, fxType string, fxModel string)
+	SetPedalBoardParameterValue(pid uint32, value string) error
+	SetPedalParameterValue(id uint32, pid uint32, value string) error
+	SetPedalType(id uint32, fxType string, fxModel string)
+
+	QueryAllPresets(async bool)
+	QueryAllSets(async bool)
+	QueryCurrentPreset(async bool)
+	QueryCurrentPresetID(async bool)
+	QueryCurrentSetID(async bool)
+	QueryPreset(async bool, presetID uint16, setID uint16)
+	ReloadPreset()
+	SetPreset(presetID uint8, setID uint8)
+	SavePreset()
+}
+
+type controller struct {
 	ctx     context.Context
 	wg      sync.WaitGroup
 	stop    func()
@@ -43,7 +92,7 @@ type Controller struct {
 
 	pod *pod.Pod
 
-	notifyApp func(int, interface{}, error) // notifyCallBack
+	notifyApp func(status.St, interface{}, error) // notifyCallBack
 
 	notificationQueue chan notification
 	readQueue         chan *message.RawMessage
@@ -56,69 +105,69 @@ type Controller struct {
 }
 
 type notification struct {
-	nType int
+	nType status.St
 	obj   interface{}
 	err   error
 }
 
-func NewController() *Controller {
-	c := &Controller{pod: pod.NewPod(), started: false, stop: func() {}}
+func New() Controller {
+	c := &controller{pod: pod.NewPod(), started: false, stop: func() {}}
 	c.syncModeChan = make(chan int, 10)
 	return c
 }
 
-func (c *Controller) GetPod() *pod.Pod {
+func (c *controller) GetPod() *pod.Pod {
 	return c.pod
 }
 
-func (c *Controller) GetCurrentDevice() string { return c.device.GetDevice() }
+func (c *controller) GetCurrentDevice() string { return c.device.GetDevice() }
 
-func (c *Controller) GetAmpType() []string {
+func (c *controller) GetAmpType() []string {
 	return pod.GetAmpType()
 }
 
-func (c *Controller) GetPedalType() map[string][]string {
+func (c *controller) GetPedalType() map[string][]string {
 	return pod.GetPedalType()
 }
 
-func (c *Controller) ListDevices() [][]string {
+func (c *controller) ListDevices() [][]string {
 	return hw.ListHWDev()
 }
 
-func (c *Controller) IsStarted() bool {
+func (c *controller) IsStarted() bool {
 	return c.started
 }
 
-func (c *Controller) SetNotify(n func(int, interface{}, error)) {
+func (c *controller) SetNotify(n func(status.St, interface{}, error)) {
 	c.notifyApp = n
 }
 
-func (c *Controller) Start(dev string) {
+func (c *controller) Start(dev string) {
 	c.ctx, c.stop = context.WithCancel(context.Background())
 
 	c.notificationLoop()
 
 	if err := c.device.Open(dev); err != nil {
-		c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not open device %s: %s", dev, err))
+		c.sendNotification(status.ErrorStop, nil, fmt.Errorf("could not open device %s: %s", dev, err))
 		c.stop()
 		return
 	}
 
 	c.started = true
-	c.sendNotification(sg.StatusNormalStart(), nil, nil)
+	c.sendNotification(status.NormalStart, nil, nil)
 	c.readRawMessageLoop()
 	c.processRawMessageLoop()
 	c.writeRawMessageLoop()
 }
 
-func (c *Controller) Stop() {
+func (c *controller) Stop() {
 	c.stop()
 
 	if c.device.IsOpen() {
 		if err := c.device.Close(); err != nil {
-			c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not close device %s: %s", c.deviceName, err))
+			c.sendNotification(status.ErrorStop, nil, fmt.Errorf("could not close device %s: %s", c.deviceName, err))
 		} else {
-			c.sendNotification(sg.StatusNormalStop(), nil, nil)
+			c.sendNotification(status.NormalStop, nil, nil)
 		}
 	}
 
@@ -126,7 +175,7 @@ func (c *Controller) Stop() {
 	c.started = false
 }
 
-func (c *Controller) parseMessage(rm *message.RawMessage) {
+func (c *controller) parseMessage(rm *message.RawMessage) {
 	m, err := message.NewMessage(*rm)
 	if err != nil {
 		log.Println(err)
@@ -146,7 +195,7 @@ func (c *Controller) parseMessage(rm *message.RawMessage) {
 	}
 }
 
-func (c *Controller) sendNotification(nType int, obj interface{}, err error) {
+func (c *controller) sendNotification(nType status.St, obj interface{}, err error) {
 	n := notification{nType: nType, obj: obj, err: err}
 	select {
 	case <-c.ctx.Done():
@@ -154,7 +203,7 @@ func (c *Controller) sendNotification(nType int, obj interface{}, err error) {
 	}
 }
 
-func (c *Controller) notificationLoop() {
+func (c *controller) notificationLoop() {
 	c.notificationQueue = make(chan notification, defaultQueueSize)
 	c.wg.Add(1)
 
@@ -178,7 +227,7 @@ func (c *Controller) notificationLoop() {
 	}()
 }
 
-func (c *Controller) processRawMessageLoop() {
+func (c *controller) processRawMessageLoop() {
 	c.wg.Add(1)
 	go func() {
 		defer c.wg.Done()
@@ -210,7 +259,7 @@ func (c *Controller) processRawMessageLoop() {
 	}()
 }
 
-func (c *Controller) readRawMessageLoop() {
+func (c *controller) readRawMessageLoop() {
 	c.readQueue = make(chan *message.RawMessage, defaultQueueSize)
 	c.wg.Add(1)
 
@@ -233,7 +282,7 @@ func (c *Controller) readRawMessageLoop() {
 	}()
 }
 
-func (c *Controller) sendMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
+func (c *controller) sendMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
 	rms := message.NewRawMessages(m, ukno0, ukno1)
 	select {
 	case <-c.ctx.Done():
@@ -241,7 +290,7 @@ func (c *Controller) sendMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
 	}
 }
 
-func (c *Controller) writeRawMessageLoop() {
+func (c *controller) writeRawMessageLoop() {
 	c.writeQueue = make(chan []message.RawMessage, defaultQueueSize)
 	c.wg.Add(1)
 

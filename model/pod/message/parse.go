@@ -26,17 +26,18 @@ import (
 	"reflect"
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
+	"github.com/StarAurryon/lpedit-lib/status"
 )
 
 func (m Message) getPedalBoardItemID() uint32 {
 	return binary.LittleEndian.Uint32(m.data[12:16])
 }
 
-func (m ActiveChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ActiveChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	id := m.getPedalBoardItemID()
 	pbi := p.GetCurrentPreset().GetItem(id)
 	if pbi == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("item ID %d not found", id)
+		return status.Warning, nil, fmt.Errorf("item ID %d not found", id)
 	}
 	var active bool
 	if binary.LittleEndian.Uint32(m.data[16:]) > 0 {
@@ -44,16 +45,16 @@ func (m ActiveChange) Parse(p *pod.Pod) (int, interface{}, error) {
 	} else {
 		active = false
 	}
-	log.Printf("Active change on ID %d status %t\n", id, active)
+	log.Printf("Active change on ID %d status.Status %t\n", id, active)
 	pbi.SetActive(active)
-	return ct.StatusActiveChange(), pbi, nil
+	return status.ActiveChange, pbi, nil
 }
 
-func (m *Message) parseParameterChange(paramFunc string, p *pod.Pod) (int, interface{}, error) {
+func (m *Message) parseParameterChange(paramFunc string, p *pod.Pod) (status.St, interface{}, error) {
 	pid := m.getPedalBoardItemID()
 	pbi := p.GetCurrentPreset().GetItem(pid)
 	if pbi == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("item ID %d not found", pid)
+		return status.Warning, nil, fmt.Errorf("item ID %d not found", pid)
 	}
 	id := binary.LittleEndian.Uint32(m.data[20:24])
 
@@ -62,47 +63,47 @@ func (m *Message) parseParameterChange(paramFunc string, p *pod.Pod) (int, inter
 
 	param := pbi.GetParam(id)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("parameter ID %d not found", id)
+		return status.Warning, nil, fmt.Errorf("parameter ID %d not found", id)
 	}
 	if err := reflect.ValueOf(param).MethodByName(paramFunc).Interface().(func([4]byte) error)(v); err != nil {
 		log.Printf("TODO: Fix the parameter type on pod.%s, parameter %s, func %s: %s \n", pbi.GetName(), param.GetName(), paramFunc, err)
 	}
-	return ct.StatusNone(), param, nil
+	return status.None, param, nil
 }
 
-func (m ParameterChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ParameterChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	pt, obj, err := m.parseParameterChange("SetBinValueCurrent", p)
 	if err != nil {
 		return pt, obj, err
 	}
-	return ct.StatusParameterChange(), obj, nil
+	return status.ParameterChange, obj, nil
 }
 
-func (m ParameterChangeMin) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ParameterChangeMin) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	pt, obj, err := m.parseParameterChange("SetBinValueMin", p)
 	if err != nil {
 		return pt, obj, err
 	}
-	return ct.StatusParameterChangeMin(), obj, nil
+	return status.ParameterChangeMin, obj, nil
 }
 
-func (m ParameterChangeMax) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ParameterChangeMax) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	pt, obj, err := m.parseParameterChange("SetBinValueMax", p)
 	if err != nil {
 		return pt, obj, nil
 	}
-	return ct.StatusParameterChangeMax(), obj, nil
+	return status.ParameterChangeMax, obj, nil
 }
 
-func (m ParameterTempoChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ParameterTempoChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	pid := m.getPedalBoardItemID()
 	pbi := p.GetCurrentPreset().GetItem(pid)
 	if pbi == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("item ID %d not found", pid)
+		return status.Warning, nil, fmt.Errorf("item ID %d not found", pid)
 	}
 	param := pbi.GetParam(0)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("parameter ID 0 not found")
+		return status.Warning, nil, fmt.Errorf("parameter ID 0 not found")
 	}
 	value := float32(binary.LittleEndian.Uint32(m.data[16:]))
 	binValue := [4]byte{}
@@ -110,18 +111,18 @@ func (m ParameterTempoChange) Parse(p *pod.Pod) (int, interface{}, error) {
 	binary.Write(buf, binary.LittleEndian, value)
 	copy(binValue[:], buf.Bytes())
 	param.SetBinValueCurrent(binValue)
-	return ct.StatusParameterChange(), param, nil
+	return status.ParameterChange, param, nil
 }
 
-func (m ParameterTempoChange2) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m ParameterTempoChange2) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	pid := m.getPedalBoardItemID()
 	pbi := p.GetCurrentPreset().GetItem(pid)
 	if pbi == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("item ID %d not found", pid)
+		return status.Warning, nil, fmt.Errorf("item ID %d not found", pid)
 	}
 	param := pbi.GetParam(2)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("parameter ID 2 not found")
+		return status.Warning, nil, fmt.Errorf("parameter ID 2 not found")
 	}
 	value := float32(binary.LittleEndian.Uint32(m.data[16:]))
 	binValue := [4]byte{}
@@ -129,19 +130,19 @@ func (m ParameterTempoChange2) Parse(p *pod.Pod) (int, interface{}, error) {
 	binary.Write(buf, binary.LittleEndian, value)
 	copy(binValue[:], buf.Bytes())
 	param.SetBinValueCurrent(binValue)
-	return ct.StatusParameterChange(), param, nil
+	return status.ParameterChange, param, nil
 }
 
-func (m PresetChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m PresetChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.SetCurrentPreset(m.data[8])
-	return ct.StatusPresetChange(), p.GetCurrentPreset(), nil
+	return status.PresetChange, p.GetCurrentPreset, nil
 }
 
-func (m PresetChangeAlert) Parse(p *pod.Pod) (int, interface{}, error) {
-	return ct.StatusNone(), nil, nil
+func (m PresetChangeAlert) Parse(p *pod.Pod) (status.St, interface{}, error) {
+	return status.None, nil, nil
 }
 
-func (m PresetLoad) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m PresetLoad) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	preset := p.GetCurrentPreset()
 	pbiOrder := []uint32{0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11}
 	name := [16]byte{}
@@ -159,7 +160,7 @@ func (m PresetLoad) Parse(p *pod.Pod) (int, interface{}, error) {
 	m.parseDT(preset, m.data)
 	m.parseCabs(preset, m.data)
 	m.parseSetup(preset, m.data)
-	return ct.StatusPresetLoad(), preset, nil
+	return status.PresetLoad, preset, nil
 }
 
 func (m PresetLoad) parseCabs(p *pod.Preset, data []byte) {
@@ -318,17 +319,17 @@ func (m PresetLoad) parseParameterNormal(pbi pod.PedalBoardItem, data [20]byte, 
 	}
 }
 
-func (m SetChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m SetChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.SetCurrentSet(m.data[8])
-	return ct.StatusSetChange(), p.GetCurrentSet(), nil
+	return status.SetChange, p.GetCurrentSet, nil
 }
 
-func (m SetLoad) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m SetLoad) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.GetCurrentSet().SetName(string(m.data[12:]))
-	return ct.StatusSetLoad(), nil, nil
+	return status.SetLoad, nil, nil
 }
 
-func (m SetupChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m SetupChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	setupType := binary.LittleEndian.Uint32(m.data[16:20])
 	var value [4]byte
 	copy(value[:], m.data[20:])
@@ -369,60 +370,60 @@ func (m SetupChange) Parse(p *pod.Pod) (int, interface{}, error) {
 		return m.parsePedalBoard(preset, pod.PresetTempo, value)
 	}
 
-	return ct.StatusNone(), nil, nil
+	return status.None, nil, nil
 }
 
-func (m SetupChange) parseCab(p *pod.Preset, ID int, paramID uint32, value [4]byte) (int, interface{}, error) {
+func (m SetupChange) parseCab(p *pod.Preset, ID int, paramID uint32, value [4]byte) (status.St, interface{}, error) {
 	c := p.GetCab(ID)
 	if c == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("can't find Cab %d", ID)
+		return status.Warning, nil, fmt.Errorf("can't find Cab %d", ID)
 	}
 	param := c.GetParam(paramID)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("can't get param %d, for Cab %d", paramID, ID)
+		return status.Warning, nil, fmt.Errorf("can't get param %d, for Cab %d", paramID, ID)
 	}
 	if err := param.SetBinValueCurrent(value); err != nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("cant set Cab ID %d parameter ID %d value: %s", ID, paramID, err)
+		return status.Warning, nil, fmt.Errorf("cant set Cab ID %d parameter ID %d value: %s", ID, paramID, err)
 	}
-	return ct.StatusParameterChange(), p, nil
+	return status.ParameterChange, p, nil
 }
 
-func (m SetupChange) parsePedalBoard(p *pod.Preset, parameterID uint32, value [4]byte) (int, interface{}, error) {
+func (m SetupChange) parsePedalBoard(p *pod.Preset, parameterID uint32, value [4]byte) (status.St, interface{}, error) {
 	param := p.GetParam(parameterID)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("can't get PedalBoard parameter ID %d", parameterID)
+		return status.Warning, nil, fmt.Errorf("can't get PedalBoard parameter ID %d", parameterID)
 	}
 	if err := param.SetBinValueCurrent(value); err != nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("cant set PedalBoard parameter ID %d value: %s", parameterID, err)
+		return status.Warning, nil, fmt.Errorf("cant set PedalBoard parameter ID %d value: %s", parameterID, err)
 	}
-	return ct.StatusParameterChange(), nil, nil
+	return status.ParameterChange, nil, nil
 }
 
-func (m TypeChange) Parse(p *pod.Pod) (int, interface{}, error) {
+func (m TypeChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	id := m.getPedalBoardItemID()
 	param := p.GetCurrentPreset().GetItem(id)
 	if param == nil {
-		return ct.StatusWarning(), nil, fmt.Errorf("item ID %d not found", id)
+		return status.Warning, nil, fmt.Errorf("item ID %d not found", id)
 	}
 	ptype := binary.LittleEndian.Uint32(m.data[16:])
 	if err := param.SetType(ptype); err != nil {
-		return ct.StatusWarning(), nil, err
+		return status.Warning, nil, err
 	}
-	return ct.StatusTypeChange(), param, nil
+	return status.TypeChange, param, nil
 }
 
-func (m StatusResponse) Parse(p *pod.Pod) (int, interface{}, error) {
-	status := binary.LittleEndian.Uint32(m.data[12:16])
+func (m StatusResponse) Parse(p *pod.Pod) (status.St, interface{}, error) {
+	binStatus := binary.LittleEndian.Uint32(m.data[12:16])
 	value := binary.LittleEndian.Uint32(m.data[16:])
 
-	switch status {
+	switch binStatus {
 	case statusIDPreset:
 		p.SetCurrentPreset(uint8(value))
-		return ct.StatusPresetChange(), p.GetCurrentPreset(), nil
+		return status.PresetChange, p.GetCurrentPreset(), nil
 	case statusIDSet:
 		p.SetCurrentSet(uint8(value))
-		return ct.StatusSetChange(), p.GetCurrentSet(), nil
+		return status.SetChange, p.GetCurrentSet, nil
 	}
 
-	return ct.StatusNone(), nil, nil
+	return status.None, nil, nil
 }

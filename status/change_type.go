@@ -16,19 +16,30 @@
  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
  */
 
-package controller
+package status
 
-import "github.com/StarAurryon/lpedit-lib/model/pod/message"
+type St string
 
-type Signal struct {
-	message.ChangeType
-}
+const (
+	// Message
+	ActiveChange       St = "active_change"
+	None               St = "none"
+	ParameterChange    St = "parameter_change"
+	ParameterChangeMin St = "parameter_change_min"
+	ParameterChangeMax St = "parameter_change_max"
+	PresetChange       St = "preset_change"
+	PresetLoad         St = "preset_load"
+	SetChange          St = "set_change"
+	SetLoad            St = "set_load"
+	TempoChange        St = "tempo_change"
+	TypeChange         St = "type_change"
+	Warning            St = "warning"
 
-func (Signal) StatusError() int       { return 0 + (1 << 8) }
-func (Signal) StatusErrorStop() int   { return 1 + (1 << 8) }
-func (Signal) StatusInitDone() int    { return 2 + (1 << 8) }
-func (Signal) StatusNormalStop() int  { return 3 + (1 << 8) }
-func (Signal) StatusNormalStart() int { return 4 + (1 << 8) }
-func (Signal) StatusProgress() int    { return 5 + (1 << 8) }
-
-var sg Signal
+	// Controller
+	Error       St = "error"
+	ErrorStop   St = "error_stop"
+	InitDone    St = "init_done"
+	NormalStop  St = "normal_stop"
+	NormalStart St = "normal_start"
+	Progress    St = "progress"
+)

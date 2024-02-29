@@ -25,21 +25,22 @@ import (
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
 	"github.com/StarAurryon/lpedit-lib/model/pod/message"
+	"github.com/StarAurryon/lpedit-lib/status"
 )
 
-func (c *Controller) InitPOD() {
+func (c *controller) InitPOD() {
 	f := func() {
 		c.QueryAllSets(false)
 		c.QueryAllPresets(false)
 		c.QueryCurrentSetID(false)
 		c.QueryCurrentPresetID(false)
 		c.QueryCurrentPreset(false)
-		c.sendNotification(sg.StatusInitDone(), nil, nil)
+		c.sendNotification(status.InitDone, nil, nil)
 	}
 	go f()
 }
 
-func (c *Controller) QueryAllPresets(async bool) {
+func (c *controller) QueryAllPresets(async bool) {
 	if !c.started {
 		return
 	}
@@ -58,7 +59,7 @@ func (c *Controller) QueryAllPresets(async bool) {
 				c.QueryPreset(false, uint16(j), uint16(i))
 				<-c.syncModeChan
 				progress := (((i * pod.PresetPerSet) + (j + 1)) * 100) / max
-				c.sendNotification(sg.StatusProgress(), progress, nil)
+				c.sendNotification(status.Progress, progress, nil)
 			}
 		}
 		c.syncMode = false
@@ -70,7 +71,7 @@ func (c *Controller) QueryAllPresets(async bool) {
 	}
 }
 
-func (c *Controller) QueryAllSets(async bool) {
+func (c *controller) QueryAllSets(async bool) {
 	if !c.started {
 		return
 	}
@@ -85,7 +86,7 @@ func (c *Controller) QueryAllSets(async bool) {
 			c.sendMessage(m, 0, 0)
 			<-c.syncModeChan
 			progress := ((i + 1) * 100) / pod.NumberSet
-			c.sendNotification(sg.StatusProgress(), progress, nil)
+			c.sendNotification(status.Progress, progress, nil)
 		}
 		c.syncMode = false
 	}
@@ -96,14 +97,14 @@ func (c *Controller) QueryAllSets(async bool) {
 	}
 }
 
-func (c *Controller) QueryCurrentPreset(async bool) {
+func (c *controller) QueryCurrentPreset(async bool) {
 	if !c.started {
 		return
 	}
 	c.QueryPreset(async, message.CurrentPreset, message.CurrentSet)
 }
 
-func (c *Controller) QueryCurrentPresetID(async bool) {
+func (c *controller) QueryCurrentPresetID(async bool) {
 	f := func() {
 		if !c.started {
 			return
@@ -121,7 +122,7 @@ func (c *Controller) QueryCurrentPresetID(async bool) {
 	}
 }
 
-func (c *Controller) QueryCurrentSetID(async bool) {
+func (c *controller) QueryCurrentSetID(async bool) {
 	f := func() {
 		if !c.started {
 			return
@@ -139,7 +140,7 @@ func (c *Controller) QueryCurrentSetID(async bool) {
 	}
 }
 
-func (c *Controller) QueryPreset(async bool, presetID uint16, setID uint16) {
+func (c *controller) QueryPreset(async bool, presetID uint16, setID uint16) {
 	if !c.started {
 		return
 	}
@@ -154,7 +155,7 @@ func (c *Controller) QueryPreset(async bool, presetID uint16, setID uint16) {
 	}
 }
 
-func (c *Controller) ReloadPreset() {
+func (c *controller) ReloadPreset() {
 	f := func() {
 		if !c.started {
 			return
@@ -174,7 +175,7 @@ func (c *Controller) ReloadPreset() {
 	go f()
 }
 
-func (c *Controller) SavePreset() {
+func (c *controller) SavePreset() {
 	f := func() {
 		if !c.started {
 			return
@@ -204,7 +205,7 @@ func (c *Controller) SavePreset() {
 	go f()
 }
 
-func (c *Controller) SetDTClass(dtID int, value string) error {
+func (c *controller) SetDTClass(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -217,7 +218,7 @@ func (c *Controller) SetDTClass(dtID int, value string) error {
 	return c.setDTClass(dt, value)
 }
 
-func (c *Controller) SetDTClass2(ampID uint32, value string) error {
+func (c *controller) SetDTClass2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -230,7 +231,7 @@ func (c *Controller) SetDTClass2(ampID uint32, value string) error {
 	return c.setDTClass(dt, value)
 }
 
-func (c *Controller) setDTClass(dt *pod.DT, value string) error {
+func (c *controller) setDTClass(dt *pod.DT, value string) error {
 	err := dt.SetClass(value)
 	if err != nil {
 		return err
@@ -240,7 +241,7 @@ func (c *Controller) setDTClass(dt *pod.DT, value string) error {
 	return nil
 }
 
-func (c *Controller) SetDTMode(dtID int, value string) error {
+func (c *controller) SetDTMode(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -253,7 +254,7 @@ func (c *Controller) SetDTMode(dtID int, value string) error {
 	return c.setDTMode(dt, value)
 }
 
-func (c *Controller) SetDTMode2(ampID uint32, value string) error {
+func (c *controller) SetDTMode2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -266,7 +267,7 @@ func (c *Controller) SetDTMode2(ampID uint32, value string) error {
 	return c.setDTMode(dt, value)
 }
 
-func (c *Controller) setDTMode(dt *pod.DT, value string) error {
+func (c *controller) setDTMode(dt *pod.DT, value string) error {
 	err := dt.SetMode(value)
 	if err != nil {
 		return err
@@ -276,7 +277,7 @@ func (c *Controller) setDTMode(dt *pod.DT, value string) error {
 	return nil
 }
 
-func (c *Controller) SetDTTopology(dtID int, value string) error {
+func (c *controller) SetDTTopology(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -289,7 +290,7 @@ func (c *Controller) SetDTTopology(dtID int, value string) error {
 	return c.setDTTopology(dt, value)
 }
 
-func (c *Controller) SetDTTopology2(ampID uint32, value string) error {
+func (c *controller) SetDTTopology2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -302,7 +303,7 @@ func (c *Controller) SetDTTopology2(ampID uint32, value string) error {
 	return c.setDTTopology(dt, value)
 }
 
-func (c *Controller) setDTTopology(dt *pod.DT, value string) error {
+func (c *controller) setDTTopology(dt *pod.DT, value string) error {
 	err := dt.SetTopology(value)
 	if err != nil {
 		return err
@@ -312,11 +313,11 @@ func (c *Controller) setDTTopology(dt *pod.DT, value string) error {
 	return nil
 }
 
-func (c *Controller) SetAmpParameterValue(id uint32, pid uint32, value string) error {
+func (c *controller) SetAmpParameterValue(id uint32, pid uint32, value string) error {
 	return c.SetPedalBoardItemParameterValue(id*2, pid, value)
 }
 
-func (c *Controller) SetCabParameterValue(id uint32, pid uint32, value string) error {
+func (c *controller) SetCabParameterValue(id uint32, pid uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -336,15 +337,15 @@ func (c *Controller) SetCabParameterValue(id uint32, pid uint32, value string) e
 	}
 	m := message.GenParameterCabChange(p)
 	c.sendMessage(m, 0, 0)
-	c.sendNotification(sg.StatusParameterChange(), p, nil)
+	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
 }
 
-func (c *Controller) SetPedalParameterValue(id uint32, pid uint32, value string) error {
+func (c *controller) SetPedalParameterValue(id uint32, pid uint32, value string) error {
 	return c.SetPedalBoardItemParameterValue(id+4, pid, value)
 }
 
-func (c *Controller) SetPedalBoardParameterValue(pid uint32, value string) error {
+func (c *controller) SetPedalBoardParameterValue(pid uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -360,11 +361,11 @@ func (c *Controller) SetPedalBoardParameterValue(pid uint32, value string) error
 	}
 	m := message.GenParameterPedalBoardChange(p)
 	c.sendMessage(m, 0, 0)
-	c.sendNotification(sg.StatusParameterChange(), p, nil)
+	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
 }
 
-func (c *Controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, value string) error {
+func (c *controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -403,11 +404,11 @@ func (c *Controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 		m := message.GenParameterChange(p)
 		c.sendMessage(m, 0, 0)
 	}
-	c.sendNotification(sg.StatusParameterChange(), p, nil)
+	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
 }
 
-func (c *Controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, value string) error {
+func (c *controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -430,7 +431,7 @@ func (c *Controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, v
 	return nil
 }
 
-func (c *Controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, value string) error {
+func (c *controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, value string) error {
 	if !c.started {
 		return nil
 	}
@@ -453,7 +454,7 @@ func (c *Controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, v
 	return nil
 }
 
-func (c *Controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType uint8) {
+func (c *controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType uint8) {
 	f := func() {
 		if !c.started {
 			return
@@ -479,15 +480,15 @@ func (c *Controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType ui
 	go f()
 }
 
-func (c *Controller) SetAmpActive(id uint32, active bool) {
+func (c *controller) SetAmpActive(id uint32, active bool) {
 	c.SetPedalBoardItemActive(id*2, active)
 }
 
-func (c *Controller) SetPedalActive(id uint32, active bool) {
+func (c *controller) SetPedalActive(id uint32, active bool) {
 	c.SetPedalBoardItemActive(id+4, active)
 }
 
-func (c *Controller) SetPedalBoardItemActive(id uint32, active bool) {
+func (c *controller) SetPedalBoardItemActive(id uint32, active bool) {
 	f := func() {
 		if !c.started {
 			return
@@ -506,19 +507,19 @@ func (c *Controller) SetPedalBoardItemActive(id uint32, active bool) {
 	go f()
 }
 
-func (c *Controller) SetAmpType(id uint32, name string) {
+func (c *controller) SetAmpType(id uint32, name string) {
 	c.SetPedalBoardItemType(id*2, name, "")
 }
 
-func (c *Controller) SetCabType(id uint32, name string) {
+func (c *controller) SetCabType(id uint32, name string) {
 	c.SetPedalBoardItemType(id*2+1, name, "")
 }
 
-func (c *Controller) SetPedalType(id uint32, fxType string, fxModel string) {
+func (c *controller) SetPedalType(id uint32, fxType string, fxModel string) {
 	c.SetPedalBoardItemType(id+4, fxType, fxModel)
 }
 
-func (c *Controller) SetPedalBoardItemType(id uint32, fxType string, fxModel string) {
+func (c *controller) SetPedalBoardItemType(id uint32, fxType string, fxModel string) {
 	if !c.started {
 		return
 	}
@@ -539,7 +540,7 @@ func (c *Controller) SetPedalBoardItemType(id uint32, fxType string, fxModel str
 	go f()
 }
 
-func (c *Controller) SetPreset(presetID uint8, setID uint8) {
+func (c *controller) SetPreset(presetID uint8, setID uint8) {
 	f := func() {
 		if !c.started {
 			return
@@ -567,12 +568,12 @@ func (c *Controller) SetPreset(presetID uint8, setID uint8) {
 	go f()
 }
 
-func (c *Controller) setCurrentPreset(p *pod.Preset) {
+func (c *controller) setCurrentPreset(p *pod.Preset) {
 	m := message.GenPresetSet(p, c.lastLoadPreset, message.CurrentPreset, message.CurrentSet)
 	c.sendMessage(m, 0, 0)
 }
 
-func (c *Controller) SetCurrentPresetName(name string) {
+func (c *controller) SetCurrentPresetName(name string) {
 	f := func() {
 		if !c.started {
 			return

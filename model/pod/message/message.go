@@ -25,6 +25,7 @@ import (
 	"reflect"
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
+	"github.com/StarAurryon/lpedit-lib/status"
 )
 
 const (
@@ -62,7 +63,7 @@ type IMessage interface {
 	GetSubType() uint16
 	IsOk() bool
 	LogInfo()
-	Parse(*pod.Pod) (int, interface{}, error)
+	Parse(*pod.Pod) (status.St, interface{}, error)
 	SetData([]byte)
 }
 
@@ -89,10 +90,10 @@ func (m *Message) GetSubType() uint16  { return m.smtype }
 func (m *Message) IsOk() bool          { return m.msize <= len(m.data) }
 func (m *Message) SetData(data []byte) { m.data = data }
 
-func (m *Message) Parse(*pod.Pod) (int, interface{}, error) {
+func (m *Message) Parse(*pod.Pod) (status.St, interface{}, error) {
 	info := fmt.Sprintf("No defined pase fuction for %s message, mtype: 0x%x, smtype 0x%x",
 		m.mname, m.mtype, m.smtype)
-	return ct.StatusWarning(), nil, fmt.Errorf(info)
+	return status.Warning, nil, fmt.Errorf(info)
 }
 
 type ActiveChange struct {
