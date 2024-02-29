@@ -321,7 +321,7 @@ func (m PresetLoad) parseParameterNormal(pbi pod.PedalBoardItem, data [20]byte, 
 
 func (m SetChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.SetCurrentSet(m.data[8])
-	return status.SetChange, p.GetCurrentSet, nil
+	return status.SetChange, p.GetCurrentSet(), nil
 }
 
 func (m SetLoad) Parse(p *pod.Pod) (status.St, interface{}, error) {
@@ -422,7 +422,7 @@ func (m StatusResponse) Parse(p *pod.Pod) (status.St, interface{}, error) {
 		return status.PresetChange, p.GetCurrentPreset(), nil
 	case statusIDSet:
 		p.SetCurrentSet(uint8(value))
-		return status.SetChange, p.GetCurrentSet, nil
+		return status.SetChange, p.GetCurrentSet(), nil
 	}
 
 	return status.None, nil, nil
