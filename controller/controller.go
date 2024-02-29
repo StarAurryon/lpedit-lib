@@ -38,8 +38,8 @@ type Controller struct {
 	stop    func()
 	started bool
 
-	dev   string
-	hwdep hw.Hwdep
+	deviceName string
+	device     hw.Hwdep
 
 	pod *pod.Pod
 
@@ -71,7 +71,7 @@ func (c *Controller) GetPod() *pod.Pod {
 	return c.pod
 }
 
-func (c *Controller) GetCurrentDevice() string { return c.hwdep.GetDevice() }
+func (c *Controller) GetCurrentDevice() string { return c.device.GetDevice() }
 
 func (c *Controller) GetAmpType() []string {
 	return pod.GetAmpType()
@@ -98,7 +98,7 @@ func (c *Controller) Start(dev string) {
 
 	c.notificationLoop()
 
-	if err := c.hwdep.Open(dev); err != nil {
+	if err := c.device.Open(dev); err != nil {
 		c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not open device %s: %s", dev, err))
 		c.stop()
 		return
@@ -116,9 +116,9 @@ func (c *Controller) Stop() {
 	c.wg.Wait()
 	c.started = false
 
-	if c.hwdep.IsOpen() {
-		if err := c.hwdep.Close(); err != nil {
-			c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not close device %s: %s", c.dev, err))
+	if c.device.IsOpen() {
+		if err := c.device.Close(); err != nil {
+			c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not close device %s: %s", c.deviceName, err))
 		} else {
 			c.sendNotification(sg.StatusNormalStop(), nil, nil)
 		}
@@ -222,7 +222,7 @@ func (c *Controller) readRawMessageLoop() {
 			case <-c.ctx.Done():
 				return
 			default:
-				buf := c.hwdep.Read(1000)
+				buf := c.device.Read(1000)
 				if len(buf) == 0 {
 					time.Sleep(1 * time.Millisecond)
 					continue
@@ -253,7 +253,7 @@ func (c *Controller) writeRawMessageLoop() {
 			default:
 				log.Println("Writing raw message")
 				rm.LogInfo()
-				c.hwdep.Write(rm.Export())
+				c.device.Write(rm.Export())
 				return false
 			}
 		}
