@@ -34,7 +34,7 @@ func (c *Controller) InitPOD() {
 		c.QueryCurrentSetID(false)
 		c.QueryCurrentPresetID(false)
 		c.QueryCurrentPreset(false)
-		c.notify(nil, sg.StatusInitDone(), nil)
+		c.sendNotification(sg.StatusInitDone(), nil, nil)
 	}
 	go f()
 }
@@ -58,7 +58,7 @@ func (c *Controller) QueryAllPresets(async bool) {
 				c.QueryPreset(false, uint16(j), uint16(i))
 				<-c.syncModeChan
 				progress := (((i * pod.PresetPerSet) + (j + 1)) * 100) / max
-				c.notify(nil, sg.StatusProgress(), progress)
+				c.sendNotification(sg.StatusProgress(), progress, nil)
 			}
 		}
 		c.syncMode = false
@@ -85,7 +85,7 @@ func (c *Controller) QueryAllSets(async bool) {
 			c.writeMessage(m, 0, 0)
 			<-c.syncModeChan
 			progress := ((i + 1) * 100) / pod.NumberSet
-			c.notify(nil, sg.StatusProgress(), progress)
+			c.sendNotification(sg.StatusProgress(), progress, nil)
 		}
 		c.syncMode = false
 	}
@@ -336,7 +336,7 @@ func (c *Controller) SetCabParameterValue(id uint32, pid uint32, value string) e
 	}
 	m := message.GenParameterCabChange(p)
 	go c.writeMessage(m, 0, 0)
-	c.notify(nil, sg.StatusParameterChange(), p)
+	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
 }
 
@@ -360,7 +360,7 @@ func (c *Controller) SetPedalBoardParameterValue(pid uint32, value string) error
 	}
 	m := message.GenParameterPedalBoardChange(p)
 	go c.writeMessage(m, 0, 0)
-	c.notify(nil, sg.StatusParameterChange(), p)
+	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
 }
 
@@ -403,7 +403,7 @@ func (c *Controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 		m := message.GenParameterChange(p)
 		go c.writeMessage(m, 0, 0)
 	}
-	c.notify(nil, sg.StatusParameterChange(), p)
+	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
 }
 

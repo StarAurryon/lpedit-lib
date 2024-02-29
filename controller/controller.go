@@ -30,27 +30,36 @@ import (
 	"github.com/StarAurryon/lpedit-lib/model/pod/message"
 )
 
+const defaultQueueSize = 100
+
 type Controller struct {
-	ctx  context.Context
-	stop func()
-
-	pod      *pod.Pod
-	dev      string
-	hwdep    hw.Hwdep
-	notifyCB func(error, int, interface{}) // notifyCallBack
-	//Status
+	ctx     context.Context
+	wg      sync.WaitGroup
+	stop    func()
 	started bool
-	//Threads
-	wg sync.WaitGroup
 
-	readQueue  chan *message.RawMessage
-	writeMux   sync.Mutex
-	writeQueue chan *message.RawMessage
+	dev   string
+	hwdep hw.Hwdep
+
+	pod *pod.Pod
+
+	notifyApp func(int, interface{}, error) // notifyCallBack
+
+	notificationQueue chan notification
+	readQueue         chan *message.RawMessage
+	writeQueue        chan *message.RawMessage
+	writeMux          sync.Mutex
 	//Query sync
 	syncModeChan chan int
 	syncMode     bool
 	//DirtyHack
 	lastLoadPreset *message.PresetLoad
+}
+
+type notification struct {
+	nType int
+	obj   interface{}
+	err   error
 }
 
 func NewController() *Controller {
@@ -81,25 +90,23 @@ func (c *Controller) IsStarted() bool {
 	return c.started
 }
 
-func (c *Controller) SetNotify(n func(error, int, interface{})) {
-	c.notifyCB = n
+func (c *Controller) SetNotify(n func(int, interface{}, error)) {
+	c.notifyApp = n
 }
 
 func (c *Controller) Start(dev string) {
 	c.ctx, c.stop = context.WithCancel(context.Background())
 
-	c.readQueue = make(chan *message.RawMessage, 100)
-	c.writeQueue = make(chan *message.RawMessage, 100)
+	c.notificationLoop()
 
 	if err := c.hwdep.Open(dev); err != nil {
-		c.notify(fmt.Errorf("could not open device %s: %s", dev, err),
-			sg.StatusErrorStop(), nil)
+		c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not open device %s: %s", dev, err))
 		c.stop()
 		return
 	}
 
 	c.started = true
-	c.notify(nil, sg.StatusNormalStart(), nil)
+	c.sendNotification(sg.StatusNormalStart(), nil, nil)
 	c.readRawMessageLoop()
 	c.processRawMessageLoop()
 	c.writeRawMessageLoop()
@@ -110,28 +117,13 @@ func (c *Controller) Stop() {
 	c.wg.Wait()
 	c.started = false
 
-	close(c.readQueue)
-	close(c.writeQueue)
 	if c.hwdep.IsOpen() {
 		if err := c.hwdep.Close(); err != nil {
-			c.notify(fmt.Errorf("could not close device %s: %s", c.dev, err),
-				sg.StatusErrorStop(), nil)
+			c.sendNotification(sg.StatusErrorStop(), nil, fmt.Errorf("could not close device %s: %s", c.dev, err))
 		} else {
-			c.notify(nil, sg.StatusNormalStop(), nil)
+			c.sendNotification(sg.StatusNormalStop(), nil, nil)
 		}
 	}
-}
-
-func (c *Controller) notify(err error, ntype int, obj interface{}) {
-	n := func(err error, ntype int, obj interface{}) {
-		if err != nil {
-			log.Println(err)
-		}
-		if c.notifyCB != nil {
-			c.notifyCB(err, ntype, obj)
-		}
-	}
-	go n(err, ntype, obj)
 }
 
 func (c *Controller) parseMessage(rm *message.RawMessage) {
@@ -148,10 +140,42 @@ func (c *Controller) parseMessage(rm *message.RawMessage) {
 	c.pod.LockData()
 	ct, obj, err := m.Parse(c.pod)
 	c.pod.UnlockData()
-	c.notify(err, ct, obj)
+	c.sendNotification(ct, obj, err)
 	if c.syncMode {
 		c.syncModeChan <- 0
 	}
+}
+
+func (c *Controller) sendNotification(nType int, obj interface{}, err error) {
+	n := notification{nType: nType, obj: obj, err: err}
+	select {
+	case <-c.ctx.Done():
+	case c.notificationQueue <- n:
+	}
+}
+
+func (c *Controller) notificationLoop() {
+	c.notificationQueue = make(chan notification, defaultQueueSize)
+	c.wg.Add(1)
+
+	go func() {
+		defer close(c.notificationQueue)
+		defer c.wg.Done()
+
+		for {
+			select {
+			case <-c.ctx.Done():
+				return
+			case n := <-c.notificationQueue:
+				if n.err != nil {
+					log.Println(n.err)
+				}
+				if c.notifyApp != nil {
+					c.notifyApp(n.nType, n.obj, n.err)
+				}
+			}
+		}
+	}()
 }
 
 func (c *Controller) processRawMessageLoop() {
@@ -187,9 +211,13 @@ func (c *Controller) processRawMessageLoop() {
 }
 
 func (c *Controller) readRawMessageLoop() {
+	c.readQueue = make(chan *message.RawMessage, defaultQueueSize)
 	c.wg.Add(1)
+
 	go func() {
+		defer close(c.readQueue)
 		defer c.wg.Done()
+
 		for {
 			select {
 			case <-c.ctx.Done():
@@ -216,9 +244,13 @@ func (c *Controller) writeMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) 
 }
 
 func (c *Controller) writeRawMessageLoop() {
+	c.writeQueue = make(chan *message.RawMessage, defaultQueueSize)
 	c.wg.Add(1)
+
 	go func() {
+		defer close(c.writeQueue)
 		defer c.wg.Done()
+
 		for {
 			select {
 			case <-c.ctx.Done():
