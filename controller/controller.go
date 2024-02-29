@@ -233,7 +233,7 @@ func (c *Controller) readRawMessageLoop() {
 	}()
 }
 
-func (c *Controller) writeMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
+func (c *Controller) sendMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
 	rms := message.NewRawMessages(m, ukno0, ukno1)
 	select {
 	case <-c.ctx.Done():

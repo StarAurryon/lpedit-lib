@@ -82,7 +82,7 @@ func (c *Controller) QueryAllSets(async bool) {
 			p.SetCurrentSet(uint8(i))
 			p.UnlockData()
 			m := message.GenSetQuery(uint32(i))
-			c.writeMessage(m, 0, 0)
+			c.sendMessage(m, 0, 0)
 			<-c.syncModeChan
 			progress := ((i + 1) * 100) / pod.NumberSet
 			c.sendNotification(sg.StatusProgress(), progress, nil)
@@ -110,7 +110,7 @@ func (c *Controller) QueryCurrentPresetID(async bool) {
 		}
 		m := message.GenStatusQueryPresetID()
 		c.syncMode = true
-		c.writeMessage(m, 0, 0)
+		c.sendMessage(m, 0, 0)
 		<-c.syncModeChan
 		c.syncMode = false
 	}
@@ -128,7 +128,7 @@ func (c *Controller) QueryCurrentSetID(async bool) {
 		}
 		m := message.GenStatusQuerySetID()
 		c.syncMode = true
-		c.writeMessage(m, 0, 0)
+		c.sendMessage(m, 0, 0)
 		<-c.syncModeChan
 		c.syncMode = false
 	}
@@ -145,7 +145,7 @@ func (c *Controller) QueryPreset(async bool, presetID uint16, setID uint16) {
 	}
 	f := func() {
 		m := message.GenPresetQuery(presetID, setID)
-		c.writeMessage(m, 0, 0)
+		c.sendMessage(m, 0, 0)
 	}
 	if async {
 		go f()
@@ -198,8 +198,8 @@ func (c *Controller) SavePreset() {
 
 		m := message.GenStatusQuerySave()
 		m2 := message.GenPresetSet(preset, c.lastLoadPreset, uint16(preset.GetID()), uint16(preset.GetSet().GetID()))
-		c.writeMessage(m, 0, 0)
-		c.writeMessage(m2, 0, 0)
+		c.sendMessage(m, 0, 0)
+		c.sendMessage(m2, 0, 0)
 	}
 	go f()
 }
@@ -236,7 +236,7 @@ func (c *Controller) setDTClass(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTClassChange(dt)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	return nil
 }
 
@@ -272,7 +272,7 @@ func (c *Controller) setDTMode(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTModeChange(dt)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	return nil
 }
 
@@ -308,7 +308,7 @@ func (c *Controller) setDTTopology(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTTopologyChange(dt)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	return nil
 }
 
@@ -335,7 +335,7 @@ func (c *Controller) SetCabParameterValue(id uint32, pid uint32, value string) e
 		return err
 	}
 	m := message.GenParameterCabChange(p)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
 }
@@ -359,7 +359,7 @@ func (c *Controller) SetPedalBoardParameterValue(pid uint32, value string) error
 		return err
 	}
 	m := message.GenParameterPedalBoardChange(p)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
 }
@@ -387,21 +387,21 @@ func (c *Controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 		switch p2.GetID() {
 		case 0x3F100000:
 			m := message.GenParameterTempoChange(p2)
-			c.writeMessage(m, 0, 0)
+			c.sendMessage(m, 0, 0)
 		case 0x3F100002:
 			m := message.GenParameterTempoChange2(p2)
-			c.writeMessage(m, 0, 0)
+			c.sendMessage(m, 0, 0)
 		}
 		binValue := p2.GetBinValueCurrent()
 		var value float32
 		binary.Read(bytes.NewReader(binValue[:]), binary.LittleEndian, &value)
 		if value <= 1 {
 			m := message.GenParameterChange(p)
-			c.writeMessage(m, 0, 0)
+			c.sendMessage(m, 0, 0)
 		}
 	default:
 		m := message.GenParameterChange(p)
-		go c.writeMessage(m, 0, 0)
+		c.sendMessage(m, 0, 0)
 	}
 	c.sendNotification(sg.StatusParameterChange(), p, nil)
 	return nil
@@ -426,7 +426,7 @@ func (c *Controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, v
 		return err
 	}
 	m := message.GenParameterChangeMin(p)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	return nil
 }
 
@@ -449,7 +449,7 @@ func (c *Controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, v
 		return err
 	}
 	m := message.GenParameterChangeMax(p)
-	go c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 	return nil
 }
 
@@ -501,7 +501,7 @@ func (c *Controller) SetPedalBoardItemActive(id uint32, active bool) {
 		pbi.SetActive(active)
 		m := message.GenActiveChange(pbi)
 		c.pod.UnlockData()
-		c.writeMessage(m, 0, 0)
+		c.sendMessage(m, 0, 0)
 	}
 	go f()
 }
@@ -533,8 +533,8 @@ func (c *Controller) SetPedalBoardItemType(id uint32, fxType string, fxModel str
 	m2 := message.GenPresetQuery(message.CurrentPreset, message.CurrentSet)
 	c.pod.UnlockData()
 	f := func() {
-		c.writeMessage(m, 0, 0)
-		c.writeMessage(m2, 0, 0)
+		c.sendMessage(m, 0, 0)
+		c.sendMessage(m2, 0, 0)
 	}
 	go f()
 }
@@ -557,8 +557,8 @@ func (c *Controller) SetPreset(presetID uint8, setID uint8) {
 
 		m := message.GenSetChange(setID)
 		m2 := message.GenPresetChange(presetID)
-		c.writeMessage(m, 0, 0)
-		c.writeMessage(m2, 0, 0)
+		c.sendMessage(m, 0, 0)
+		c.sendMessage(m2, 0, 0)
 
 		c.pod.LockData()
 		c.setCurrentPreset(c.pod.GetCurrentPreset())
@@ -569,7 +569,7 @@ func (c *Controller) SetPreset(presetID uint8, setID uint8) {
 
 func (c *Controller) setCurrentPreset(p *pod.Preset) {
 	m := message.GenPresetSet(p, c.lastLoadPreset, message.CurrentPreset, message.CurrentSet)
-	c.writeMessage(m, 0, 0)
+	c.sendMessage(m, 0, 0)
 }
 
 func (c *Controller) SetCurrentPresetName(name string) {
