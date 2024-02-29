@@ -113,8 +113,6 @@ func (c *Controller) Start(dev string) {
 
 func (c *Controller) Stop() {
 	c.stop()
-	c.wg.Wait()
-	c.started = false
 
 	if c.device.IsOpen() {
 		if err := c.device.Close(); err != nil {
@@ -123,6 +121,9 @@ func (c *Controller) Stop() {
 			c.sendNotification(sg.StatusNormalStop(), nil, nil)
 		}
 	}
+
+	c.wg.Wait()
+	c.started = false
 }
 
 func (c *Controller) parseMessage(rm *message.RawMessage) {
@@ -224,7 +225,6 @@ func (c *Controller) readRawMessageLoop() {
 			default:
 				buf := c.device.Read(1000)
 				if len(buf) == 0 {
-					time.Sleep(1 * time.Millisecond)
 					continue
 				}
 				c.readQueue <- message.NewRawMessage(buf)

@@ -87,22 +87,16 @@ func (h *Hwdep) Close() error {
 }
 
 func (h *Hwdep) GetDevice() string { return h.dev }
-
-func (h *Hwdep) IsOpen() bool {
-	if h.hwdep == nil {
-		return false
-	}
-	return true
-}
+func (h *Hwdep) IsOpen() bool      { return h.hwdep != nil }
 
 func (h *Hwdep) Open(dev string) error {
 	if h.hwdep != nil {
-		fmt.Errorf("Device is already open")
+		return fmt.Errorf("device is already open")
 	}
 	h.dev = dev
 	c_dev := C.CString(dev)
 	defer C.free(unsafe.Pointer(c_dev))
-	var err C.int = C.snd_hwdep_open(&h.hwdep, c_dev, C.O_RDWR|C.O_NONBLOCK)
+	var err C.int = C.snd_hwdep_open(&h.hwdep, c_dev, C.O_RDWR)
 	if err < 0 {
 		return fmt.Errorf(C.GoString(C.snd_strerror(err)))
 	}
