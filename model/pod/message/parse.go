@@ -135,7 +135,7 @@ func (m ParameterTempoChange2) Parse(p *pod.Pod) (status.St, interface{}, error)
 
 func (m PresetChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
 	p.SetCurrentPreset(m.data[8])
-	return status.PresetChange, p.GetCurrentPreset, nil
+	return status.PresetChange, p.GetCurrentPreset(), nil
 }
 
 func (m PresetChangeAlert) Parse(p *pod.Pod) (status.St, interface{}, error) {
