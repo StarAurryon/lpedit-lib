@@ -384,7 +384,7 @@ func (c *controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 		return err
 	}
 	switch p2 := p.(type) {
-	case *pod.TempoParam:
+	case *pod.TempoFollowerParam:
 		switch p2.GetID() {
 		case 0x3F100000:
 			m := message.GenParameterTempoChange(p2)

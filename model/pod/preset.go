@@ -85,8 +85,8 @@ func newPreset(id uint8, s *Set) *Preset {
 	p.parameters[2] = &ListParam{GenericParameter: GenericParameter{id: PresetGuitarInZ,
 		name: "Guitar In-Z", parent: p}, binValueType: Int32Type,
 		list: []string{"Auto", "22K", "32K", "70K", "90K", "136K", "230K", "1M", "3.5M"}}
-	p.parameters[3] = &RangeParam{GenericParameter: GenericParameter{id: PresetTempo,
-		name: "Tempo", parent: p}, min: 30, max: 240}
+	p.parameters[3] = &TempoParam{GenericParameter: GenericParameter{id: PresetTempo,
+		name: "Tempo", parent: p}}
 
 	return p
 }

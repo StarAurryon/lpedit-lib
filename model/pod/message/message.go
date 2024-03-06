@@ -19,9 +19,11 @@
 package message
 
 import (
+	"bytes"
 	"encoding/binary"
 	"fmt"
 	"log"
+	"math"
 	"reflect"
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
@@ -343,4 +345,43 @@ func (m Message) LogInfo() {
 	log.Printf("Name %s\n", m.mname)
 	log.Printf("Data size %d, effective size, %d\n", m.msize, len(m.data))
 	log.Printf("Content: %x\n\n", m.data)
+}
+
+// New Stuff
+
+type message struct {
+	messageType    Uint16  // 0
+	unknown1       [4]byte // 2
+	subMessageType Uint16  // 6
+}
+
+type Float32 [4]byte
+
+func (i Float32) Get() float32 { return math.Float32frombits((binary.LittleEndian.Uint32(i[:]))) }
+func (i *Float32) Set(v float32) {
+	buf := new(bytes.Buffer)
+	binary.Write(buf, binary.LittleEndian, v)
+	copy(i[:], buf.Bytes())
+}
+
+type Int32 [4]byte
+
+func (i Int32) Get() int32   { return int32(binary.LittleEndian.Uint32(i[:])) }
+func (i *Int32) Set(v int32) { binary.LittleEndian.PutUint32(i[:], uint32(v)) }
+
+type Uint16 [2]byte
+
+func (u Uint16) Get() uint16   { return binary.LittleEndian.Uint16(u[:]) }
+func (u *Uint16) Set(v uint16) { binary.LittleEndian.PutUint16(u[:], v) }
+
+type Uint32 [4]byte
+
+func (u Uint32) Get() uint32   { return binary.LittleEndian.Uint32(u[:]) }
+func (u *Uint32) Set(v uint32) { binary.LittleEndian.PutUint32(u[:], v) }
+
+type setupChange struct {
+	message
+	unknown2     [8]byte
+	setupType    Uint32
+	untypedValue [4]byte
 }

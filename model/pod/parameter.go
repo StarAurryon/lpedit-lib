@@ -491,11 +491,7 @@ func (p *RangeParam) SetValueMax(s string) error     { return p.setValue(&p.valu
 
 type TempoParam struct {
 	GenericParameter
-	max          float32
-	min          float32
 	valueCurrent float32
-	valueMin     float32
-	valueMax     float32
 }
 
 func (p *TempoParam) Copy() Parameter {
@@ -504,39 +500,110 @@ func (p *TempoParam) Copy() Parameter {
 	return _p
 }
 
-func (p *TempoParam) IsAllowingOtherValues() bool { return true }
+func (p *TempoParam) IsAllowingOtherValues() bool { return false }
+func (p *TempoParam) GetAllowedValues() []string  { return nil }
+func (p *TempoParam) GetBinValueCurrent() [4]byte { return to4Bytes(p.valueCurrent) }
+func (p *TempoParam) GetBinValueMin() [4]byte     { return to4Bytes(30) }
+func (p *TempoParam) GetBinValueMax() [4]byte     { return to4Bytes(240) }
+func (p *TempoParam) GetBinValueType() uint32     { return float32Type }
 
-func (p *TempoParam) GetAllowedValues() []string {
+func (p *TempoParam) getValue(v float32) string {
+	return fmt.Sprintf("%.1f", p.getValue2(v))
+}
+
+func (p *TempoParam) getValue2(v float32) float32 {
+	return v
+}
+
+func (p *TempoParam) GetValueCurrent() string   { return p.getValue(p.valueCurrent) }
+func (p *TempoParam) GetValueCurrent2() float32 { return p.getValue2(p.valueCurrent) }
+func (p *TempoParam) GetValueMin() string       { return "30" }
+func (p *TempoParam) GetValueMax() string       { return "240" }
+
+func (p *TempoParam) setBinValue(dst *float32, value [4]byte) error {
+	min, max := p.GetValueRange()
+	v := from4BytesToFloat32(value)
+	if v > float32(max) || v < float32(min) {
+		return fmt.Errorf("the binary value must be comprised between %d and %d", min, max)
+	}
+	*dst = v
+	return nil
+}
+
+func (p *TempoParam) SetBinValueCurrent(value [4]byte) error {
+	return p.setBinValue(&p.valueCurrent, value)
+}
+func (p *TempoParam) SetBinValueMin(value [4]byte) error { return nil }
+func (p *TempoParam) SetBinValueMax(value [4]byte) error { return nil }
+func (p *TempoParam) GetValueRange() (int, int)          { return 30, 240 }
+
+func (p *TempoParam) setValue(dst *float32, s string) error {
+	s = strings.Trim(s, " ")
+	vi, err := strconv.ParseFloat(s, 32)
+	if err != nil {
+		return err
+	}
+	v := float32(vi)
+	min, max := p.GetValueRange()
+	if v > float32(max) || float32(min) > v {
+		return fmt.Errorf("the value must be comprised between %d and %d", min, max)
+	}
+	*dst = v
+	return nil
+}
+
+func (p *TempoParam) SetValueCurrent(s string) error { return p.setValue(&p.valueCurrent, s) }
+func (p *TempoParam) SetValueMin(s string) error     { return nil }
+func (p *TempoParam) SetValueMax(s string) error     { return nil }
+
+type TempoFollowerParam struct {
+	GenericParameter
+	max          float32
+	min          float32
+	valueCurrent float32
+	valueMin     float32
+	valueMax     float32
+}
+
+func (p *TempoFollowerParam) Copy() Parameter {
+	_p := new(TempoFollowerParam)
+	*_p = *p
+	return _p
+}
+
+func (p *TempoFollowerParam) IsAllowingOtherValues() bool { return true }
+
+func (p *TempoFollowerParam) GetAllowedValues() []string {
 	return []string{"Whole", "1/2 (dot)", "1/2", "1/2 (3)", "1/4 (dot)", "1/4",
 		"1/4 (3)", "8th (dot)", "8th", "8th (3)", "16 (dot)", "16", "16 (3)",
 		"32 (dot)", "32", "32 (3)", "64 (dot)", "64", "64 (3)"}
 }
 
-func (p *TempoParam) GetBinValueCurrent() [4]byte { return to4Bytes(p.valueCurrent) }
-func (p *TempoParam) GetBinValueMin() [4]byte     { return to4Bytes(p.valueMin) }
-func (p *TempoParam) GetBinValueMax() [4]byte     { return to4Bytes(p.valueMax) }
-func (p *TempoParam) GetBinValueType() uint32     { return float32Type }
+func (p *TempoFollowerParam) GetBinValueCurrent() [4]byte { return to4Bytes(p.valueCurrent) }
+func (p *TempoFollowerParam) GetBinValueMin() [4]byte     { return to4Bytes(p.valueMin) }
+func (p *TempoFollowerParam) GetBinValueMax() [4]byte     { return to4Bytes(p.valueMax) }
+func (p *TempoFollowerParam) GetBinValueType() uint32     { return float32Type }
 
-func (p *TempoParam) getValue(v float32) string {
+func (p *TempoFollowerParam) getValue(v float32) string {
 	if v > 1 {
 		return p.GetAllowedValues()[int(v)-2]
 	}
 	return fmt.Sprintf("%.2fHz", p.getValue2(v))
 }
 
-func (p *TempoParam) getValue2(v float32) float32 {
+func (p *TempoFollowerParam) getValue2(v float32) float32 {
 	if v > 1 {
 		return 0
 	}
 	return (v * (p.max - p.min)) + p.min
 }
 
-func (p *TempoParam) GetValueCurrent() string   { return p.getValue(p.valueCurrent) }
-func (p *TempoParam) GetValueCurrent2() float32 { return p.getValue2(p.valueCurrent) }
-func (p *TempoParam) GetValueMin() string       { return p.getValue(p.valueMin) }
-func (p *TempoParam) GetValueMax() string       { return p.getValue(p.valueMax) }
+func (p *TempoFollowerParam) GetValueCurrent() string   { return p.getValue(p.valueCurrent) }
+func (p *TempoFollowerParam) GetValueCurrent2() float32 { return p.getValue2(p.valueCurrent) }
+func (p *TempoFollowerParam) GetValueMin() string       { return p.getValue(p.valueMin) }
+func (p *TempoFollowerParam) GetValueMax() string       { return p.getValue(p.valueMax) }
 
-func (p *TempoParam) setBinValue(dst *float32, value [4]byte) error {
+func (p *TempoFollowerParam) setBinValue(dst *float32, value [4]byte) error {
 	v := from4BytesToFloat32(value)
 	maxV := float32(len(p.GetAllowedValues()))
 	if v > maxV || v < 0 {
@@ -546,14 +613,18 @@ func (p *TempoParam) setBinValue(dst *float32, value [4]byte) error {
 	return nil
 }
 
-func (p *TempoParam) SetBinValueCurrent(value [4]byte) error {
+func (p *TempoFollowerParam) SetBinValueCurrent(value [4]byte) error {
 	return p.setBinValue(&p.valueCurrent, value)
 }
-func (p *TempoParam) SetBinValueMin(value [4]byte) error { return p.setBinValue(&p.valueMin, value) }
-func (p *TempoParam) SetBinValueMax(value [4]byte) error { return p.setBinValue(&p.valueMax, value) }
-func (p *TempoParam) GetValueRange() (int, int)          { return int(p.min), int(p.max) }
+func (p *TempoFollowerParam) SetBinValueMin(value [4]byte) error {
+	return p.setBinValue(&p.valueMin, value)
+}
+func (p *TempoFollowerParam) SetBinValueMax(value [4]byte) error {
+	return p.setBinValue(&p.valueMax, value)
+}
+func (p *TempoFollowerParam) GetValueRange() (int, int) { return int(p.min), int(p.max) }
 
-func (p *TempoParam) setValue(dst *float32, s string) error {
+func (p *TempoFollowerParam) setValue(dst *float32, s string) error {
 	for i, _s := range p.GetAllowedValues() {
 		if s == _s {
 			*dst = float32(i + 2)
@@ -577,9 +648,9 @@ func (p *TempoParam) setValue(dst *float32, s string) error {
 	return nil
 }
 
-func (p *TempoParam) SetValueCurrent(s string) error { return p.setValue(&p.valueCurrent, s) }
-func (p *TempoParam) SetValueMin(s string) error     { return p.setValue(&p.valueMin, s) }
-func (p *TempoParam) SetValueMax(s string) error     { return p.setValue(&p.valueMax, s) }
+func (p *TempoFollowerParam) SetValueCurrent(s string) error { return p.setValue(&p.valueCurrent, s) }
+func (p *TempoFollowerParam) SetValueMin(s string) error     { return p.setValue(&p.valueMin, s) }
+func (p *TempoFollowerParam) SetValueMax(s string) error     { return p.setValue(&p.valueMax, s) }
 
 type TimeParam struct {
 	GenericParameter

@@ -24,6 +24,7 @@ import (
 	"fmt"
 	"log"
 	"reflect"
+	"unsafe"
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
 	"github.com/StarAurryon/lpedit-lib/status"
@@ -209,17 +210,18 @@ func (m PresetLoad) parseDT(p *pod.Preset, data []byte) {
 }
 
 func (m PresetLoad) parseSetup(p *pod.Preset, data []byte) {
-	params := []uint32{pod.PresetGuitarInZ, pod.PresetInput1Source,
+	params := []uint32{pod.PresetTempo, pod.PresetGuitarInZ, pod.PresetInput1Source,
 		pod.PresetInput2Source}
-	offset := []int{3546, 4102, 4103}
+	offsets := []int{3424, 3546, 4102, 4103}
 	for i, pType := range params {
+		offset := offsets[i]
 		param := p.GetParam(pType)
 		if param == nil {
 			log.Printf("Can't find PedalBoard Parameter ID %d\n", pType)
 			continue
 		}
 		value := [4]byte{}
-		value[0] = data[offset[i]]
+		copy(value[:], data[offset:offset+4])
 		if err := param.SetBinValueCurrent(value); err != nil {
 			log.Printf("Error while setting PedalBoard Parameter ID %d: %s\n", pType, err)
 		}
@@ -290,7 +292,7 @@ func (m PresetLoad) parseParameterNormal(pbi pod.PedalBoardItem, data [20]byte, 
 
 	var v float32
 	switch param.(type) {
-	case *pod.TempoParam:
+	case *pod.TempoFollowerParam:
 		var tempo uint8
 		tempo, *tempos = (*tempos)[0], (*tempos)[1:]
 		if tempo > 1 {
@@ -330,44 +332,42 @@ func (m SetLoad) Parse(p *pod.Pod) (status.St, interface{}, error) {
 }
 
 func (m SetupChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
-	setupType := binary.LittleEndian.Uint32(m.data[16:20])
-	var value [4]byte
-	copy(value[:], m.data[20:])
+	message := (*setupChange)(unsafe.Pointer(&m.data[0]))
 	preset := p.GetCurrentPreset()
 
-	switch setupType {
+	switch message.setupType.Get() {
 	case setupMessageCab0ER:
-		return m.parseCab(preset, 0, pod.CabERID, value)
+		return m.parseCab(preset, 0, pod.CabERID, message.untypedValue)
 	case setupMessageCab1ER:
-		return m.parseCab(preset, 1, pod.CabERID, value)
+		return m.parseCab(preset, 1, pod.CabERID, message.untypedValue)
 	case setupMessageCab0Mic:
-		return m.parseCab(preset, 0, pod.CabMicID, value)
+		return m.parseCab(preset, 0, pod.CabMicID, message.untypedValue)
 	case setupMessageCab1Mic:
-		return m.parseCab(preset, 1, pod.CabMicID, value)
+		return m.parseCab(preset, 1, pod.CabMicID, message.untypedValue)
 	case setupMessageCab0LoCut:
-		return m.parseCab(preset, 0, pod.CabLowCutID, value)
+		return m.parseCab(preset, 0, pod.CabLowCutID, message.untypedValue)
 	case setupMessageCab1LoCut:
-		return m.parseCab(preset, 1, pod.CabLowCutID, value)
+		return m.parseCab(preset, 1, pod.CabLowCutID, message.untypedValue)
 	case setupMessageCab0ResLvl:
-		return m.parseCab(preset, 0, pod.CabResLevelID, value)
+		return m.parseCab(preset, 0, pod.CabResLevelID, message.untypedValue)
 	case setupMessageCab1ResLvl:
-		return m.parseCab(preset, 1, pod.CabResLevelID, value)
+		return m.parseCab(preset, 1, pod.CabResLevelID, message.untypedValue)
 	case setupMessageCab0Thump:
-		return m.parseCab(preset, 0, pod.CabThumpID, value)
+		return m.parseCab(preset, 0, pod.CabThumpID, message.untypedValue)
 	case setupMessageCab1Thump:
-		return m.parseCab(preset, 1, pod.CabThumpID, value)
+		return m.parseCab(preset, 1, pod.CabThumpID, message.untypedValue)
 	case setupMessageCab0Decay:
-		return m.parseCab(preset, 0, pod.CabDecayID, value)
+		return m.parseCab(preset, 0, pod.CabDecayID, message.untypedValue)
 	case setupMessageCab1Decay:
-		return m.parseCab(preset, 1, pod.CabDecayID, value)
+		return m.parseCab(preset, 1, pod.CabDecayID, message.untypedValue)
 	case setupMessageInput1Source:
-		return m.parsePedalBoard(preset, pod.PresetInput1Source, value)
+		return m.parsePedalBoard(preset, pod.PresetInput1Source, message.untypedValue)
 	case setupMessageInput2Source:
-		return m.parsePedalBoard(preset, pod.PresetInput2Source, value)
+		return m.parsePedalBoard(preset, pod.PresetInput2Source, message.untypedValue)
 	case setupMessageGuitarInZ:
-		return m.parsePedalBoard(preset, pod.PresetGuitarInZ, value)
+		return m.parsePedalBoard(preset, pod.PresetGuitarInZ, message.untypedValue)
 	case setupMessageTempo:
-		return m.parsePedalBoard(preset, pod.PresetTempo, value)
+		return m.parsePedalBoard(preset, pod.PresetTempo, message.untypedValue)
 	}
 
 	return status.None, nil, nil
@@ -385,7 +385,7 @@ func (m SetupChange) parseCab(p *pod.Preset, ID int, paramID uint32, value [4]by
 	if err := param.SetBinValueCurrent(value); err != nil {
 		return status.Warning, nil, fmt.Errorf("cant set Cab ID %d parameter ID %d value: %s", ID, paramID, err)
 	}
-	return status.ParameterChange, p, nil
+	return status.ParameterChange, param, nil
 }
 
 func (m SetupChange) parsePedalBoard(p *pod.Preset, parameterID uint32, value [4]byte) (status.St, interface{}, error) {
@@ -396,7 +396,7 @@ func (m SetupChange) parsePedalBoard(p *pod.Preset, parameterID uint32, value [4
 	if err := param.SetBinValueCurrent(value); err != nil {
 		return status.Warning, nil, fmt.Errorf("cant set PedalBoard parameter ID %d value: %s", parameterID, err)
 	}
-	return status.ParameterChange, nil, nil
+	return status.ParameterChange, param, nil
 }
 
 func (m TypeChange) Parse(p *pod.Pod) (status.St, interface{}, error) {
