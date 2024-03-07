@@ -299,9 +299,10 @@ func (p *ListParam) setBinValue(dst *interface{}, value [4]byte) error {
 	switch p.binValueType {
 	case Int32Type:
 		v := from4BytesToInt32(value)
+		v = v & 0x000000ff
 		max := (len(p.list) + p.maxIDShift) - 1
 		if v > int32(max) || v < int32(p.maxIDShift) {
-			return fmt.Errorf("the binary value must be comprised between %d and %d", p.maxIDShift, max)
+			return fmt.Errorf("the binary value must be comprised between %d and %d, got %d", p.maxIDShift, max, v)
 		}
 		if p.list[v-int32(p.maxIDShift)] == "" {
 			return fmt.Errorf("the binary value is not valid %d", v)
