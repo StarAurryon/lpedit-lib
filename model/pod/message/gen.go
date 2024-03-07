@@ -148,6 +148,8 @@ func GenParameterPedalBoardChange(p pod.Parameter) IMessage {
 		paramID = setupMessageInput2Source
 	case pod.PresetGuitarInZ:
 		paramID = setupMessageGuitarInZ
+	case pod.PresetTempo:
+		paramID = setupMessageTempo
 	}
 	return genSetupChange(paramID, p.GetBinValueType(), p.GetBinValueCurrent())
 }
