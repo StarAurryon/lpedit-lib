@@ -107,7 +107,6 @@ func (h *Hwdep) Close() error {
 	rms := message.NewRawMessages(message.GenStatusQuerySetID(), 0, 0)
 	for _, rm := range rms {
 		data := rm.Export()
-		fmt.Println(data)
 		C.snd_hwdep_write(h.hwdep, unsafe.Pointer(&data[0]), C.ulong(len(data)))
 	}
 
