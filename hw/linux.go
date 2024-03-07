@@ -36,8 +36,12 @@ package hw
 */
 import "C"
 import (
+	"context"
 	"fmt"
+	"sync"
 	"unsafe"
+
+	"github.com/StarAurryon/lpedit-lib/model/pod/message"
 )
 
 func ListHWDev() [][]string {
@@ -72,16 +76,48 @@ type Hwdep struct {
 	hwdep   *C.snd_hwdep_t
 	started bool
 	dev     string
+
+	ctx  context.Context
+	wg   sync.WaitGroup
+	stop func()
+
+	openCloseMutex sync.Mutex
+
+	readQueue  chan []byte
+	writeQueue chan writeRequest
+}
+
+type writeRequest struct {
+	data     []byte
+	response chan int
 }
 
 func (h *Hwdep) Close() error {
+	if ok := h.openCloseMutex.TryLock(); !ok {
+		return nil
+	}
+	defer h.openCloseMutex.Unlock()
+
 	if h.hwdep == nil {
 		return nil
 	}
+
+	h.stop()
+
+	rms := message.NewRawMessages(message.GenStatusQuerySetID(), 0, 0)
+	for _, rm := range rms {
+		data := rm.Export()
+		fmt.Println(data)
+		C.snd_hwdep_write(h.hwdep, unsafe.Pointer(&data[0]), C.ulong(len(data)))
+	}
+
+	h.wg.Wait()
+
 	var err C.int = C.snd_hwdep_close(h.hwdep)
 	if err < 0 {
 		return fmt.Errorf(C.GoString(C.snd_strerror(err)))
 	}
+
 	h.hwdep = nil
 	return nil
 }
@@ -90,6 +126,11 @@ func (h *Hwdep) GetDevice() string { return h.dev }
 func (h *Hwdep) IsOpen() bool      { return h.hwdep != nil }
 
 func (h *Hwdep) Open(dev string) error {
+	if ok := h.openCloseMutex.TryLock(); !ok {
+		return nil
+	}
+	defer h.openCloseMutex.Unlock()
+
 	if h.hwdep != nil {
 		return fmt.Errorf("device is already open")
 	}
@@ -100,10 +141,44 @@ func (h *Hwdep) Open(dev string) error {
 	if err < 0 {
 		return fmt.Errorf(C.GoString(C.snd_strerror(err)))
 	}
+
+	h.ctx, h.stop = context.WithCancel(context.Background())
+	h.readLoop()
+	h.writeLoop()
+
 	return nil
 }
 
-func (h *Hwdep) Read(size int) []byte {
+func (h *Hwdep) ReadQueue() chan []byte { return h.readQueue }
+
+func (h *Hwdep) readLoop() {
+	h.wg.Add(1)
+
+	h.readQueue = make(chan []byte, 100)
+
+	go func() {
+		defer h.wg.Done()
+
+		defer func() {
+			close(h.readQueue)
+			h.readQueue = nil
+		}()
+
+		for {
+			select {
+			case <-h.ctx.Done():
+				return
+			default:
+				data := h.read(1000)
+				if len(data) > 0 {
+					h.readQueue <- data
+				}
+			}
+		}
+	}()
+}
+
+func (h *Hwdep) read(size int) []byte {
 	buf := make([]byte, size)
 	copied := int(C.snd_hwdep_read(h.hwdep, unsafe.Pointer(&buf[0]),
 		C.ulong(size)))
@@ -113,7 +188,51 @@ func (h *Hwdep) Read(size int) []byte {
 	return buf[:copied]
 }
 
+func (h *Hwdep) writeLoop() {
+	h.wg.Add(1)
+	h.writeQueue = make(chan writeRequest, 100)
+
+	go func() {
+		defer h.wg.Done()
+
+		defer func() {
+			close(h.writeQueue)
+			h.writeQueue = nil
+		}()
+
+		for {
+			select {
+			case <-h.ctx.Done():
+				return
+			case wr := <-h.writeQueue:
+				n := int(C.snd_hwdep_write(h.hwdep, unsafe.Pointer(&wr.data[0]), C.ulong(len(wr.data))))
+				select {
+				case <-h.ctx.Done():
+					return
+				case wr.response <- n:
+				}
+			}
+		}
+	}()
+}
+
 func (h *Hwdep) Write(data []byte) int {
-	return int(C.snd_hwdep_write(h.hwdep, unsafe.Pointer(&data[0]),
-		C.ulong(len(data))))
+	wr := writeRequest{
+		data:     data,
+		response: make(chan int, 1),
+	}
+	defer close(wr.response)
+
+	select {
+	case <-h.ctx.Done():
+		return 0
+	case h.writeQueue <- wr:
+	}
+
+	select {
+	case <-h.ctx.Done():
+		return 0
+	case n := <-wr.response:
+		return n
+	}
 }

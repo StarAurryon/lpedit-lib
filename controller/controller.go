@@ -22,6 +22,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"runtime"
 	"sync"
 	"time"
 
@@ -83,10 +84,16 @@ type Controller interface {
 }
 
 type controller struct {
+	startStopMutex sync.Mutex
+
 	ctx     context.Context
 	wg      sync.WaitGroup
 	stop    func()
 	started bool
+
+	notificationCtx  context.Context
+	notificationStop func()
+	notificationWg   sync.WaitGroup
 
 	deviceName string
 	device     hw.Hwdep
@@ -96,7 +103,6 @@ type controller struct {
 	notifyApp func(status.St, interface{}, error) // notifyCallBack
 
 	notificationQueue chan notification
-	readQueue         chan *message.RawMessage
 	writeQueue        chan []message.RawMessage
 	//Query sync
 	syncModeChan chan int
@@ -114,7 +120,17 @@ type notification struct {
 func New() Controller {
 	c := &controller{pod: pod.NewPod(), started: false, stop: func() {}}
 	c.syncModeChan = make(chan int, 10)
+
+	c.notificationCtx, c.notificationStop = context.WithCancel(context.Background())
+
+	c.notificationLoop()
+	runtime.SetFinalizer(c, finalize)
+
 	return c
+}
+
+func finalize(c *controller) {
+	c.notificationStop()
 }
 
 func (c *controller) GetPod() *pod.Pod {
@@ -144,9 +160,12 @@ func (c *controller) SetNotify(n func(status.St, interface{}, error)) {
 }
 
 func (c *controller) Start(dev string) {
-	c.ctx, c.stop = context.WithCancel(context.Background())
+	if ok := c.startStopMutex.TryLock(); !ok {
+		return
+	}
+	defer c.startStopMutex.Unlock()
 
-	c.notificationLoop()
+	c.ctx, c.stop = context.WithCancel(context.Background())
 
 	if err := c.device.Open(dev); err != nil {
 		c.sendNotification(status.ErrorStop, nil, fmt.Errorf("could not open device %s: %s", dev, err))
@@ -157,23 +176,27 @@ func (c *controller) Start(dev string) {
 	c.started = true
 	c.sendNotification(status.NormalStart, nil, nil)
 	c.readRawMessageLoop()
-	c.processRawMessageLoop()
 	c.writeRawMessageLoop()
 }
 
 func (c *controller) Stop() {
-	c.stop()
-
-	if c.device.IsOpen() {
-		if err := c.device.Close(); err != nil {
-			c.sendNotification(status.ErrorStop, nil, fmt.Errorf("could not close device %s: %s", c.deviceName, err))
-		} else {
-			c.sendNotification(status.NormalStop, nil, nil)
-		}
+	if ok := c.startStopMutex.TryLock(); !ok {
+		return
 	}
+	defer c.startStopMutex.Unlock()
 
+	c.stop()
 	c.wg.Wait()
+
+	err := c.device.Close()
 	c.started = false
+
+	if err != nil {
+		c.sendNotification(status.ErrorStop, nil, fmt.Errorf("could not close device %s: %s", c.deviceName, err))
+		log.Println(fmt.Errorf("could not close device %s: %s", c.deviceName, err))
+	} else {
+		c.sendNotification(status.NormalStop, nil, nil)
+	}
 }
 
 func (c *controller) parseMessage(rm *message.RawMessage) {
@@ -206,15 +229,15 @@ func (c *controller) sendNotification(nType status.St, obj interface{}, err erro
 
 func (c *controller) notificationLoop() {
 	c.notificationQueue = make(chan notification, defaultQueueSize)
-	c.wg.Add(1)
+	c.notificationWg.Add(1)
 
 	go func() {
 		defer close(c.notificationQueue)
-		defer c.wg.Done()
+		defer c.notificationWg.Done()
 
 		for {
 			select {
-			case <-c.ctx.Done():
+			case <-c.notificationCtx.Done():
 				return
 			case n := <-c.notificationQueue:
 				if n.err != nil {
@@ -228,8 +251,9 @@ func (c *controller) notificationLoop() {
 	}()
 }
 
-func (c *controller) processRawMessageLoop() {
+func (c *controller) readRawMessageLoop() {
 	c.wg.Add(1)
+
 	go func() {
 		defer c.wg.Done()
 		var m *message.RawMessage
@@ -243,7 +267,8 @@ func (c *controller) processRawMessageLoop() {
 					go c.parseMessage(m)
 					m = nil
 				}
-			case _m := <-c.readQueue:
+			case data := <-c.device.ReadQueue():
+				_m := message.NewRawMessage(data)
 				switch _m.GetType() {
 				case message.RawMessageBegin:
 					if m != nil {
@@ -255,29 +280,6 @@ func (c *controller) processRawMessageLoop() {
 						m.Extend(_m)
 					}
 				}
-			}
-		}
-	}()
-}
-
-func (c *controller) readRawMessageLoop() {
-	c.readQueue = make(chan *message.RawMessage, defaultQueueSize)
-	c.wg.Add(1)
-
-	go func() {
-		defer close(c.readQueue)
-		defer c.wg.Done()
-
-		for {
-			select {
-			case <-c.ctx.Done():
-				return
-			default:
-				buf := c.device.Read(1000)
-				if len(buf) == 0 {
-					continue
-				}
-				c.readQueue <- message.NewRawMessage(buf)
 			}
 		}
 	}()
