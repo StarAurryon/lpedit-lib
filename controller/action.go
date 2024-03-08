@@ -28,7 +28,7 @@ import (
 	"github.com/StarAurryon/lpedit-lib/status"
 )
 
-func (c *controller) InitPOD() {
+func (c *controller) initPOD() {
 	f := func() {
 		c.QueryAllSets(false)
 		c.QueryAllPresets(false)
@@ -45,7 +45,6 @@ func (c *controller) QueryAllPresets(async bool) {
 		return
 	}
 	f := func() {
-		c.syncMode = true
 		max := pod.NumberSet * pod.PresetPerSet
 		p := c.GetPod()
 		for i := 0; i < pod.NumberSet; i++ {
@@ -57,12 +56,10 @@ func (c *controller) QueryAllPresets(async bool) {
 				p.SetCurrentPreset(uint8(j))
 				p.UnlockData()
 				c.QueryPreset(false, uint16(j), uint16(i))
-				<-c.syncModeChan
 				progress := (((i * pod.PresetPerSet) + (j + 1)) * 100) / max
 				c.sendNotification(status.Progress, progress, nil)
 			}
 		}
-		c.syncMode = false
 	}
 	if async {
 		go f()
@@ -77,18 +74,15 @@ func (c *controller) QueryAllSets(async bool) {
 	}
 	f := func() {
 		p := c.GetPod()
-		c.syncMode = true
 		for i := 0; i < pod.NumberSet; i++ {
 			p.LockData()
 			p.SetCurrentSet(uint8(i))
 			p.UnlockData()
 			m := message.GenSetQuery(uint32(i))
-			c.sendMessage(m, 0, 0)
-			<-c.syncModeChan
+			c.sendMessage(m, false, 0, 0)
 			progress := ((i + 1) * 100) / pod.NumberSet
 			c.sendNotification(status.Progress, progress, nil)
 		}
-		c.syncMode = false
 	}
 	if async {
 		go f()
@@ -110,10 +104,7 @@ func (c *controller) QueryCurrentPresetID(async bool) {
 			return
 		}
 		m := message.GenStatusQueryPresetID()
-		c.syncMode = true
-		c.sendMessage(m, 0, 0)
-		<-c.syncModeChan
-		c.syncMode = false
+		c.sendMessage(m, false, 0, 0)
 	}
 	if async {
 		go f()
@@ -128,10 +119,7 @@ func (c *controller) QueryCurrentSetID(async bool) {
 			return
 		}
 		m := message.GenStatusQuerySetID()
-		c.syncMode = true
-		c.sendMessage(m, 0, 0)
-		<-c.syncModeChan
-		c.syncMode = false
+		c.sendMessage(m, false, 0, 0)
 	}
 	if async {
 		go f()
@@ -146,7 +134,7 @@ func (c *controller) QueryPreset(async bool, presetID uint16, setID uint16) {
 	}
 	f := func() {
 		m := message.GenPresetQuery(presetID, setID)
-		c.sendMessage(m, 0, 0)
+		c.sendMessage(m, false, 0, 0)
 	}
 	if async {
 		go f()
@@ -181,10 +169,7 @@ func (c *controller) SavePreset() {
 			return
 		}
 
-		c.syncMode = true
 		c.QueryCurrentPreset(false)
-		<-c.syncModeChan
-		c.syncMode = false
 
 		c.pod.LockData()
 		defer c.pod.UnlockData()
@@ -199,8 +184,8 @@ func (c *controller) SavePreset() {
 
 		m := message.GenStatusQuerySave()
 		m2 := message.GenPresetSet(preset, c.lastLoadPreset, uint16(preset.GetID()), uint16(preset.GetSet().GetID()))
-		c.sendMessage(m, 0, 0)
-		c.sendMessage(m2, 0, 0)
+		c.sendMessage(m, true, 0, 0)
+		c.sendMessage(m2, true, 0, 0)
 	}
 	go f()
 }
@@ -237,7 +222,7 @@ func (c *controller) setDTClass(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTClassChange(dt)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	return nil
 }
 
@@ -273,7 +258,7 @@ func (c *controller) setDTMode(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTModeChange(dt)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	return nil
 }
 
@@ -309,7 +294,7 @@ func (c *controller) setDTTopology(dt *pod.DT, value string) error {
 		return err
 	}
 	m := message.GenDTTopologyChange(dt)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	return nil
 }
 
@@ -336,7 +321,7 @@ func (c *controller) SetCabParameterValue(id uint32, pid uint32, value string) e
 		return err
 	}
 	m := message.GenParameterCabChange(p)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
 }
@@ -360,7 +345,7 @@ func (c *controller) SetPedalBoardParameterValue(pid uint32, value string) error
 		return err
 	}
 	m := message.GenParameterPedalBoardChange(p)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
 }
@@ -388,21 +373,21 @@ func (c *controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 		switch p2.GetID() {
 		case 0x3F100000:
 			m := message.GenParameterTempoChange(p2)
-			c.sendMessage(m, 0, 0)
+			c.sendMessage(m, true, 0, 0)
 		case 0x3F100002:
 			m := message.GenParameterTempoChange2(p2)
-			c.sendMessage(m, 0, 0)
+			c.sendMessage(m, true, 0, 0)
 		}
 		binValue := p2.GetBinValueCurrent()
 		var value float32
 		binary.Read(bytes.NewReader(binValue[:]), binary.LittleEndian, &value)
 		if value <= 1 {
 			m := message.GenParameterChange(p)
-			c.sendMessage(m, 0, 0)
+			c.sendMessage(m, true, 0, 0)
 		}
 	default:
 		m := message.GenParameterChange(p)
-		c.sendMessage(m, 0, 0)
+		c.sendMessage(m, true, 0, 0)
 	}
 	c.sendNotification(status.ParameterChange, p, nil)
 	return nil
@@ -427,7 +412,7 @@ func (c *controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, v
 		return err
 	}
 	m := message.GenParameterChangeMin(p)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	return nil
 }
 
@@ -450,7 +435,7 @@ func (c *controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, v
 		return err
 	}
 	m := message.GenParameterChangeMax(p)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 	return nil
 }
 
@@ -460,10 +445,7 @@ func (c *controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType ui
 			return
 		}
 
-		c.syncMode = true
 		c.QueryCurrentPreset(false)
-		<-c.syncModeChan
-		c.syncMode = false
 
 		c.pod.LockData()
 		defer c.pod.UnlockData()
@@ -502,7 +484,7 @@ func (c *controller) SetPedalBoardItemActive(id uint32, active bool) {
 		pbi.SetActive(active)
 		m := message.GenActiveChange(pbi)
 		c.pod.UnlockData()
-		c.sendMessage(m, 0, 0)
+		c.sendMessage(m, true, 0, 0)
 	}
 	go f()
 }
@@ -534,8 +516,8 @@ func (c *controller) SetPedalBoardItemType(id uint32, fxType string, fxModel str
 	m2 := message.GenPresetQuery(message.CurrentPreset, message.CurrentSet)
 	c.pod.UnlockData()
 	f := func() {
-		c.sendMessage(m, 0, 0)
-		c.sendMessage(m2, 0, 0)
+		c.sendMessage(m, true, 0, 0)
+		c.sendMessage(m2, true, 0, 0)
 	}
 	go f()
 }
@@ -551,15 +533,12 @@ func (c *controller) SetPreset(presetID uint8, setID uint8) {
 		c.pod.SetCurrentPreset(presetID)
 		c.pod.UnlockData()
 
-		c.syncMode = true
 		c.QueryPreset(false, uint16(presetID), uint16(setID))
-		<-c.syncModeChan
-		c.syncMode = false
 
 		m := message.GenSetChange(setID)
 		m2 := message.GenPresetChange(presetID)
-		c.sendMessage(m, 0, 0)
-		c.sendMessage(m2, 0, 0)
+		c.sendMessage(m, true, 0, 0)
+		c.sendMessage(m2, true, 0, 0)
 
 		c.pod.LockData()
 		c.setCurrentPreset(c.pod.GetCurrentPreset())
@@ -570,7 +549,7 @@ func (c *controller) SetPreset(presetID uint8, setID uint8) {
 
 func (c *controller) setCurrentPreset(p *pod.Preset) {
 	m := message.GenPresetSet(p, c.lastLoadPreset, message.CurrentPreset, message.CurrentSet)
-	c.sendMessage(m, 0, 0)
+	c.sendMessage(m, true, 0, 0)
 }
 
 func (c *controller) SetCurrentPresetName(name string) {
@@ -579,10 +558,7 @@ func (c *controller) SetCurrentPresetName(name string) {
 			return
 		}
 
-		c.syncMode = true
 		c.QueryCurrentPreset(false)
-		<-c.syncModeChan
-		c.syncMode = false
 
 		c.pod.LockData()
 		defer c.pod.UnlockData()

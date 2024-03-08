@@ -43,7 +43,6 @@ type Controller interface {
 
 	GetCurrentDevice() string
 	ListDevices() [][]string
-	InitPOD()
 
 	GetAmpType() []string
 	GetPedalType() map[string][]string
@@ -102,11 +101,10 @@ type controller struct {
 
 	notifyApp func(status.St, interface{}, error) // notifyCallBack
 
-	notificationQueue chan notification
-	writeQueue        chan []message.RawMessage
-	//Query sync
-	syncModeChan chan int
-	syncMode     bool
+	notificationQueue   chan notification
+	writeQueue          chan []message.RawMessage
+	requestSyncResponse chan chan struct{}
+
 	//DirtyHack
 	lastLoadPreset *message.PresetLoad
 }
@@ -119,7 +117,6 @@ type notification struct {
 
 func New() Controller {
 	c := &controller{pod: pod.NewPod(), started: false, stop: func() {}}
-	c.syncModeChan = make(chan int, 10)
 
 	c.notificationCtx, c.notificationStop = context.WithCancel(context.Background())
 
@@ -177,6 +174,7 @@ func (c *controller) Start(dev string) {
 	c.sendNotification(status.NormalStart, nil, nil)
 	c.readRawMessageLoop()
 	c.writeRawMessageLoop()
+	c.initPOD()
 }
 
 func (c *controller) Stop() {
@@ -214,8 +212,11 @@ func (c *controller) parseMessage(rm *message.RawMessage) {
 	ct, obj, err := m.Parse(c.pod)
 	c.pod.UnlockData()
 	c.sendNotification(ct, obj, err)
-	if c.syncMode {
-		c.syncModeChan <- 0
+
+	select {
+	case resp := <-c.requestSyncResponse:
+		resp <- struct{}{}
+	default:
 	}
 }
 
@@ -254,8 +255,11 @@ func (c *controller) notificationLoop() {
 func (c *controller) readRawMessageLoop() {
 	c.wg.Add(1)
 
+	c.requestSyncResponse = make(chan chan struct{}, 1)
+
 	go func() {
 		defer c.wg.Done()
+		defer close(c.requestSyncResponse)
 		var m *message.RawMessage
 
 		for {
@@ -285,11 +289,29 @@ func (c *controller) readRawMessageLoop() {
 	}()
 }
 
-func (c *controller) sendMessage(m message.IMessage, ukno0 uint8, ukno1 uint8) {
+func (c *controller) sendMessage(m message.IMessage, async bool, ukno0 uint8, ukno1 uint8) {
 	rms := message.NewRawMessages(m, ukno0, ukno1)
+	var resp chan struct{}
+
+	if !async {
+		resp = make(chan struct{}, 1)
+		defer close(resp)
+		select {
+		case <-c.ctx.Done():
+		case c.requestSyncResponse <- resp:
+		}
+	}
+
 	select {
 	case <-c.ctx.Done():
 	case c.writeQueue <- rms:
+	}
+
+	if !async {
+		select {
+		case <-c.ctx.Done():
+		case <-resp:
+		}
 	}
 }
 
