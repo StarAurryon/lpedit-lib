@@ -12,17 +12,17 @@ import (
 
 // applyParameterTempoChange is the wire based counterpart of
 // ParameterTempoChange.Parse: the tempo value always targets parameter 0.
-func applyParameterTempoChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyParameterTempoChange(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	return applyTempoValue(data, p, 0)
 }
 
 // applyParameterTempoChange2 is the wire based counterpart of
 // ParameterTempoChange2.Parse: same frame, parameter 2.
-func applyParameterTempoChange2(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyParameterTempoChange2(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	return applyTempoValue(data, p, 2)
 }
 
-func applyTempoValue(data []byte, p *pod.Pod, paramID uint32) (status.St, interface{}, error) {
+func applyTempoValue(data []byte, p *pod.Pod, paramID uint32) (status.St, pod.Data, error) {
 	m := new(wire.ParameterTempoChange)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

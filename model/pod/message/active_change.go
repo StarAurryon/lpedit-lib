@@ -10,7 +10,7 @@ import (
 
 // applyActiveChange is the wire based counterpart of ActiveChange.Parse: it
 // decodes the layout, then applies it to the model.
-func applyActiveChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyActiveChange(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.ActiveChange)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

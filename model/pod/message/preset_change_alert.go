@@ -8,7 +8,7 @@ import (
 
 // applyPresetChangeAlert is the wire based counterpart of
 // PresetChangeAlert.Parse, which ignores the frame.
-func applyPresetChangeAlert(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyPresetChangeAlert(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.PresetChangeAlert)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

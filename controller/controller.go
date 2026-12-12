@@ -39,7 +39,7 @@ type Controller interface {
 	Start(deviceName string)
 	Stop()
 
-	SetNotify(n func(status.St, interface{}, error))
+	SetNotify(n func(Notification))
 
 	GetCurrentDevice() string
 	ListDevices() [][]string
@@ -99,9 +99,9 @@ type controller struct {
 
 	pod *pod.Pod
 
-	notifyApp func(status.St, interface{}, error) // notifyCallBack
+	notifyApp func(Notification) // notifyCallBack
 
-	notificationQueue   chan notification
+	notificationQueue   chan Notification
 	writeQueue          chan []message.RawMessage
 	requestSyncResponse chan chan struct{}
 
@@ -110,10 +110,14 @@ type controller struct {
 	lastLoadPreset []byte
 }
 
-type notification struct {
-	nType status.St
-	obj   interface{}
-	err   error
+// Notification reports what changed. Data is nil when the status carries no
+// object, and Progress is set only for status.Progress: it is a controller
+// concept, not something the protocol produces.
+type Notification struct {
+	Status   status.St
+	Data     pod.Data
+	Progress int
+	Err      error
 }
 
 func New() Controller {
@@ -153,7 +157,7 @@ func (c *controller) IsStarted() bool {
 	return c.started
 }
 
-func (c *controller) SetNotify(n func(status.St, interface{}, error)) {
+func (c *controller) SetNotify(n func(Notification)) {
 	c.notifyApp = n
 }
 
@@ -217,16 +221,23 @@ func (c *controller) parseMessage(rm *message.RawMessage) {
 	}
 }
 
-func (c *controller) sendNotification(nType status.St, obj interface{}, err error) {
-	n := notification{nType: nType, obj: obj, err: err}
+func (c *controller) enqueue(n Notification) {
 	select {
 	case <-c.ctx.Done():
 	case c.notificationQueue <- n:
 	}
 }
 
+func (c *controller) sendNotification(nType status.St, data pod.Data, err error) {
+	c.enqueue(Notification{Status: nType, Data: data, Err: err})
+}
+
+func (c *controller) sendProgress(progress int) {
+	c.enqueue(Notification{Status: status.Progress, Progress: progress})
+}
+
 func (c *controller) notificationLoop() {
-	c.notificationQueue = make(chan notification, defaultQueueSize)
+	c.notificationQueue = make(chan Notification, defaultQueueSize)
 	c.notificationWg.Add(1)
 
 	go func() {
@@ -238,11 +249,11 @@ func (c *controller) notificationLoop() {
 			case <-c.notificationCtx.Done():
 				return
 			case n := <-c.notificationQueue:
-				if n.err != nil {
-					log.Println(n.err)
+				if n.Err != nil {
+					log.Println(n.Err)
 				}
 				if c.notifyApp != nil {
-					c.notifyApp(n.nType, n.obj, n.err)
+					c.notifyApp(n)
 				}
 			}
 		}

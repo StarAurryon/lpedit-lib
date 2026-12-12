@@ -57,7 +57,7 @@ func (c *controller) QueryAllPresets(async bool) {
 				p.UnlockData()
 				c.QueryPreset(false, uint16(j), uint16(i))
 				progress := (((i * pod.PresetPerSet) + (j + 1)) * 100) / max
-				c.sendNotification(status.Progress, progress, nil)
+				c.sendProgress(progress)
 			}
 		}
 	}
@@ -81,7 +81,7 @@ func (c *controller) QueryAllSets(async bool) {
 			m, mErr := message.GenSetQuery(uint32(i))
 			c.sendMessage(m, mErr, false, 0, 0)
 			progress := ((i + 1) * 100) / pod.NumberSet
-			c.sendNotification(status.Progress, progress, nil)
+			c.sendProgress(progress)
 		}
 	}
 	if async {

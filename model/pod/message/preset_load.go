@@ -18,7 +18,7 @@ var itemBlockOrder = []uint32{0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11}
 var cabParamOrder = []uint32{pod.CabLowCutID, pod.CabResLevelID, pod.CabThumpID, pod.CabDecayID}
 
 // applyPresetLoad is the wire based counterpart of PresetLoad.Parse.
-func applyPresetLoad(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyPresetLoad(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.PresetLoad)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

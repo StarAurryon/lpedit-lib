@@ -8,7 +8,7 @@ import (
 
 // applyStatusResponse is the wire based counterpart of StatusResponse.Parse: the
 // answer either moves the current preset or the current set.
-func applyStatusResponse(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyStatusResponse(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.StatusResponse)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

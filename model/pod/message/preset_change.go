@@ -7,7 +7,7 @@ import (
 )
 
 // applyPresetChange is the wire based counterpart of PresetChange.Parse.
-func applyPresetChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyPresetChange(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.PresetChange)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

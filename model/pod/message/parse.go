@@ -15,7 +15,7 @@ type parser struct {
 	mtype  uint16
 	smtype uint16
 	size   int
-	apply  func([]byte, *pod.Pod) (status.St, interface{}, error)
+	apply  func([]byte, *pod.Pod) (status.St, pod.Data, error)
 	from   func(wire.Header, pod.PedalBoardItem) ([]byte, error)
 }
 
@@ -89,9 +89,10 @@ func emit(mtype, smtype uint16, generate func(wire.Header) ([]byte, error)) ([]b
 }
 
 // Parse applies a frame to the model and reports what changed, the same way the
-// controller consumes it. A message the package does not know is reported as a
-// warning rather than silently ignored.
-func Parse(p *pod.Pod, data []byte) (status.St, interface{}, error) {
+// controller consumes it. The payload is the object the change applies to, nil
+// for the statuses that carry none. A message the package does not know is
+// reported as a warning rather than silently ignored.
+func Parse(p *pod.Pod, data []byte) (status.St, pod.Data, error) {
 	if len(data) < wire.HeaderSize {
 		return status.Warning, nil, fmt.Errorf("frame too short: %d bytes", len(data))
 	}

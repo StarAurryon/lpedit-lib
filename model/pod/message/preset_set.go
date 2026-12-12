@@ -10,7 +10,7 @@ import (
 
 // applyPresetSet mirrors the byte slicing path, which has no parse function for
 // this message and answers a warning.
-func applyPresetSet(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyPresetSet(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.PresetSet)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

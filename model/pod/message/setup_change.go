@@ -63,7 +63,7 @@ var presetSetupTypes = map[uint32]uint32{
 }
 
 // applySetupChange is the wire based counterpart of SetupChange.Parse.
-func applySetupChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applySetupChange(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.SetupChange)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err
@@ -81,7 +81,7 @@ func applySetupChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
 	return applyCabParameter(preset, target.cab, target.paramID, m.Value)
 }
 
-func applyCabParameter(preset *pod.Preset, cabID int, paramID uint32, value [4]byte) (status.St, interface{}, error) {
+func applyCabParameter(preset *pod.Preset, cabID int, paramID uint32, value [4]byte) (status.St, pod.Data, error) {
 	cab := preset.GetCab(cabID)
 	if cab == nil {
 		return status.Warning, nil, fmt.Errorf("can't find Cab %d", cabID)
@@ -98,7 +98,7 @@ func applyCabParameter(preset *pod.Preset, cabID int, paramID uint32, value [4]b
 	return status.ParameterChange, param, nil
 }
 
-func applyPresetParameter(preset *pod.Preset, paramID uint32, value [4]byte) (status.St, interface{}, error) {
+func applyPresetParameter(preset *pod.Preset, paramID uint32, value [4]byte) (status.St, pod.Data, error) {
 	param := preset.GetParam(paramID)
 	if param == nil {
 		return status.Warning, nil, fmt.Errorf("can't get PedalBoard parameter ID %d", paramID)

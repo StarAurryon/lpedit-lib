@@ -7,7 +7,7 @@ import (
 )
 
 // applySetChange is the wire based counterpart of SetChange.Parse.
-func applySetChange(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applySetChange(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.SetChange)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

@@ -9,7 +9,7 @@ import (
 // applySetLoad is the wire based counterpart of SetLoad.Parse. The name is not
 // part of the fixed layout: the byte slicing path reads it past the header
 // (m.data[12:]), so it is read from the frame here too.
-func applySetLoad(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applySetLoad(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.SetLoad)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err

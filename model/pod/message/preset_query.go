@@ -10,7 +10,7 @@ import (
 
 // applyPresetQuery mirrors the byte slicing path, which has no parse function for
 // this message and answers a warning.
-func applyPresetQuery(data []byte, p *pod.Pod) (status.St, interface{}, error) {
+func applyPresetQuery(data []byte, p *pod.Pod) (status.St, pod.Data, error) {
 	m := new(wire.PresetQuery)
 	if err := m.Decode(data); err != nil {
 		return status.Warning, nil, err
