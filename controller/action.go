@@ -439,7 +439,7 @@ func (c *controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, v
 	return nil
 }
 
-func (c *controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType uint8) {
+func (c *controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType pod.PedalBoardItemPosition) {
 	f := func() {
 		if !c.started {
 			return

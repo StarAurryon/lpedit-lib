@@ -31,7 +31,7 @@ type Amp struct {
 	hasDt   bool
 	name    string
 	pos     uint16
-	posType uint8
+	posType PedalBoardItemPosition
 	params  []Parameter
 	preset  *Preset
 }
@@ -730,12 +730,12 @@ var amps = []Amp{
 		}},
 }
 
-func newDisAmp(id uint32, pos uint16, posType uint8, p *Preset) *Amp {
+func newDisAmp(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset) *Amp {
 	a := newAmp(id, pos, posType, p, ampDisabled)
 	return a
 }
 
-func newAmp(id uint32, pos uint16, posType uint8, p *Preset, atype uint32) *Amp {
+func newAmp(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset, atype uint32) *Amp {
 	for _, amp := range amps {
 		if amp.atype == atype {
 			newAmp := new(Amp)
@@ -803,7 +803,7 @@ func (a *Amp) GetParamLen() uint16 {
 	return uint16(len(a.params))
 }
 
-func (a *Amp) GetPos() (uint16, uint8) {
+func (a *Amp) GetPos() (uint16, PedalBoardItemPosition) {
 	return a.pos, a.posType
 }
 
@@ -824,16 +824,16 @@ func (a *Amp) SetActive(active bool) {
 }
 
 // ToDo review
-func (a *Amp) SetPos(pos uint16, posType uint8) {
+func (a *Amp) SetPos(pos uint16, posType PedalBoardItemPosition) {
 	if a.id != 0 {
 		return
 	}
 	cabA := a.preset.GetCab(0)
 	switch posType {
-	case PedalPosStart:
+	case SingleChannelStart:
 		a.pos = 5
 		cabA.pos = 6
-	case PedalPosEnd:
+	case SingleChannelEnd:
 		a.pos = 7
 		cabA.pos = 8
 	default:
@@ -842,9 +842,9 @@ func (a *Amp) SetPos(pos uint16, posType uint8) {
 	}
 }
 
-func (a *Amp) SetPosWithoutCheck(pos uint16, posType uint8) {
-	if posType == PedalPosAStart || posType == PedalPosBStart ||
-		posType == PedalPosAEnd || posType == PedalPosBEnd {
+func (a *Amp) SetPosWithoutCheck(pos uint16, posType PedalBoardItemPosition) {
+	if posType == SplitChannelAStart || posType == SplitChannelBStart ||
+		posType == SplitChannelAEnd || posType == SplitChannelBEnd {
 		return
 	}
 	a.pos = pos

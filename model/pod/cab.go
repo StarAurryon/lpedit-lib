@@ -37,7 +37,7 @@ type Cab struct {
 	name       string
 	params     []Parameter
 	pos        uint16
-	posType    uint8
+	posType    PedalBoardItemPosition
 	preset     *Preset
 	hideParams bool
 }
@@ -225,12 +225,12 @@ var cabs = []Cab{
 	}},
 }
 
-func newNoCab(id uint32, pos uint16, posType uint8, p *Preset) *Cab {
+func newNoCab(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset) *Cab {
 	c := newCab(id, pos, posType, p, noCab)
 	return c
 }
 
-func newCab(id uint32, pos uint16, posType uint8, p *Preset, ctype uint32) *Cab {
+func newCab(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset, ctype uint32) *Cab {
 	for _, cab := range cabs {
 		if cab.ctype == ctype {
 			newCab := new(Cab)
@@ -298,7 +298,7 @@ func (c *Cab) GetParamLen() uint16 {
 	return uint16(len(c.params))
 }
 
-func (c *Cab) GetPos() (uint16, uint8) {
+func (c *Cab) GetPos() (uint16, PedalBoardItemPosition) {
 	return c.pos, c.posType
 }
 
@@ -314,9 +314,9 @@ func (c *Cab) SetActive(active bool) {
 	c.active = active
 }
 
-func (c *Cab) SetPos(pos uint16, posType uint8) {}
+func (c *Cab) SetPos(pos uint16, posType PedalBoardItemPosition) {}
 
-func (c *Cab) SetPosWithoutCheck(pos uint16, posType uint8) {
+func (c *Cab) SetPosWithoutCheck(pos uint16, posType PedalBoardItemPosition) {
 	c.pos = pos
 	c.posType = posType
 }

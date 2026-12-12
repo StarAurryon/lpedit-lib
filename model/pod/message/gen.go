@@ -260,7 +260,7 @@ func GenPresetSet(p *pod.Preset, oldMsg *PresetLoad, presetID uint16, setID uint
 
 		data[offset+4] = bPos[0]
 		data[offset+5] = bPos[1]
-		data[offset+6] = posType
+		data[offset+6] = uint8(posType)
 
 		offset += 256
 	}

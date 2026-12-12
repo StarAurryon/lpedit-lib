@@ -236,7 +236,7 @@ func (m PresetLoad) parsePedalBoardItem(p *pod.Preset, data [256]byte, pbiID uin
 
 	pos := binary.LittleEndian.Uint16(data[4:6])
 	posType := uint8(data[6])
-	pbi.SetPosWithoutCheck(pos, posType)
+	pbi.SetPosWithoutCheck(pos, pod.PedalBoardItemPosition(posType))
 
 	active := false
 	if data[8] == 1 {

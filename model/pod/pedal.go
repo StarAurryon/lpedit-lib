@@ -31,7 +31,7 @@ type Pedal struct {
 	ptype   uint32
 	stype   string
 	pos     uint16
-	posType uint8
+	posType PedalBoardItemPosition
 	params  []Parameter
 	preset  *Preset
 }
@@ -973,12 +973,12 @@ var pedals = []Pedal{
 		}},
 }
 
-func newNonePedal(id uint32, pos uint16, posType uint8, p *Preset) *Pedal {
+func newNonePedal(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset) *Pedal {
 	newPedal := newPedal(id, pos, posType, p, nonePedal)
 	return newPedal
 }
 
-func newPedal(id uint32, pos uint16, posType uint8, p *Preset, ptype uint32) *Pedal {
+func newPedal(id uint32, pos uint16, posType PedalBoardItemPosition, p *Preset, ptype uint32) *Pedal {
 	for _, pedal := range pedals {
 		if pedal.ptype == ptype {
 			newPedal := new(Pedal)
@@ -1042,7 +1042,7 @@ func (p *Pedal) GetParamLen() uint16 {
 	return uint16(len(p.params)) //parameter start at 1
 }
 
-func (p *Pedal) GetPos() (uint16, uint8) {
+func (p *Pedal) GetPos() (uint16, PedalBoardItemPosition) {
 	return p.pos, p.posType
 }
 
@@ -1058,8 +1058,8 @@ func (p *Pedal) GetSType() string {
 
 func (p *Pedal) LockData() { p.preset.LockData() }
 
-func (p *Pedal) SetPos(pos uint16, posType uint8) {
-	if posType == AmpAPos || posType == AmpBPos || pos >= 8 {
+func (p *Pedal) SetPos(pos uint16, posType PedalBoardItemPosition) {
+	if posType == StaticAmpA || posType == StaticAmpB || pos >= 8 {
 		return
 	}
 	var incr int
@@ -1077,8 +1077,8 @@ func (p *Pedal) SetPos(pos uint16, posType uint8) {
 	p.posType = posType
 }
 
-func (p *Pedal) SetPosWithoutCheck(pos uint16, posType uint8) {
-	if posType == AmpAPos || posType == AmpBPos {
+func (p *Pedal) SetPosWithoutCheck(pos uint16, posType PedalBoardItemPosition) {
+	if posType == StaticAmpA || posType == StaticAmpB {
 		return
 	}
 	p.pos = pos

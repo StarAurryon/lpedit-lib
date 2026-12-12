@@ -65,7 +65,7 @@ type Controller interface {
 	SetPedalBoardItemParameterValue(id uint32, pid uint32, value string) error
 	SetPedalBoardItemParameterValueMin(id uint32, pid uint32, value string) error
 	SetPedalBoardItemParameterValueMax(id uint32, pid uint32, value string) error
-	SetPedalBoardItemPosition(id uint32, pos uint16, posType uint8)
+	SetPedalBoardItemPosition(id uint32, pos uint16, posType pod.PedalBoardItemPosition)
 	SetPedalBoardItemType(id uint32, fxType string, fxModel string)
 	SetPedalBoardParameterValue(pid uint32, value string) error
 	SetPedalParameterValue(id uint32, pid uint32, value string) error

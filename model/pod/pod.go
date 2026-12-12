@@ -54,6 +54,10 @@ func (p *Pod) GetCurrentSet() *Set {
 	return p.currentSet
 }
 
+func (p *Pod) GetAllSets() [NumberSet]*Set {
+	return p.sets
+}
+
 func (p *Pod) GetSet(id uint8) *Set {
 	for _, set := range p.sets {
 		if set.GetID() == id {

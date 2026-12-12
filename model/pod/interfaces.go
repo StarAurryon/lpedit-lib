@@ -33,13 +33,40 @@ type PedalBoardItem interface {
 	GetActive2() uint32
 	GetID() uint32
 	GetType() uint32
-	GetPos() (uint16, uint8)
+	GetPos() (uint16, PedalBoardItemPosition)
 	GetPreset() *Preset
 	SetActive(bool)
-	SetPos(uint16, uint8)
-	SetPosWithoutCheck(uint16, uint8)
+	SetPos(uint16, PedalBoardItemPosition)
+	SetPosWithoutCheck(uint16, PedalBoardItemPosition)
 	SetType(uint32) error
 	SetType2(string, string)
+}
+
+type PedalBoardItemPosition uint8
+
+const (
+	SingleChannelStart = PedalBoardItemPosition(iota)
+	SplitChannelAStart
+	SplitChannelBStart
+	SplitChannelAEnd
+	SplitChannelBEnd
+	SingleChannelEnd
+	_          // 6 is not used, static amps are sent as 7 and 8
+	StaticAmpA // 7
+	StaticAmpB // 8
+)
+
+func (PedalBoardItemPosition) AllValues() []PedalBoardItemPosition {
+	return []PedalBoardItemPosition{
+		SingleChannelStart,
+		SplitChannelAStart,
+		SplitChannelBStart,
+		SplitChannelAEnd,
+		SplitChannelBEnd,
+		SingleChannelEnd,
+		StaticAmpA,
+		StaticAmpB,
+	}
 }
 
 type SortablePosPBI []PedalBoardItem

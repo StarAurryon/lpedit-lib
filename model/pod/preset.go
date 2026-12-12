@@ -25,17 +25,6 @@ import (
 )
 
 const (
-	PedalPosStart  uint8 = 0
-	PedalPosAStart uint8 = 1
-	PedalPosBStart uint8 = 2
-	PedalPosAEnd   uint8 = 3
-	PedalPosBEnd   uint8 = 4
-	PedalPosEnd    uint8 = 5
-	AmpAPos        uint8 = 7
-	AmpBPos        uint8 = 8
-)
-
-const (
 	PresetInput1Source uint32 = iota
 	PresetInput2Source
 	PresetGuitarInZ
@@ -62,12 +51,12 @@ type Preset struct {
 func newPreset(id uint8, s *Set) *Preset {
 	p := &Preset{id: id, set: s}
 
-	p.items[0] = newDisAmp(uint32(0), uint16(0), AmpAPos, p)
-	p.items[1] = newNoCab(uint32(1), uint16(0), AmpBPos, p)
-	p.items[2] = newDisAmp(uint32(2), uint16(0), AmpAPos, p)
-	p.items[3] = newNoCab(uint32(3), uint16(0), AmpBPos, p)
+	p.items[0] = newDisAmp(uint32(0), uint16(0), StaticAmpA, p)
+	p.items[1] = newNoCab(uint32(1), uint16(0), StaticAmpB, p)
+	p.items[2] = newDisAmp(uint32(2), uint16(0), StaticAmpA, p)
+	p.items[3] = newNoCab(uint32(3), uint16(0), StaticAmpB, p)
 	for id := uint32(4); id <= 11; id++ {
-		p.items[id] = newNonePedal(id, uint16(id-4), PedalPosStart, p)
+		p.items[id] = newNonePedal(id, uint16(id-4), SingleChannelStart, p)
 	}
 
 	p.dts[0] = newDT(0, uint32(0), p)
@@ -145,9 +134,13 @@ func (p *Preset) GetItem(id uint32) PedalBoardItem {
 	return nil
 }
 
-func (p *Preset) GetItems(posType uint8) []PedalBoardItem {
+func (p *Preset) GetAllItems() [12]PedalBoardItem {
+	return p.items
+}
+
+func (p *Preset) GetItems(posType PedalBoardItemPosition) []PedalBoardItem {
 	ret := []PedalBoardItem{}
-	if posType == AmpBPos && len(p.GetItems(AmpAPos)) == 0 {
+	if posType == StaticAmpB && len(p.GetItems(StaticAmpA)) == 0 {
 		return ret
 	}
 	for _, pbi := range p.items {
