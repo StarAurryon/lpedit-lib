@@ -378,7 +378,7 @@ func runCase(c genCase) (o outcome) {
 	for _, frame := range c.frames {
 		ct, obj, err := Parse(p, frame.payload)
 
-		o.status = string(ct)
+		o.status = ct.String()
 		o.obj = fmt.Sprintf("%T", obj)
 		o.err = err != nil
 	}

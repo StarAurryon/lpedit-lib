@@ -18,28 +18,85 @@
 
 package status
 
-type St string
+import "fmt"
+
+// St identifies what a message or the controller reports.
+//
+// It is an integer so comparisons and switches cost nothing, and it carries its
+// textual name through String and MarshalText: logs, and any encoding that would
+// otherwise write the number, keep reading "active_change". None is the zero
+// value, so a status that was never set reads as "nothing happened".
+type St int
 
 const (
 	// Message
-	ActiveChange       St = "active_change"
-	None               St = "none"
-	ParameterChange    St = "parameter_change"
-	ParameterChangeMin St = "parameter_change_min"
-	ParameterChangeMax St = "parameter_change_max"
-	PresetChange       St = "preset_change"
-	PresetLoad         St = "preset_load"
-	SetChange          St = "set_change"
-	SetLoad            St = "set_load"
-	TempoChange        St = "tempo_change"
-	TypeChange         St = "type_change"
-	Warning            St = "warning"
+	None St = iota
+	ActiveChange
+	ParameterChange
+	ParameterChangeMin
+	ParameterChangeMax
+	PresetChange
+	PresetLoad
+	SetChange
+	SetLoad
+	TempoChange
+	TypeChange
+	Warning
 
 	// Controller
-	Error       St = "error"
-	ErrorStop   St = "error_stop"
-	InitDone    St = "init_done"
-	NormalStop  St = "normal_stop"
-	NormalStart St = "normal_start"
-	Progress    St = "progress"
+	Error
+	ErrorStop
+	InitDone
+	NormalStop
+	NormalStart
+	Progress
 )
+
+// names holds the textual form, indexed by status value.
+var names = [...]string{
+	None:               "none",
+	ActiveChange:       "active_change",
+	ParameterChange:    "parameter_change",
+	ParameterChangeMin: "parameter_change_min",
+	ParameterChangeMax: "parameter_change_max",
+	PresetChange:       "preset_change",
+	PresetLoad:         "preset_load",
+	SetChange:          "set_change",
+	SetLoad:            "set_load",
+	TempoChange:        "tempo_change",
+	TypeChange:         "type_change",
+	Warning:            "warning",
+
+	Error:       "error",
+	ErrorStop:   "error_stop",
+	InitDone:    "init_done",
+	NormalStop:  "normal_stop",
+	NormalStart: "normal_start",
+	Progress:    "progress",
+}
+
+// String returns the textual name of the status, or a numeric fallback for a
+// value that is not part of the protocol.
+func (s St) String() string {
+	if s < 0 || int(s) >= len(names) || names[s] == "" {
+		return fmt.Sprintf("status(%d)", int(s))
+	}
+	return names[s]
+}
+
+// MarshalText writes the textual name, so JSON and YAML keep the readable form
+// instead of the integer. String alone would not: encoders ignore Stringer.
+func (s St) MarshalText() ([]byte, error) {
+	return []byte(s.String()), nil
+}
+
+// UnmarshalText reads back a name produced by MarshalText.
+func (s *St) UnmarshalText(text []byte) error {
+	for value, name := range names {
+		if name == string(text) {
+			*s = St(value)
+			return nil
+		}
+	}
+	return fmt.Errorf("unknown status %q", text)
+}
