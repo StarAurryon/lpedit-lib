@@ -1,349 +1,106 @@
-/*
- * Copyright (C) 2020 Nicolas SCHWARTZ
- *
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU Lesser General Public
- * License as published by the Free Software Foundation; either
- * version 2 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * Lesser General Public License for more details.
- *
- * You should have received a copy of the GNU General Public
- * License along with this library; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
- */
-
 package message
 
 import (
-	"bytes"
-	"encoding/binary"
-	"math"
-	"reflect"
-
 	"github.com/StarAurryon/lpedit-lib/model/pod"
+	"github.com/StarAurryon/lpedit-lib/model/pod/message/wire"
 )
 
-const (
-	CurrentSet    uint16 = 0xFFFF
-	CurrentPreset uint16 = 0xFFFF
-)
+// Generators: the model to frame direction, one function per message. They
+// return the payload only; framing is the RawMessage layer's job.
+//
+// The message type and sub-type are read from parserList, so a generator can
+// never announce a different message than the one Parse dispatches on.
 
-func genHeader(m IMessage) *bytes.Buffer {
-	buf := new(bytes.Buffer)
-	binary.Write(buf, binary.LittleEndian, m.GetType())
-	binary.Write(buf, binary.LittleEndian, messageWrite)
-	binary.Write(buf, binary.LittleEndian, m.GetSubType())
-	return buf
-}
-
-func genSetupChange(paramID uint32, vtype uint32, value [4]byte) IMessage {
-	var m *SetupChange
-	m = newMessage2(reflect.TypeOf(m)).(*SetupChange)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, [4]byte{})
-	binary.Write(buf, binary.LittleEndian, vtype)
-	binary.Write(buf, binary.LittleEndian, paramID)
-	binary.Write(buf, binary.LittleEndian, value)
-	m.data = buf.Bytes()
-
-	return m
-}
-
-func GenDTClassChange(dt *pod.DT) IMessage {
-	var paramID uint32 = 0x28 + (uint32(dt.GetID()) * 3)
-	value := [4]byte{dt.GetBinClass()}
-	return genSetupChange(paramID, pod.Int32Type, value)
-}
-
-func GenDTModeChange(dt *pod.DT) IMessage {
-	var paramID uint32 = 0x27 + (uint32(dt.GetID()) * 3)
-	value := [4]byte{dt.GetBinMode()}
-	return genSetupChange(paramID, pod.Int32Type, value)
-}
-
-func GenDTTopologyChange(dt *pod.DT) IMessage {
-	var paramID uint32 = 0x26 + (uint32(dt.GetID()) * 3)
-	value := [4]byte{dt.GetBinTopology()}
-	return genSetupChange(paramID, pod.Int32Type, value)
-}
-
-func GenActiveChange(pbi pod.PedalBoardItem) IMessage {
-	var m *ActiveChange
-	m = newMessage2(reflect.TypeOf(m)).(*ActiveChange)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(0))
-	binary.Write(buf, binary.LittleEndian, pbi.GetID())
-	binary.Write(buf, binary.LittleEndian, pbi.GetActive2())
-	m.data = buf.Bytes()
-
-	return m
-}
-
-func genParameterChange(m IMessage, v [4]byte, p pod.Parameter) IMessage {
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(0))
-	binary.Write(buf, binary.LittleEndian, p.GetParent().(pod.PedalBoardItem).GetID())
-	binary.Write(buf, binary.LittleEndian, p.GetBinValueType())
-	id := p.GetID()
-
-	binary.Write(buf, binary.LittleEndian, id)
-	binary.Write(buf, binary.LittleEndian, v)
-	m.SetData(buf.Bytes())
-
-	return m
-}
-
-func GenParameterChange(p pod.Parameter) IMessage {
-	var m *ParameterChange
-	m = newMessage2(reflect.TypeOf(m)).(*ParameterChange)
-	return genParameterChange(m, p.GetBinValueCurrent(), p)
-}
-
-func GenParameterCabChange(p pod.Parameter) IMessage {
-	var paramID uint32
-	cabID, pID := p.GetParent().(pod.PedalBoardItem).GetID()/2, p.GetID()
-
-	switch {
-	case cabID == 0 && pID == pod.CabERID:
-		paramID = setupMessageCab0ER
-	case cabID == 1 && pID == pod.CabERID:
-		paramID = setupMessageCab1ER
-	case cabID == 0 && pID == pod.CabMicID:
-		paramID = setupMessageCab0Mic
-	case cabID == 1 && pID == pod.CabMicID:
-		paramID = setupMessageCab1Mic
-	case cabID == 0 && pID == pod.CabLowCutID:
-		paramID = setupMessageCab0LoCut
-	case cabID == 1 && pID == pod.CabLowCutID:
-		paramID = setupMessageCab1LoCut
-	case cabID == 0 && pID == pod.CabResLevelID:
-		paramID = setupMessageCab0ResLvl
-	case cabID == 1 && pID == pod.CabResLevelID:
-		paramID = setupMessageCab1ResLvl
-	case cabID == 0 && pID == pod.CabThumpID:
-		paramID = setupMessageCab0Thump
-	case cabID == 1 && pID == pod.CabThumpID:
-		paramID = setupMessageCab1Thump
-	case cabID == 0 && pID == pod.CabDecayID:
-		paramID = setupMessageCab0Decay
-	case cabID == 1 && pID == pod.CabDecayID:
-		paramID = setupMessageCab1Decay
+func GenActiveChange(pbi pod.PedalBoardItem) ([]byte, error) {
+	p, ok := lookupParser(0x0004, 4864)
+	if !ok {
+		return nil, errUnknown(0x0004, 4864)
 	}
-	return genSetupChange(paramID, p.GetBinValueType(), p.GetBinValueCurrent())
+	return p.build(pbi)
 }
 
-func GenParameterPedalBoardChange(p pod.Parameter) IMessage {
-	var paramID uint32
-
-	switch p.GetID() {
-	case pod.PresetInput1Source:
-		paramID = setupMessageInput1Source
-	case pod.PresetInput2Source:
-		paramID = setupMessageInput2Source
-	case pod.PresetGuitarInZ:
-		paramID = setupMessageGuitarInZ
-	case pod.PresetTempo:
-		paramID = setupMessageTempo
+func GenTypeChange(pbi pod.PedalBoardItem) ([]byte, error) {
+	p, ok := lookupParser(0x0004, 0x1100)
+	if !ok {
+		return nil, errUnknown(0x0004, 0x1100)
 	}
-	return genSetupChange(paramID, p.GetBinValueType(), p.GetBinValueCurrent())
+	return p.build(pbi)
 }
 
-func GenParameterChangeMin(p pod.Parameter) IMessage {
-	var m *ParameterChangeMin
-	m = newMessage2(reflect.TypeOf(m)).(*ParameterChangeMin)
-	return genParameterChange(m, p.GetBinValueMin(), p)
+func GenParameterChange(p pod.Parameter) ([]byte, error) {
+	return emit(0x0006, 11520, func(h wire.Header) ([]byte, error) { return fromParameterChange(h, p) })
 }
 
-func GenParameterChangeMax(p pod.Parameter) IMessage {
-	var m *ParameterChangeMax
-	m = newMessage2(reflect.TypeOf(m)).(*ParameterChangeMax)
-	return genParameterChange(m, p.GetBinValueMax(), p)
+func GenParameterChangeMin(p pod.Parameter) ([]byte, error) {
+	return emit(0x0006, 11776, func(h wire.Header) ([]byte, error) { return fromParameterChangeMin(h, p) })
 }
 
-func GenParameterTempoChange(p pod.Parameter) IMessage {
-	var m *ParameterTempoChange
-	m = newMessage2(reflect.TypeOf(m)).(*ParameterTempoChange)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(0))
-	binary.Write(buf, binary.LittleEndian, p.GetParent().(pod.PedalBoardItem).GetID())
-	tmpValue := p.GetBinValueCurrent()
-	var binValue float32
-	binary.Read(bytes.NewReader(tmpValue[:]), binary.LittleEndian, &binValue)
-	if binValue > 1 {
-		binary.Write(buf, binary.LittleEndian, uint32(math.Round(float64(binValue))))
-	} else {
-		binary.Write(buf, binary.LittleEndian, uint32(0))
-	}
-	m.data = buf.Bytes()
-
-	return m
+func GenParameterChangeMax(p pod.Parameter) ([]byte, error) {
+	return emit(0x0006, 12032, func(h wire.Header) ([]byte, error) { return fromParameterChangeMax(h, p) })
 }
 
-func GenParameterTempoChange2(p pod.Parameter) IMessage {
-	var m *ParameterTempoChange2
-	m = newMessage2(reflect.TypeOf(m)).(*ParameterTempoChange2)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(0))
-	binary.Write(buf, binary.LittleEndian, p.GetParent().(pod.PedalBoardItem).GetID())
-	tmpValue := p.GetBinValueCurrent()
-	var binValue float32
-	binary.Read(bytes.NewReader(tmpValue[:]), binary.LittleEndian, &binValue)
-	if binValue > 1 {
-		binary.Write(buf, binary.LittleEndian, uint32(math.Round(float64(binValue))))
-	} else {
-		binary.Write(buf, binary.LittleEndian, uint32(0))
-	}
-	m.data = buf.Bytes()
-
-	return m
+func GenParameterTempoChange(p pod.Parameter) ([]byte, error) {
+	return emit(0x0004, 5120, func(h wire.Header) ([]byte, error) { return fromParameterTempoChange(h, p) })
 }
 
-func GenPresetChange(presetID uint8) IMessage {
-	var m *PresetChange
-	m = newMessage2(reflect.TypeOf(m)).(*PresetChange)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(presetID))
-	m.data = buf.Bytes()
-
-	return m
+func GenParameterTempoChange2(p pod.Parameter) ([]byte, error) {
+	return emit(0x0004, 12544, func(h wire.Header) ([]byte, error) { return fromParameterTempoChange(h, p) })
 }
 
-func GenPresetChangeAlert() IMessage {
-	var m *PresetChangeAlert
-	m = newMessage2(reflect.TypeOf(m)).(*PresetChangeAlert)
-	return m
+func GenParameterCabChange(p pod.Parameter) ([]byte, error) {
+	return emit(0x0005, 5632, func(h wire.Header) ([]byte, error) { return fromParameterCabChange(h, p) })
 }
 
-func GenPresetLoad() IMessage {
-	var m *PresetLoad
-	m = newMessage2(reflect.TypeOf(m)).(*PresetLoad)
-
-	return m
+func GenParameterPedalBoardChange(p pod.Parameter) ([]byte, error) {
+	return emit(0x0005, 5632, func(h wire.Header) ([]byte, error) { return fromParameterPedalBoardChange(h, p) })
 }
 
-func GenPresetQuery(presetID uint16, setID uint16) IMessage {
-	var m *PresetQuery
-	m = newMessage2(reflect.TypeOf(m)).(*PresetQuery)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, presetID)
-	binary.Write(buf, binary.LittleEndian, setID)
-	m.data = buf.Bytes()
-
-	return m
+func GenDTTopologyChange(dt *pod.DT) ([]byte, error) {
+	return emit(0x0005, 5632, func(h wire.Header) ([]byte, error) { return fromDTTopologyChange(h, dt) })
 }
 
-// DirtyHack TODO: Cleanup
-func GenPresetSet(p *pod.Preset, oldMsg *PresetLoad, presetID uint16, setID uint16) IMessage {
-	var m *PresetSet
-	m = newMessage2(reflect.TypeOf(m)).(*PresetSet)
-
-	data := oldMsg.data
-
-	pbiOrder := []uint32{0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11}
-	offset := 48
-
-	for _, id := range pbiOrder {
-		pbi := p.GetItem(id)
-		pos, posType := pbi.GetPos()
-		bPos := make([]byte, 2)
-		binary.LittleEndian.PutUint16(bPos, pos)
-
-		data[offset+4] = bPos[0]
-		data[offset+5] = bPos[1]
-		data[offset+6] = uint8(posType)
-
-		offset += 256
-	}
-
-	//TODO: FIX
-	name := p.GetName2()
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, presetID)
-	binary.Write(buf, binary.LittleEndian, setID)
-	binary.Write(buf, binary.LittleEndian, name)
-	binary.Write(buf, binary.LittleEndian, data[24:])
-	m.data = buf.Bytes()
-
-	return m
+func GenDTModeChange(dt *pod.DT) ([]byte, error) {
+	return emit(0x0005, 5632, func(h wire.Header) ([]byte, error) { return fromDTModeChange(h, dt) })
 }
 
-func GenSetChange(setID uint8) IMessage {
-	var m *SetChange
-	m = newMessage2(reflect.TypeOf(m)).(*SetChange)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(setID))
-	m.data = buf.Bytes()
-
-	return m
+func GenDTClassChange(dt *pod.DT) ([]byte, error) {
+	return emit(0x0005, 5632, func(h wire.Header) ([]byte, error) { return fromDTClassChange(h, dt) })
 }
 
-func GenSetQuery(id uint32) IMessage {
-	var m *SetQuery
-	m = newMessage2(reflect.TypeOf(m)).(*SetQuery)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, id)
-	m.data = buf.Bytes()
-
-	return m
+func GenPresetChange(presetID uint8) ([]byte, error) {
+	return emit(0x0002, 0x2700, func(h wire.Header) ([]byte, error) { return fromPresetChange(h, presetID) })
 }
 
-func GenSetupChange() IMessage {
-	var m *SetupChange
-	m = newMessage2(reflect.TypeOf(m)).(*SetupChange)
-	return m
+func GenPresetQuery(presetID, setID uint16) ([]byte, error) {
+	return emit(0x0002, 0, func(h wire.Header) ([]byte, error) { return fromPresetQuery(h, presetID, setID) })
 }
 
-func GenTypeChange(pbi pod.PedalBoardItem) IMessage {
-	var m *TypeChange
-	m = newMessage2(reflect.TypeOf(m)).(*TypeChange)
-
-	pbiType := pbi.GetType()
-	//Fix for disabled Amp/Cab/Pedal
-	if pbiType&0xFFFF == 0xFFFF {
-		pbiType = (pbiType & 0xFFFF) + 0x7FFF0000
-	}
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, uint32(0))
-	binary.Write(buf, binary.LittleEndian, pbi.GetID())
-	binary.Write(buf, binary.LittleEndian, pbiType)
-	m.data = buf.Bytes()
-
-	return m
+// GenPresetSet writes a preset. loaded is the payload of the last PresetLoad
+// received: it carries the fields the model does not describe, and only the item
+// positions are overwritten. A nil or short payload is reported as an error
+// rather than patched blindly.
+func GenPresetSet(preset *pod.Preset, loaded []byte, presetID, setID uint16) ([]byte, error) {
+	return emit(1026, 512, func(h wire.Header) ([]byte, error) {
+		return fromPresetSet(h, preset, loaded, presetID, setID)
+	})
 }
 
-func genStatusQuery(statusID uint32) IMessage {
-	var m *StatusQuery
-	m = newMessage2(reflect.TypeOf(m)).(*StatusQuery)
-
-	buf := genHeader(m)
-	binary.Write(buf, binary.LittleEndian, statusID)
-	m.data = buf.Bytes()
-
-	return m
+func GenSetChange(setID uint8) ([]byte, error) {
+	return emit(0x0002, 0x2C00, func(h wire.Header) ([]byte, error) { return fromSetChange(h, setID) })
 }
 
-func GenStatusQueryPresetID() IMessage {
-	return genStatusQuery(statusIDPreset)
+func GenSetQuery(id uint32) ([]byte, error) {
+	return emit(0x0002, 10240, func(h wire.Header) ([]byte, error) { return fromSetQuery(h, id) })
 }
 
-func GenStatusQuerySave() IMessage {
-	return genStatusQuery(statusSave)
+func GenStatusQueryPresetID() ([]byte, error) {
+	return emit(0x0002, 0x2100, func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusIDPreset) })
 }
 
-func GenStatusQuerySetID() IMessage {
-	return genStatusQuery(statusIDSet)
+func GenStatusQuerySetID() ([]byte, error) {
+	return emit(0x0002, 0x2100, func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusIDSet) })
+}
+
+func GenStatusQuerySave() ([]byte, error) {
+	return emit(0x0002, 0x2100, func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusSave) })
 }

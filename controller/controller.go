@@ -105,8 +105,9 @@ type controller struct {
 	writeQueue          chan []message.RawMessage
 	requestSyncResponse chan chan struct{}
 
-	//DirtyHack
-	lastLoadPreset *message.PresetLoad
+	// lastLoadPreset is the payload of the last PresetLoad received: writing a
+	// preset back needs the fields the model does not describe.
+	lastLoadPreset []byte
 }
 
 type notification struct {
@@ -198,19 +199,15 @@ func (c *controller) Stop() {
 }
 
 func (c *controller) parseMessage(rm *message.RawMessage) {
-	m, err := message.NewMessage(*rm)
-	if err != nil {
-		log.Println(err)
-		return
-	}
-	switch pl := m.(type) {
-	case *message.PresetLoad:
-		c.lastLoadPreset = pl
-	}
-	m.LogInfo()
+	data := rm.GetData()
+
 	c.pod.LockData()
-	ct, obj, err := m.Parse(c.pod)
+	ct, obj, err := message.Parse(c.pod, data)
 	c.pod.UnlockData()
+
+	if ct == status.PresetLoad {
+		c.lastLoadPreset = data
+	}
 	c.sendNotification(ct, obj, err)
 
 	select {
@@ -289,8 +286,15 @@ func (c *controller) readRawMessageLoop() {
 	}()
 }
 
-func (c *controller) sendMessage(m message.IMessage, async bool, ukno0 uint8, ukno1 uint8) {
-	rms := message.NewRawMessages(m, ukno0, ukno1)
+// sendMessage queues a frame. A generation error is logged and nothing is sent:
+// the generator already reports why.
+func (c *controller) sendMessage(frame []byte, err error, async bool, ukno0 uint8, ukno1 uint8) {
+	if err != nil {
+		log.Println(err)
+		return
+	}
+
+	rms := message.NewRawMessages(frame, ukno0, ukno1)
 	var resp chan struct{}
 
 	if !async {

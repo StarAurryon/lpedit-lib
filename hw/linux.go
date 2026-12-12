@@ -104,17 +104,21 @@ func (h *Hwdep) Close() error {
 
 	h.stop()
 
-	rms := message.NewRawMessages(message.GenStatusQuerySetID(), 0, 0)
-	for _, rm := range rms {
+	frame, err := message.GenStatusQuerySetID()
+	if err != nil {
+		return err
+	}
+
+	for _, rm := range message.NewRawMessages(frame, 0, 0) {
 		data := rm.Export()
 		C.snd_hwdep_write(h.hwdep, unsafe.Pointer(&data[0]), C.ulong(len(data)))
 	}
 
 	h.wg.Wait()
 
-	var err C.int = C.snd_hwdep_close(h.hwdep)
-	if err < 0 {
-		return fmt.Errorf(C.GoString(C.snd_strerror(err)))
+	var cerr C.int = C.snd_hwdep_close(h.hwdep)
+	if cerr < 0 {
+		return fmt.Errorf(C.GoString(C.snd_strerror(cerr)))
 	}
 
 	h.hwdep = nil

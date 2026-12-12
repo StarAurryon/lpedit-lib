@@ -51,9 +51,8 @@ func NewRawMessage(data []byte) *RawMessage {
 	return &m
 }
 
-func NewRawMessages(m IMessage, ukno0 uint8, ukno1 uint8) []RawMessage {
+func NewRawMessages(data []byte, ukno0 uint8, ukno1 uint8) []RawMessage {
 	var buf []byte
-	data := m.GetData()
 	size := len(data) / maxDataSize
 	if len(data)%maxDataSize != 0 {
 		size++
@@ -92,6 +91,11 @@ func (m *RawMessage) Extend(rm *RawMessage) error {
 		m.data = append(m.data, rm.data...)
 	}
 	return nil
+}
+
+// GetData returns the payload carried by the frame.
+func (m *RawMessage) GetData() []byte {
+	return m.data
 }
 
 func (m *RawMessage) GetType() uint8 {
