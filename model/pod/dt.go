@@ -152,6 +152,3 @@ func (dt *DT) SetTopology(s string) error {
 	}
 	return fmt.Errorf("value incorrect, received \"%s\"", s)
 }
-
-func (dt *DT) LockData()   { dt.preset.LockData() }
-func (dt *DT) UnlockData() { dt.preset.UnlockData() }

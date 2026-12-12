@@ -90,6 +90,10 @@ type Controller interface {
 type controller struct {
 	startStopMutex sync.Mutex
 
+	// mux guards the model: the controller is the only one who applies
+	// messages to it, so the lock belongs here rather than in the model.
+	mux sync.Mutex
+
 	ctx     context.Context
 	wg      sync.WaitGroup
 	stop    func()
@@ -145,8 +149,8 @@ func (c *controller) GetPod() *pod.Pod {
 }
 
 func (c *controller) Read(f func(*pod.Pod)) {
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	f(c.pod)
 }
 
@@ -216,9 +220,9 @@ func (c *controller) Stop() {
 func (c *controller) parseMessage(rm *message.RawMessage) {
 	data := rm.GetData()
 
-	c.pod.LockData()
+	c.mux.Lock()
 	ct, obj, err := message.Parse(c.pod, data)
-	c.pod.UnlockData()
+	c.mux.Unlock()
 
 	if ct == status.PresetLoad {
 		c.lastLoadPreset = data

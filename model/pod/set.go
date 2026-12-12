@@ -63,14 +63,6 @@ func (s *Set) GetPresetList() [][]string {
 	return ret
 }
 
-func (s *Set) LockData() {
-	s.pod.LockData()
-}
-
 func (s *Set) SetName(name string) {
 	s.name = name
-}
-
-func (s *Set) UnlockData() {
-	s.pod.UnlockData()
 }

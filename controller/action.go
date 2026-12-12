@@ -48,13 +48,13 @@ func (c *controller) QueryAllPresets(async bool) {
 		max := pod.NumberSet * pod.PresetPerSet
 		p := c.GetPod()
 		for i := 0; i < pod.NumberSet; i++ {
-			p.LockData()
+			c.mux.Lock()
 			p.SetCurrentSet(uint8(i))
-			p.UnlockData()
+			c.mux.Unlock()
 			for j := 0; j < pod.PresetPerSet; j++ {
-				p.LockData()
+				c.mux.Lock()
 				p.SetCurrentPreset(uint8(j))
-				p.UnlockData()
+				c.mux.Unlock()
 				c.QueryPreset(false, uint16(j), uint16(i))
 				progress := (((i * pod.PresetPerSet) + (j + 1)) * 100) / max
 				c.sendProgress(progress)
@@ -75,9 +75,9 @@ func (c *controller) QueryAllSets(async bool) {
 	f := func() {
 		p := c.GetPod()
 		for i := 0; i < pod.NumberSet; i++ {
-			p.LockData()
+			c.mux.Lock()
 			p.SetCurrentSet(uint8(i))
-			p.UnlockData()
+			c.mux.Unlock()
 			m, mErr := message.GenSetQuery(uint32(i))
 			c.sendMessage(m, mErr, false, 0, 0)
 			progress := ((i + 1) * 100) / pod.NumberSet
@@ -148,8 +148,8 @@ func (c *controller) ReloadPreset() {
 		if !c.started {
 			return
 		}
-		c.pod.LockData()
-		defer c.pod.UnlockData()
+		c.mux.Lock()
+		defer c.mux.Unlock()
 		set := c.pod.GetCurrentSet()
 		if set == nil {
 			return
@@ -171,8 +171,8 @@ func (c *controller) SavePreset() {
 
 		c.QueryCurrentPreset(false)
 
-		c.pod.LockData()
-		defer c.pod.UnlockData()
+		c.mux.Lock()
+		defer c.mux.Unlock()
 		set := c.pod.GetCurrentSet()
 		if set == nil {
 			return
@@ -194,8 +194,8 @@ func (c *controller) SetDTClass(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT(dtID)
 	if dt == nil {
 		return fmt.Errorf("DT not found ID:%d", dtID)
@@ -207,8 +207,8 @@ func (c *controller) SetDTClass2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT2(ampID)
 	if dt == nil {
 		return fmt.Errorf("DT not found AmpID:%d", ampID)
@@ -230,8 +230,8 @@ func (c *controller) SetDTMode(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT(dtID)
 	if dt == nil {
 		return fmt.Errorf("DT not found ID:%d", dtID)
@@ -243,8 +243,8 @@ func (c *controller) SetDTMode2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT2(ampID)
 	if dt == nil {
 		return fmt.Errorf("DT not found AmpID:%d", ampID)
@@ -266,8 +266,8 @@ func (c *controller) SetDTTopology(dtID int, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT(dtID)
 	if dt == nil {
 		return fmt.Errorf("DT not found ID:%d", dtID)
@@ -279,8 +279,8 @@ func (c *controller) SetDTTopology2(ampID uint32, value string) error {
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	dt := c.pod.GetCurrentPreset().GetDT2(ampID)
 	if dt == nil {
 		return fmt.Errorf("DT not found AmpID:%d", ampID)
@@ -306,8 +306,8 @@ func (c *controller) SetCabParameterValue(id uint32, pid uint32, value string) e
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	pbi := c.pod.GetCurrentPreset().GetItem((id * 2) + 1)
 	if pbi == nil {
 		return nil
@@ -334,8 +334,8 @@ func (c *controller) SetPedalBoardParameterValue(pid uint32, value string) error
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	p := c.pod.GetCurrentPreset().GetParam(pid)
 	if p == nil {
 		return nil
@@ -354,8 +354,8 @@ func (c *controller) SetPedalBoardItemParameterValue(id uint32, pid uint32, valu
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	pbi := c.pod.GetCurrentPreset().GetItem(id)
 	if pbi == nil {
 		return nil
@@ -397,8 +397,8 @@ func (c *controller) SetPedalBoardItemParameterValueMin(id uint32, pid uint32, v
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	pbi := c.pod.GetCurrentPreset().GetItem(id)
 	if pbi == nil {
 		return nil
@@ -420,8 +420,8 @@ func (c *controller) SetPedalBoardItemParameterValueMax(id uint32, pid uint32, v
 	if !c.started {
 		return nil
 	}
-	c.pod.LockData()
-	defer c.pod.UnlockData()
+	c.mux.Lock()
+	defer c.mux.Unlock()
 	pbi := c.pod.GetCurrentPreset().GetItem(id)
 	if pbi == nil {
 		return nil
@@ -447,8 +447,8 @@ func (c *controller) SetPedalBoardItemPosition(id uint32, pos uint16, posType po
 
 		c.QueryCurrentPreset(false)
 
-		c.pod.LockData()
-		defer c.pod.UnlockData()
+		c.mux.Lock()
+		defer c.mux.Unlock()
 		preset := c.pod.GetCurrentPreset()
 		pbi := preset.GetItem(id)
 		if pbi == nil {
@@ -475,15 +475,15 @@ func (c *controller) SetPedalBoardItemActive(id uint32, active bool) {
 		if !c.started {
 			return
 		}
-		c.pod.LockData()
+		c.mux.Lock()
 		pbi := c.pod.GetCurrentPreset().GetItem(id)
 		if pbi == nil {
-			c.pod.UnlockData()
+			c.mux.Unlock()
 			return
 		}
 		pbi.SetActive(active)
 		m, mErr := message.GenActiveChange(pbi)
-		c.pod.UnlockData()
+		c.mux.Unlock()
 		c.sendMessage(m, mErr, true, 0, 0)
 	}
 	go f()
@@ -505,16 +505,16 @@ func (c *controller) SetPedalBoardItemType(id uint32, fxType string, fxModel str
 	if !c.started {
 		return
 	}
-	c.pod.LockData()
+	c.mux.Lock()
 	pbi := c.pod.GetCurrentPreset().GetItem(id)
 	if pbi == nil {
-		c.pod.UnlockData()
+		c.mux.Unlock()
 		return
 	}
 	pbi.SetType2(fxType, fxModel)
 	m, mErr := message.GenTypeChange(pbi)
 	m2, m2Err := message.GenPresetQuery(message.CurrentPreset, message.CurrentSet)
-	c.pod.UnlockData()
+	c.mux.Unlock()
 	f := func() {
 		c.sendMessage(m, mErr, true, 0, 0)
 		c.sendMessage(m2, m2Err, true, 0, 0)
@@ -528,10 +528,10 @@ func (c *controller) SetPreset(presetID uint8, setID uint8) {
 			return
 		}
 
-		c.pod.LockData()
+		c.mux.Lock()
 		c.pod.SetCurrentSet(setID)
 		c.pod.SetCurrentPreset(presetID)
-		c.pod.UnlockData()
+		c.mux.Unlock()
 
 		c.QueryPreset(false, uint16(presetID), uint16(setID))
 
@@ -540,9 +540,9 @@ func (c *controller) SetPreset(presetID uint8, setID uint8) {
 		c.sendMessage(m, mErr, true, 0, 0)
 		c.sendMessage(m2, m2Err, true, 0, 0)
 
-		c.pod.LockData()
+		c.mux.Lock()
 		c.setCurrentPreset(c.pod.GetCurrentPreset())
-		c.pod.UnlockData()
+		c.mux.Unlock()
 	}
 	go f()
 }
@@ -560,8 +560,8 @@ func (c *controller) SetCurrentPresetName(name string) {
 
 		c.QueryCurrentPreset(false)
 
-		c.pod.LockData()
-		defer c.pod.UnlockData()
+		c.mux.Lock()
+		defer c.mux.Unlock()
 
 		preset := c.pod.GetCurrentPreset()
 		preset.SetName2(name)

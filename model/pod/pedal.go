@@ -1056,8 +1056,6 @@ func (p *Pedal) GetSType() string {
 	return p.stype
 }
 
-func (p *Pedal) LockData() { p.preset.LockData() }
-
 func (p *Pedal) SetPos(pos uint16, posType PedalBoardItemPosition) {
 	if posType == StaticAmpA || posType == StaticAmpB || pos >= 8 {
 		return
@@ -1109,5 +1107,3 @@ func (p *Pedal) SetType2(stype string, name string) {
 		}
 	}
 }
-
-func (p *Pedal) UnlockData() { p.preset.UnlockData() }

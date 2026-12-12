@@ -308,8 +308,6 @@ func (c *Cab) GetType() uint32 {
 	return c.ctype
 }
 
-func (c *Cab) LockData() { c.preset.LockData() }
-
 func (c *Cab) SetActive(active bool) {
 	c.active = active
 }
@@ -341,5 +339,3 @@ func (c *Cab) SetType2(name string, none string) {
 		}
 	}
 }
-
-func (c *Cab) UnlockData() { c.preset.UnlockData() }

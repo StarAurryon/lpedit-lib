@@ -18,10 +18,7 @@
 
 package pod
 
-import (
-	"fmt"
-	"sync"
-)
+import "fmt"
 
 const (
 	NumberSet    = 8
@@ -31,7 +28,6 @@ const (
 type Pod struct {
 	currentPreset *Preset
 	currentSet    *Set
-	mux           sync.Mutex
 	sets          [NumberSet]*Set
 }
 
@@ -75,10 +71,6 @@ func (p *Pod) GetSetList() []string {
 	return ret
 }
 
-func (p *Pod) LockData() {
-	p.mux.Lock()
-}
-
 func (p *Pod) SetCurrentPreset(id uint8) {
 	if p.currentSet != nil {
 		p.currentPreset = p.currentSet.GetPreset(id)
@@ -90,8 +82,4 @@ func (p *Pod) SetCurrentPreset(id uint8) {
 func (p *Pod) SetCurrentSet(id uint8) {
 	p.currentSet = p.GetSet(id)
 	p.currentPreset = nil
-}
-
-func (p *Pod) UnlockData() {
-	p.mux.Unlock()
 }

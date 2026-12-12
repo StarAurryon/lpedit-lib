@@ -48,7 +48,6 @@ type Parameter interface {
 	GetValueMax() string
 	GetValueRange() (min int, max int)
 	IsAllowingOtherValues() bool
-	LockData()
 	SetBinValueCurrent([4]byte) error
 	SetBinValueMin([4]byte) error
 	SetBinValueMax([4]byte) error
@@ -56,7 +55,6 @@ type Parameter interface {
 	SetValueCurrent(string) error
 	SetValueMin(string) error
 	SetValueMax(string) error
-	UnlockData()
 }
 
 type GenericParameter struct {
@@ -68,9 +66,7 @@ type GenericParameter struct {
 func (p *GenericParameter) GetID() uint32              { return p.id }
 func (p *GenericParameter) GetName() string            { return p.name }
 func (p *GenericParameter) GetParent() LPEObject       { return p.parent }
-func (p *GenericParameter) LockData()                  { p.parent.LockData() }
 func (p *GenericParameter) SetParent(parent LPEObject) { p.parent = parent }
-func (p *GenericParameter) UnlockData()                { p.parent.UnlockData() }
 
 func to4Bytes(obj interface{}) [4]byte {
 	ret := [4]byte{}

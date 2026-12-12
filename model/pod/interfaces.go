@@ -23,8 +23,6 @@ type LPEObject interface {
 	GetParams() []Parameter
 	GetParamLen() uint16
 	GetName() string
-	LockData()
-	UnlockData()
 }
 
 // Data is what a notification points at. Parameter, PedalBoardItem, Preset and

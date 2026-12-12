@@ -207,10 +207,6 @@ func (p *Preset) GetSet() *Set {
 	return p.set
 }
 
-func (p *Preset) LockData() {
-	p.set.LockData()
-}
-
 func (p *Preset) SetName(name [16]byte) {
 	p.name = name
 }
@@ -221,8 +217,4 @@ func (p *Preset) SetName2(name string) {
 	for i := len(src); i < len(p.name); i++ {
 		p.name[i] = byte(' ')
 	}
-}
-
-func (p *Preset) UnlockData() {
-	p.set.UnlockData()
 }

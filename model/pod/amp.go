@@ -817,8 +817,6 @@ func (a *Amp) HasDt() bool {
 	return a.hasDt
 }
 
-func (a *Amp) LockData() { a.preset.LockData() }
-
 func (a *Amp) SetActive(active bool) {
 	a.active = active
 }
@@ -871,5 +869,3 @@ func (a *Amp) SetType2(name string, none string) {
 		}
 	}
 }
-
-func (a *Amp) UnlockData() { a.preset.UnlockData() }

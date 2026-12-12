@@ -21,8 +21,8 @@ func TestReadHoldsTheLock(t *testing.T) {
 	c.Read(func(*pod.Pod) {
 		called = true
 		go func() {
-			c.pod.LockData()
-			c.pod.UnlockData()
+			c.mux.Lock()
+			c.mux.Unlock()
 			close(probe)
 		}()
 		select {
