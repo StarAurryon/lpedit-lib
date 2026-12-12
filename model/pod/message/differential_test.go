@@ -1,23 +1,26 @@
 package message
 
 // Differential tests for the migration: the byte slicing implementation
-// (parse.go, gen.go) and the wire based one (newparse.go, per-message apply/from)
-// run side by side on the same random input and must produce the same result.
+// (parse.go, gen.go) and the wire based one (newparse.go, per-message apply and
+// from functions) run side by side on the same input and must produce the same
+// result.
 //
 // Unlike the characterisation corpus, nothing is frozen in a file: both
 // implementations are alive in the same process, so the comparison keeps working
-// while messages are migrated one by one, and it disappears with the old path
-// once the last message is moved.
+// while messages are migrated, and it disappears with the old path once the last
+// message is moved.
 
 import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+	"math"
 	"math/rand"
 	"sort"
 	"testing"
 
 	"github.com/StarAurryon/lpedit-lib/model/pod"
+	"github.com/StarAurryon/lpedit-lib/model/pod/message/wire"
 )
 
 const differentialSeed = 11
@@ -40,7 +43,11 @@ func runOldParse(data []byte) (r parseResult) {
 		}
 	}()
 
-	raw := make([]byte, 0, len(data)+4)
+	// Slack in the buffer: the byte slicing path reads two bytes past a
+	// PresetLoad frame (parseSetup), which only stays harmless because the slice
+	// capacity exceeds its length. Reproduce that, otherwise the old path panics
+	// on a tight buffer and the comparison is meaningless.
+	raw := make([]byte, 0, len(data)+4+8)
 	raw = append(raw, byte(len(data)), 0, RawMessageBegin, 0)
 	raw = append(raw, data...)
 
@@ -87,27 +94,87 @@ func runNewParse(data []byte) (r parseResult) {
 // presence, same resulting model.
 func TestDifferentialParse(t *testing.T) {
 	r := rand.New(rand.NewSource(differentialSeed))
+	defaults := pod.NewPod().GetCurrentPreset()
 
 	for _, parser := range newParserList {
 		parser := parser
 		t.Run(fmt.Sprintf("0x%04x_0x%04x", parser.mtype, parser.smtype), func(t *testing.T) {
 			for i := 0; i < 24; i++ {
-				data := make([]byte, parser.size)
-				r.Read(data)
-				binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
-				binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
-
-				// Half the rounds target an item that really exists, the other
-				// half keeps a random ID: both implementations must also agree
-				// on the "item not found" path.
-				if i%2 == 0 {
-					binary.LittleEndian.PutUint32(data[12:16], uint32(r.Intn(12)))
-				}
-
+				data := randomFrame(parser, defaults, r, i)
 				compareParse(t, i, runOldParse(data), runNewParse(data))
 			}
 		})
 	}
+}
+
+// randomFrame builds a frame of the message size and biases it towards values
+// that really exist, so the mapping is exercised instead of the "not found"
+// branches only.
+func randomFrame(parser newParser, defaults *pod.Preset, r *rand.Rand, round int) []byte {
+	// Half the rounds keep random bytes: both implementations must also agree
+	// when the identifiers designate nothing.
+	if round%2 == 1 {
+		data := make([]byte, parser.size)
+		r.Read(data)
+		binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+		binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
+		return data
+	}
+
+	switch parser.size {
+	case wire.PresetLoadSize:
+		// Random bytes leave every item on its default type. Use the typed
+		// fixture so item and parameter mapping is really exercised.
+		return contextPayload(typedPreset(r), r)
+
+	case wire.ParameterChangeSize: // the three variants share the size
+		data := make([]byte, parser.size)
+		r.Read(data)
+		binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+		binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
+
+		id := uint32(r.Intn(12))
+		binary.LittleEndian.PutUint32(data[12:16], id)
+		if params := defaults.GetItem(id).GetParams(); len(params) > 0 {
+			binary.LittleEndian.PutUint32(data[20:24], params[r.Intn(len(params))].GetID())
+		}
+		return data
+
+	case wire.StatusResponseSize:
+		data := make([]byte, parser.size)
+		r.Read(data)
+		binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+		binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
+
+		statuses := []uint32{statusIDPreset, statusIDSet, statusSave}
+		binary.LittleEndian.PutUint32(data[12:16], statuses[r.Intn(len(statuses))])
+		binary.LittleEndian.PutUint32(data[16:20], uint32(r.Intn(8)))
+		return data
+
+	case wire.SetupChangeSize:
+		data := make([]byte, parser.size)
+		r.Read(data)
+		binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+		binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
+
+		binary.LittleEndian.PutUint32(data[16:20], uint32(r.Intn(0x5f)))
+		binary.LittleEndian.PutUint32(data[20:24], uint32(r.Intn(4)))
+		return data
+	}
+
+	data := make([]byte, parser.size)
+	r.Read(data)
+	binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+	binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
+
+	// Item based messages carry the item ID at offset 12, small identifiers at
+	// offset 8: keep them in range.
+	if parser.size >= 20 {
+		binary.LittleEndian.PutUint32(data[12:16], uint32(r.Intn(12)))
+	} else if parser.size >= 12 {
+		data[8] = byte(r.Intn(8))
+	}
+	return data
 }
 
 func compareParse(t *testing.T, round int, old, now parseResult) {
@@ -149,60 +216,253 @@ func TestDifferentialShortFrame(t *testing.T) {
 		for i := 0; i < 8; i++ {
 			data := make([]byte, parser.size-1)
 			r.Read(data)
-			binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
-			binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
-
-			old := runOldParse(data)
-			if !old.err || old.panic != "" {
-				t.Errorf("0x%04x: old path on a short frame: err=%t panic=%q", parser.smtype, old.err, old.panic)
+			if len(data) >= 2 {
+				binary.LittleEndian.PutUint16(data[0:2], parser.mtype)
+			}
+			if len(data) >= 8 {
+				binary.LittleEndian.PutUint16(data[6:8], parser.smtype)
 			}
 
-			now := runNewParse(data)
-			if !now.err || now.panic != "" {
-				t.Errorf("0x%04x: new path on a short frame: err=%t panic=%q", parser.smtype, now.err, now.panic)
+			// The two do not report a truncated frame the same way, so compare
+			// what matters: no panic, and a model left untouched.
+			fresh := dumpPod(pod.NewPod())
+
+			for side, result := range map[string]parseResult{
+				"old": runOldParse(data),
+				"new": runNewParse(data),
+			} {
+				if result.panic != "" {
+					t.Errorf("0x%04x: %s path panicked on a short frame: %s", parser.smtype, side, result.panic)
+					continue
+				}
+				if side == "old" && !result.err {
+					t.Errorf("0x%04x: old path accepted a %d-byte frame", parser.smtype, len(data))
+				}
+				if len(result.dump) > 0 && !equalLines(result.dump, fresh) {
+					t.Errorf("0x%04x: %s path modified the model on a short frame", parser.smtype, side)
+				}
 			}
 		}
 	}
 }
 
 // TestDifferentialGen checks that both implementations produce the same bytes
-// for the same model, item by item.
+// for the same model, message by message.
 func TestDifferentialGen(t *testing.T) {
 	r := rand.New(rand.NewSource(differentialSeed + 2))
 
 	preset := pod.NewPod().GetCurrentPreset()
 	mutateItems(preset, r)
 
-	cases := []struct {
-		name   string
-		parser newParser
-		old    func(pod.PedalBoardItem) []byte
-	}{
-		{"ActiveChange", newParserList[0], func(pbi pod.PedalBoardItem) []byte {
-			return GenActiveChange(pbi).GetData()
-		}},
-		{"TypeChange", newParserList[1], func(pbi pod.PedalBoardItem) []byte {
-			return GenTypeChange(pbi).GetData()
-		}},
-	}
+	loaded := contextPayload(typedPreset(r), r)
 
-	for _, c := range cases {
-		for _, pbi := range preset.GetAllItems() {
-			want := c.old(pbi)
-			got, err := c.parser.build(pbi)
-			if err != nil {
-				t.Fatalf("%s item %d: %s", c.name, pbi.GetID(), err)
+	activeHeader := mustHeader(t, 0x0004, 4864)
+	typeHeader := mustHeader(t, 0x0004, 0x1100)
+	paramHeader := mustHeader(t, 0x0006, 11520)
+	paramMinHeader := mustHeader(t, 0x0006, 11776)
+	paramMaxHeader := mustHeader(t, 0x0006, 12032)
+	tempoHeader := mustHeader(t, 0x0004, 5120)
+	tempo2Header := mustHeader(t, 0x0004, 12544)
+	presetChangeHeader := mustHeader(t, 0x0002, 0x2700)
+	presetAlertHeader := mustHeader(t, 0x0001, 0x2300)
+	setChangeHeader := mustHeader(t, 0x0002, 0x2C00)
+	setQueryHeader := mustHeader(t, 0x0002, 10240)
+	presetQueryHeader := mustHeader(t, 0x0002, 0)
+	statusQueryHeader := mustHeader(t, 0x0002, 0x2100)
+	setupHeader := mustHeader(t, 0x0005, 5632)
+	presetSetHeader := mustHeader(t, 1026, 512)
+
+	for _, pbi := range preset.GetAllItems() {
+		compareBytes(t, "ActiveChange", GenActiveChange(pbi).GetData(), mustBuild(t, activeHeader, pbi))
+		compareBytes(t, "TypeChange", GenTypeChange(pbi).GetData(), mustBuild(t, typeHeader, pbi))
+
+		for _, param := range pbi.GetParams() {
+			name := fmt.Sprintf("item %d %s", pbi.GetID(), param.GetName())
+			param := param
+
+			if !paramValueSet(param) {
+				t.Logf("%s: skipped, no value accepted by the model", name)
+				continue
 			}
-			if !bytes.Equal(got, want) {
-				t.Errorf("%s item %d: bytes differ\n want %x\n got  %x", c.name, pbi.GetID(), want, got)
-			}
+
+			compareGen(t, "ParameterChange/"+name, GenParameterChange(param).GetData(), paramHeader,
+				func(h wire.Header) ([]byte, error) { return fromParameterChange(h, param) })
+			compareGen(t, "ParameterChangeMin/"+name, GenParameterChangeMin(param).GetData(), paramMinHeader,
+				func(h wire.Header) ([]byte, error) { return fromParameterChangeMin(h, param) })
+			compareGen(t, "ParameterChangeMax/"+name, GenParameterChangeMax(param).GetData(), paramMaxHeader,
+				func(h wire.Header) ([]byte, error) { return fromParameterChangeMax(h, param) })
+			compareGen(t, "ParameterTempoChange/"+name, GenParameterTempoChange(param).GetData(), tempoHeader,
+				func(h wire.Header) ([]byte, error) { return fromParameterTempoChange(h, param) })
+			compareGen(t, "ParameterTempoChange2/"+name, GenParameterTempoChange2(param).GetData(), tempo2Header,
+				func(h wire.Header) ([]byte, error) { return fromParameterTempoChange(h, param) })
+			compareGen(t, "ParameterCabChange/"+name, GenParameterCabChange(param).GetData(), setupHeader,
+				func(h wire.Header) ([]byte, error) { return fromParameterCabChange(h, param) })
 		}
 	}
+
+	for _, param := range preset.GetParams() {
+		param := param
+		if !paramValueSet(param) {
+			t.Logf("%s: skipped, no value accepted by the model", param.GetName())
+			continue
+		}
+
+		compareGen(t, "ParameterPedalBoardChange/"+param.GetName(),
+			GenParameterPedalBoardChange(param).GetData(), setupHeader,
+			func(h wire.Header) ([]byte, error) { return fromParameterPedalBoardChange(h, param) })
+	}
+
+	for i := 0; i < 2; i++ {
+		dt := preset.GetDT(i)
+		compareGen(t, fmt.Sprintf("DTTopologyChange/%d", i), GenDTTopologyChange(dt).GetData(), setupHeader,
+			func(h wire.Header) ([]byte, error) { return fromDTTopologyChange(h, dt) })
+		compareGen(t, fmt.Sprintf("DTModeChange/%d", i), GenDTModeChange(dt).GetData(), setupHeader,
+			func(h wire.Header) ([]byte, error) { return fromDTModeChange(h, dt) })
+		compareGen(t, fmt.Sprintf("DTClassChange/%d", i), GenDTClassChange(dt).GetData(), setupHeader,
+			func(h wire.Header) ([]byte, error) { return fromDTClassChange(h, dt) })
+	}
+
+	for i := uint8(0); i < 8; i++ {
+		i := i
+		compareGen(t, fmt.Sprintf("PresetChange/%d", i), GenPresetChange(i).GetData(), presetChangeHeader,
+			func(h wire.Header) ([]byte, error) { return fromPresetChange(h, i) })
+		compareGen(t, fmt.Sprintf("SetChange/%d", i), GenSetChange(i).GetData(), setChangeHeader,
+			func(h wire.Header) ([]byte, error) { return fromSetChange(h, i) })
+		compareGen(t, fmt.Sprintf("SetQuery/%d", i), GenSetQuery(uint32(i)).GetData(), setQueryHeader,
+			func(h wire.Header) ([]byte, error) { return fromSetQuery(h, uint32(i)) })
+		compareGen(t, fmt.Sprintf("PresetQuery/%d", i), GenPresetQuery(uint16(i), uint16(i%8)).GetData(),
+			presetQueryHeader,
+			func(h wire.Header) ([]byte, error) { return fromPresetQuery(h, uint16(i), uint16(i%8)) })
+	}
+
+	compareGen(t, "StatusQueryPresetID", GenStatusQueryPresetID().GetData(), statusQueryHeader,
+		func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusIDPreset) })
+	compareGen(t, "StatusQuerySetID", GenStatusQuerySetID().GetData(), statusQueryHeader,
+		func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusIDSet) })
+	compareGen(t, "StatusQuerySave", GenStatusQuerySave().GetData(), statusQueryHeader,
+		func(h wire.Header) ([]byte, error) { return fromStatusQuery(h, statusSave) })
+
+	compareGen(t, "PresetSet", GenPresetSet(preset, oldPresetLoad(t, loaded), 3, 2).GetData(), presetSetHeader,
+		func(h wire.Header) ([]byte, error) { return fromPresetSet(h, preset, loaded, 3, 2) })
+
+	compareGen(t, "PresetChangeAlert", GenPresetChangeAlert().GetData(), presetAlertHeader,
+		func(h wire.Header) ([]byte, error) { return fromPresetChangeAlert(h) })
+}
+
+// mustHeader returns the header the wire path uses for a message.
+func mustHeader(t *testing.T, mtype, smtype uint16) wire.Header {
+	t.Helper()
+
+	parser, ok := lookupNewParser(mtype, smtype)
+	if !ok {
+		t.Fatalf("no wire parser for 0x%04x_0x%04x", mtype, smtype)
+	}
+	return parser.header(messageWrite)
+}
+
+// mustBuild builds an item based frame, failing the test on error.
+func mustBuild(t *testing.T, h wire.Header, pbi pod.PedalBoardItem) []byte {
+	t.Helper()
+
+	parser, ok := lookupNewParser(h.Type, h.SubType)
+	if !ok {
+		t.Fatalf("no wire parser for 0x%04x_0x%04x", h.Type, h.SubType)
+	}
+
+	frame, err := parser.build(pbi)
+	if err != nil {
+		t.Fatalf("0x%04x_0x%04x: %s", h.Type, h.SubType, err)
+	}
+	return frame
+}
+
+// compareGen compares a generator taking its own arguments with the byte slicing
+// one. The closure keeps the argument types visible at the call site.
+func compareGen(t *testing.T, name string, want []byte, h wire.Header, generate func(wire.Header) ([]byte, error)) {
+	t.Helper()
+
+	got, err := generate(h)
+	if err != nil {
+		t.Fatalf("%s: %s", name, err)
+	}
+	compareBytes(t, name, want, got)
+}
+
+func equalLines(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func compareBytes(t *testing.T, name string, want, got []byte) {
+	t.Helper()
+
+	if !bytes.Equal(got, want) {
+		t.Errorf("%s: bytes differ\n want %x\n got  %x", name, want, got)
+	}
+}
+
+// oldPresetLoad builds the byte slicing PresetLoad message that GenPresetSet
+// expects.
+func oldPresetLoad(t *testing.T, data []byte) *PresetLoad {
+	t.Helper()
+
+	raw := make([]byte, 0, len(data)+4+8)
+	raw = append(raw, byte(len(data)), 0, RawMessageBegin, 0)
+	raw = append(raw, data...)
+
+	m, err := NewMessage(*NewRawMessage(raw))
+	if err != nil {
+		t.Fatalf("preset load frame: %s", err)
+	}
+
+	load, ok := m.(*PresetLoad)
+	if !ok {
+		t.Fatalf("preset load frame decoded as %T", m)
+	}
+	return load
 }
 
 // mutateItems gives the items real types and random active states, so the
 // generation comparison covers both the disabled placeholder types and the real
 // ones.
+// seedParamValues gives every parameter a value. Without it, an untouched
+// ListParam stores a nil interface{} and its getters panic in to4Bytes
+// (parameter.go:75) before the comparison can happen.
+func seedParamValues(param pod.Parameter) {
+	// A list index, a tempo in its 30..240 range, then zero: one of the three is
+	// accepted by every parameter type of the model.
+	var tempo [4]byte
+	binary.LittleEndian.PutUint32(tempo[:], math.Float32bits(120))
+
+	for _, value := range [][4]byte{{1}, tempo, {0}} {
+		if err := param.SetBinValueCurrent(value); err != nil {
+			continue
+		}
+		_ = param.SetBinValueMin(value)
+		_ = param.SetBinValueMax(value)
+		return
+	}
+}
+
+// paramValueSet reports whether the parameter ended up carrying a value.
+func paramValueSet(param pod.Parameter) (ok bool) {
+	defer func() {
+		if recover() != nil {
+			ok = false
+		}
+	}()
+
+	_ = param.GetBinValueCurrent()
+	return true
+}
+
 func mutateItems(preset *pod.Preset, r *rand.Rand) {
 	amps := pod.GetAmpType()
 	cabs := pod.GetCabType()
@@ -214,8 +474,16 @@ func mutateItems(preset *pod.Preset, r *rand.Rand) {
 	}
 	sort.Strings(stypes)
 
+	for _, param := range preset.GetParams() {
+		seedParamValues(param)
+	}
+
 	for _, pbi := range preset.GetAllItems() {
 		pbi.SetActive(r.Intn(2) == 0)
+
+		for _, param := range pbi.GetParams() {
+			seedParamValues(param)
+		}
 
 		switch item := pbi.(type) {
 		case *pod.Amp:

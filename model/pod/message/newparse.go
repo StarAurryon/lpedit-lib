@@ -20,15 +20,36 @@ type newParser struct {
 	from   func(wire.Header, pod.PedalBoardItem) ([]byte, error)
 }
 
-// newParserList lists the messages already migrated. A message missing here is
-// still handled by the byte slicing path only, and newParse ignores it.
+// newParserList lists every protocol message with its wire based implementation.
+// A message missing here is still handled by the byte slicing path only, and
+// newParse ignores it.
 //
 // The message type and sub-type live here and nowhere else: from implementations
 // receive the header instead of writing it, so the two directions cannot drift
 // apart on the wire identifiers.
+//
+// from is only set for the messages whose generator takes a pedalboard item;
+// the others have their own signature (an ID, a parameter, a preset) and are
+// compared directly by the differential test.
 var newParserList = []newParser{
 	{0x0004, 4864, wire.ActiveChangeSize, applyActiveChange, fromActiveChange},
 	{0x0004, 0x1100, wire.TypeChangeSize, applyTypeChange, fromTypeChange},
+	{0x0002, 0x2700, wire.PresetChangeSize, applyPresetChange, nil},
+	{0x0001, 0x2300, wire.PresetChangeAlertSize, applyPresetChangeAlert, nil},
+	{1025, 256, wire.PresetLoadSize, applyPresetLoad, nil},
+	{1026, 512, wire.PresetSetSize, applyPresetSet, nil},
+	{0x0002, 0, wire.PresetQuerySize, applyPresetQuery, nil},
+	{0x0006, 11520, wire.ParameterChangeSize, applyParameterChange, nil},
+	{0x0006, 11776, wire.ParameterChangeMinSize, applyParameterChangeMin, nil},
+	{0x0006, 12032, wire.ParameterChangeMaxSize, applyParameterChangeMax, nil},
+	{0x0004, 5120, wire.ParameterTempoChangeSize, applyParameterTempoChange, nil},
+	{0x0004, 12544, wire.ParameterTempoChange2Size, applyParameterTempoChange2, nil},
+	{0x0002, 0x2C00, wire.SetChangeSize, applySetChange, nil},
+	{0x0006, 10496, wire.SetLoadSize, applySetLoad, nil},
+	{0x0002, 10240, wire.SetQuerySize, applySetQuery, nil},
+	{0x0005, 5632, wire.SetupChangeSize, applySetupChange, nil},
+	{0x0004, 0x2200, wire.StatusResponseSize, applyStatusResponse, nil},
+	{0x0002, 0x2100, wire.StatusQuerySize, applyStatusQuery, nil},
 }
 
 // header returns the wire header of this message with the given transport
@@ -42,6 +63,9 @@ func (p newParser) header(magic uint32) wire.Header {
 
 // build encodes an item into a frame ready to be sent.
 func (p newParser) build(pbi pod.PedalBoardItem) ([]byte, error) {
+	if p.from == nil {
+		return nil, fmt.Errorf("0x%04x_0x%04x has no item based generator", p.mtype, p.smtype)
+	}
 	return p.from(p.header(messageWrite), pbi)
 }
 
