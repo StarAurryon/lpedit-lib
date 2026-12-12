@@ -48,6 +48,11 @@ type Controller interface {
 	GetPedalType() map[string][]string
 	GetPod() *pod.Pod
 
+	// Read runs f with the model locked. Callers outside the library never take
+	// the lock themselves: the whole tree hangs off one mutex, so a read that is
+	// not covered by it can observe a half applied message.
+	Read(f func(*pod.Pod))
+
 	SetAmpActive(id uint32, active bool)
 	SetAmpParameterValue(id uint32, pid uint32, value string) error
 	SetAmpType(id uint32, name string)
@@ -137,6 +142,12 @@ func finalize(c *controller) {
 
 func (c *controller) GetPod() *pod.Pod {
 	return c.pod
+}
+
+func (c *controller) Read(f func(*pod.Pod)) {
+	c.pod.LockData()
+	defer c.pod.UnlockData()
+	f(c.pod)
 }
 
 func (c *controller) GetCurrentDevice() string { return c.device.GetDevice() }

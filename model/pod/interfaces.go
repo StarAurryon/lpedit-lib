@@ -27,13 +27,12 @@ type LPEObject interface {
 	UnlockData()
 }
 
-// Data is what a notification points at: enough to name the object and to guard
-// it while it is read. Parameter, PedalBoardItem, Preset and Set all satisfy it,
-// so the controller can hand one out without an untyped payload.
+// Data is what a notification points at. Parameter, PedalBoardItem, Preset and
+// Set all satisfy it, so the controller can hand one out without an untyped
+// payload. It deliberately carries no locking: reading a payload goes through
+// the controller, which owns the lock.
 type Data interface {
 	GetName() string
-	LockData()
-	UnlockData()
 }
 
 type PedalBoardItem interface {
